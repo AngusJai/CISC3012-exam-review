@@ -26,9 +26,9 @@
         <h1>Wrong-Question Book</h1>
         <p class="en">
           Missed MCQs stay in this browser until you clear them. Re-drill with Check／核對.
-          A correct retry does not remove the item; use Clear all when you are done.
+          After a correct retry, tap <strong>Remove／移出錯題本</strong> for that question, or Clear all when finished.
         </p>
-        <p class="zh">答錯的選擇題會留在本機瀏覽器，直到你清除。用 Check／核對再做一次。答對不會自動移出；做完請按清除全部。</p>
+        <p class="zh">答錯的選擇題會留在本機瀏覽器。用 Check／核對再做；答對後可撳「移出錯題本」單題移除，或一次清除全部。</p>
 
         <p class="wrong-book-link" id="wrong-toolbar">
           <button type="button" class="btn btn-sunny" id="clear-wrong">
@@ -87,7 +87,10 @@
           if (empty) empty.hidden = true;
           if (root) {
             root.hidden = false;
-            mountMcqList(root, items);
+            mountMcqList(root, items, {
+              allowRemove: true,
+              onRemove: () => render(),
+            });
           }
         }
 

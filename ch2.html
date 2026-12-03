@@ -82,28 +82,107 @@
             The slide lists these four and then applies them to the vacuum cleaner. A later question that says “which is NOT” is asking you to notice an outsider, such as the lookup table or a proof that the code is correct.
           </p>
           <p class="zh">投影片先列這四項，再套到吸塵機。NOT 題就是要你認出外來的東西，例如那張做不完的 lookup table，或「程式已被證明正確」。</p>
-          <div class="scope-map">
-            <article class="card">
-              <h3>1. Performance measure</h3>
-              <p class="en">P defines success. Vacuum formal measure: 10,000 steps, 1 point per clean square each step, two squares, highest score 20,000.</p>
-              <p class="zh">P 定義成功。吸塵機：10,000 步，每步每個乾淨格子 1 分，兩格，最高 20,000。</p>
-            </article>
-            <article class="card">
-              <h3>2. Prior knowledge</h3>
-              <p class="en">What the agent already knows about the environment, including which percepts are possible. Vacuum: the geography is two squares; percepts are location, and clean or dirty.</p>
-              <p class="zh">對環境的先備知識，包括可能有哪些 percept。吸塵機：只有兩格；感知是位置，以及乾淨或髒。</p>
-            </article>
-            <article class="card">
-              <h3>3. Actions</h3>
-              <p class="en">What the agent can do, and what those actions change. Vacuum: Left, Right, Suck, NoOp.</p>
-              <p class="zh">代理人做得到的行動，以及行動的效果。吸塵機：Left、Right、Suck、NoOp。</p>
-            </article>
-            <article class="card">
-              <h3>4. Percept sequence</h3>
-              <p class="en">Everything perceived so far (memory). Vacuum: NoOp once both squares have been clean for some time.</p>
-              <p class="zh">到目前為止的感知序列（記憶）。兩格都乾淨一段時間後，才選 NoOp。</p>
-            </article>
-          </div>
+          <svg class="diagram" viewBox="0 0 520 110" role="img" aria-label="Sensors to Agent to Actuators">
+            <rect x="10" y="28" width="130" height="54" rx="12" fill="#d8f3f1" stroke="#0a7a76" />
+            <text x="75" y="60" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#075e5b" font-weight="700">Sensors</text>
+            <path d="M150 55 H190" stroke="#d96228" stroke-width="3" marker-end="url(#arr2)" />
+            <rect x="200" y="20" width="120" height="70" rx="14" fill="#ffe6d6" stroke="#d96228" />
+            <text x="260" y="52" text-anchor="middle" font-size="16" font-family="Nunito,sans-serif" fill="#b84c1a" font-weight="700">Agent</text>
+            <text x="260" y="72" text-anchor="middle" font-size="12" font-family="Nunito,sans-serif" fill="#5a6d7e">“?”</text>
+            <path d="M330 55 H370" stroke="#d96228" stroke-width="3" marker-end="url(#arr2)" />
+            <rect x="380" y="28" width="130" height="54" rx="12" fill="#d8f3f1" stroke="#0a7a76" />
+            <text x="445" y="60" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#075e5b" font-weight="700">Actuators</text>
+            <defs>
+              <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#d96228" />
+              </marker>
+            </defs>
+          </svg>
+          <svg class="diagram" viewBox="0 0 280 120" role="img" aria-label="Two-square vacuum world">
+            <rect x="20" y="20" width="100" height="80" rx="10" fill="#fbfeff" stroke="#0a7a76" stroke-width="2" />
+            <text x="70" y="55" text-anchor="middle" font-size="22" font-family="Fraunces,serif" fill="#075e5b" font-weight="700">A</text>
+            <text x="70" y="78" text-anchor="middle" font-size="12" font-family="Nunito,sans-serif" fill="#5a6d7e">Clean/Dirty</text>
+            <rect x="160" y="20" width="100" height="80" rx="10" fill="#fbfeff" stroke="#0a7a76" stroke-width="2" />
+            <text x="210" y="55" text-anchor="middle" font-size="22" font-family="Fraunces,serif" fill="#075e5b" font-weight="700">B</text>
+            <text x="210" y="78" text-anchor="middle" font-size="12" font-family="Nunito,sans-serif" fill="#5a6d7e">Clean/Dirty</text>
+            <text x="140" y="112" text-anchor="middle" font-size="12" font-family="Nunito,sans-serif" fill="#5a6d7e">Actions: Left · Right · Suck · NoOp</text>
+          </svg>
+          <p class="en"><strong>PEAS</strong> mapped onto the vacuum world</p>
+          <p class="zh"><strong>PEAS</strong> 對應吸塵機世界</p>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Letter</th>
+                <th>Meaning／意思</th>
+                <th>Vacuum／吸塵機</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>P</th>
+                <td><span class="en">Performance measure</span><span class="zh">表現量度</span></td>
+                <td><span class="en">1 pt / clean square / step; 10,000 steps → max 20,000</span><span class="zh">每步每乾淨格 1 分；10,000 步最高 20,000</span></td>
+              </tr>
+              <tr>
+                <th>E</th>
+                <td><span class="en">Environment</span><span class="zh">環境</span></td>
+                <td><span class="en">Two squares A/B</span><span class="zh">兩格 A／B</span></td>
+              </tr>
+              <tr>
+                <th>A</th>
+                <td><span class="en">Actuators</span><span class="zh">執行器</span></td>
+                <td><span class="en">Left, Right, Suck, NoOp</span><span class="zh">左、右、吸、NoOp</span></td>
+              </tr>
+              <tr>
+                <th>S</th>
+                <td><span class="en">Sensors</span><span class="zh">傳感器</span></td>
+                <td><span class="en">Location + Clean/Dirty</span><span class="zh">位置 + 乾淨／髒</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="en"><strong>Six environment property pairs</strong></p>
+          <p class="zh"><strong>六對環境屬性</strong></p>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Pair／對</th>
+                <th>One pole／一端</th>
+                <th>Other pole／另一端</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Observable</td>
+                <td><span class="en">Fully</span><span class="zh">完全可觀察</span></td>
+                <td><span class="en">Partially</span><span class="zh">部分可觀察</span></td>
+              </tr>
+              <tr>
+                <td>Determinism</td>
+                <td><span class="en">Deterministic</span><span class="zh">確定</span></td>
+                <td><span class="en">Stochastic</span><span class="zh">隨機</span></td>
+              </tr>
+              <tr>
+                <td>Episode</td>
+                <td><span class="en">Episodic</span><span class="zh">情節式</span></td>
+                <td><span class="en">Sequential</span><span class="zh">序列式</span></td>
+              </tr>
+              <tr>
+                <td>Dynamics</td>
+                <td><span class="en">Static</span><span class="zh">靜態</span></td>
+                <td><span class="en">Dynamic</span><span class="zh">動態</span></td>
+              </tr>
+              <tr>
+                <td>Values</td>
+                <td><span class="en">Discrete</span><span class="zh">離散</span></td>
+                <td><span class="en">Continuous</span><span class="zh">連續</span></td>
+              </tr>
+              <tr>
+                <td>Agents</td>
+                <td><span class="en">Single-agent</span><span class="zh">單代理人</span></td>
+                <td><span class="en">Multiagent</span><span class="zh">多代理人</span></td>
+              </tr>
+            </tbody>
+          </table>
 
           <h3>How the exam uses this chapter</h3>
           <div class="en">
