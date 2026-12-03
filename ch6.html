@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ch6 — Logical Agents · CISC3012 Review</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="index.html">CISC3012 Review</a>
+        <nav>
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="ch1.html">Ch1</a>
+          <a data-nav href="ch2.html">Ch2</a>
+          <a data-nav href="ch3.html">Ch3</a>
+          <a data-nav href="ch4.html">Ch4</a>
+          <a data-nav href="ch5.html">Ch5</a>
+          <a data-nav href="ch6.html">Ch6</a>
+          <a data-nav href="practice.html">Wrong Book／錯題本</a>
+        </nav>
+      </header>
+
+      <nav class="subnav" aria-label="Chapter sections">
+        <a href="#glance">Glance</a>
+        <a href="#keywords">Keywords</a>
+        <a href="#ppt">PPT對照</a>
+        <a href="#examples">Examples</a>
+        <a href="#mcq">MCQ</a>
+        <a href="#written">Written</a>
+        <a href="#check">Self-check</a>
+      </nav>
+
+      <main>
+        <h1>Chapter 6 — Logical Agents</h1>
+        <p class="en">
+          Search turns the current percept into an initial state and grows a tree from operators. It does not recover an attribute the percept never contained, and it does not reuse past knowledge.
+          A knowledge-based agent stores sentences, is told new percepts, and is asked what follows. The written question is this chapter: how propositional logic differs from first-order logic, and why first-order logic is the better language for that agent.
+        </p>
+        <p class="zh">
+          搜尋把當下的感知變成初始狀態，再用算子長出一棵樹。感知裡沒有的屬性，搜尋補不回來，它也不重用過去的知識。
+          知識庫代理人把句子存起來，被告訴新的感知，再被問由此可以得出什麼。書面題就在本章：命題邏輯和一階邏輯差在哪裡，以及為什麼一階邏輯更適合這個代理人。
+        </p>
+
+        <section id="glance" aria-labelledby="glance-heading">
+          <h2 id="glance-heading">Chapter at a Glance</h2>
+          <p class="en">
+            Read this before the cards. The walkthrough repeats the same argument with the Wumpus numbers and the logical symbols filled in.
+            The final’s written question is here, 40% in the course style, about 15 minutes, parts (a) and (b).
+          </p>
+          <p class="zh">先記住這張地圖。對照卡會把 Wumpus 的數字和邏輯符號補上。期末申論在本章，課程風格是 40%、約 15 分鐘，分成 (a) 和 (b)。</p>
+
+          <h3>What you must be able to explain</h3>
+          <div class="en">
+            <ol>
+              <li>
+                <strong>A knowledge-based agent remembers sentences and reasons.</strong>
+                The central component is the knowledge base, a set of representations of facts. Each representation is a logical sentence.
+                TELL adds sentences, including percepts. ASK queries what the knowledge base contains. The inference engine, the slide’s example is a DBMS, answers the query from what was told.
+                This matters when the environment is only partly observable and the result of an action may be unknown. The Wumpus world is that environment.
+              </li>
+              <li>
+                <strong>Propositional logic names every fact with a truth value.</strong>
+                A proposition is a Boolean variable. The syntax has True, False, symbols such as P and Q, and the connectives ∧, ∨, ⇒, ⇔, ¬, with parentheses.
+                Meaning is an assignment of true or false, summarized by a truth table. n symbols give 2<sup>n</sup> rows.
+                The pit-and-breeze sample is R1 through R5. Seven symbols give 128 rows. A 4×4 agent is about 120 sentences and at least 64 symbols, and four facings multiply the movement rules. The lecture’s name for the weakness is lack of expressiveness.
+              </li>
+              <li>
+                <strong>First-order logic talks about objects, relations, and a whole domain at once.</strong>
+                It is also called predicate logic. A model still says what is true, and it also has a domain of objects.
+                Quantifiers do the copying that propositional logic made the writer do: ∀x King(x) ⇒ Person(x), and ∃x Crown(x) ∧ OnHead(x, John).
+                The same idea rewrites the Wumpus rules once, and the lecture says the result translates directly into Prolog. Categories, temporal logic, and events are still missing.
+              </li>
+            </ol>
+          </div>
+          <p class="zh">
+            三條主線：知識庫代理人記住句子並做推理。中心部件是知識庫，一組關於世界的事實表示。每一個表示叫做一個邏輯句子。TELL 加入句子，包括感知。ASK 查詢知識庫裡有什麼。推論引擎，投影片的例子是 DBMS，根據已被告知的句子回答查詢。環境只是部分可觀察、動作結果可能未知時，這件事就重要。Wumpus 世界就是那個環境。命題邏輯用真值替每一件事實命名。命題是布林變數。語法有 True、False、像 P 和 Q 的符號，以及連接詞 ∧、∨、⇒、⇔、¬，還有括號。意義是真或假的指派，用真值表整理。n 個符號有 2<sup>n</sup> 列。深坑和微風的例子是 R1 到 R5。七個符號有 128 列。4×4 的代理人大約 120 個句子、至少 64 個符號，四個朝向會把移動規則再乘上去。講義給這個弱點的名字是缺乏表達力。一階邏輯一次談對象、關係和整個論域。它也叫謂詞邏輯。模型仍然說明什麼為真，並且另外有一個由對象組成的論域。量詞做的抄寫工作，是命題邏輯留給寫的人的：∀x King(x) ⇒ Person(x)，以及 ∃x Crown(x) ∧ OnHead(x, John)。同一想法把 Wumpus 的規則寫一次。講義說結果可以直接翻譯成 Prolog。分類、時態邏輯和事件仍然沒有。
+          </p>
+        </section>
+
+        <section id="keywords" aria-labelledby="keywords-heading">
+          <h2 id="keywords-heading">Must-know Keywords</h2>
+          <p class="en">Learn the English term. The Chinese line is the lecture’s point in plain words.</p>
+          <p class="zh">關鍵詞用英文。中文用來對上投影片的意思。</p>
+          <ul>
+            <li>
+              <strong>Knowledge base (KB)</strong> — the agent’s memory. A set of representations of facts about the world. Each representation is a logical sentence. Past knowledge lives here. Search did not use it.
+              <span class="zh">代理人的記憶。一組關於世界的事實表示。每一個表示是一個邏輯句子。過去的知識放在這裡。搜尋沒有用到它。</span>
+            </li>
+            <li>
+              <strong>TELL / ASK</strong> — TELL adds new sentences, including percepts. ASK queries which sentences the KB contains. The inference engine answers the ASK from the sentences that were TELLed. The slide’s picture is a DBMS, and the label on the reasoning step is the arithmetic query.
+              <span class="zh">TELL 加入新句子，包括感知。ASK 查詢知識庫含有哪些句子。推論引擎根據 TELL 進去的句子回答 ASK。投影片的圖是一個 DBMS，推理那一步的例子是算術查詢。</span>
+            </li>
+            <li>
+              <strong>Wumpus PEAS</strong> — +1000 for the gold, −1000 for a pit or a living wumpus, −1 per action, −10 for using the arrow. A 4×4 grid the player does not know. Start in [1,1], facing right. Gold and wumpus are placed at random, uniformly, on squares other than [1,1]. Every other square is a pit with probability 0.2.
+              <span class="zh">撿到金子 +1000，掉進深坑或被活的 wumpus 殺死 −1000，每個動作 −1，用掉箭 −10。4×4 的格子，玩家並不知道。從 [1,1] 出發，面向右。金子和 wumpus 在 [1,1] 以外的格子上均勻隨機放置。其餘每一格是深坑的機率是 0.2。</span>
+            </li>
+            <li>
+              <strong>Percept vector</strong> — five elements [St, Bz, Gtr, Bp, Scr]: stench, breeze, glitter, bump, scream. In [2,3] the example is [Stench, Breeze, Glitter, None, None]. The agent senses its own square only.
+              <span class="zh">五個元素 [St, Bz, Gtr, Bp, Scr]：臭味、微風、耀眼、撞擊、尖叫。在 [2,3] 的例子是 [Stench, Breeze, Glitter, None, None]。代理人只感知自己所在的那一格。</span>
+            </li>
+            <li>
+              <strong>Proposition / literal</strong> — a proposition is a Boolean variable. An atomic sentence, called a literal on this slide, contains one symbol, such as P or ¬Q. A complex sentence is built from atomic sentences with connectives.
+              <span class="zh">命題是布林變數。原子句在這一頁也叫 literal，只含一個符號，例如 P 或 ¬Q。複雜句由原子句用連接詞組成。</span>
+            </li>
+            <li>
+              <strong>Connectives</strong> — ¬ negation, ∧ conjunction, ∨ disjunction, ⇒ implication (“if P then Q”; antecedent or premise, then conclusion or consequent), ⇔ bidirectional. True, False, and a propositional symbol are themselves sentences.
+              <span class="zh">¬ 否定，∧ 合取，∨ 析取，⇒ 蘊涵（若 P 則 Q；前件或前提，然後是結論或後件），⇔ 雙向。True、False，以及一個命題符號，本身就是句子。</span>
+            </li>
+            <li>
+              <strong>Truth table / inference rule</strong> — semantics sends a sentence to {True, False} by assigning truth values to symbols. n symbols give 2<sup>n</sup> rows, O(2<sup>n</sup>). An inference rule is a pattern: B is concluded from A, written A ⊢ B. Equivalences may be used as rules. The lecture prefers rules once the table is too large.
+              <span class="zh">語意把句子送到 {True, False}，做法是替符號指派真值。n 個符號有 2<sup>n</sup> 列，即 O(2<sup>n</sup>)。推論規則是一種模式：由 A 得出 B，寫成 A ⊢ B。等價式也可以當規則。表太大時，講義偏好規則。</span>
+            </li>
+            <li>
+              <strong>Expressiveness</strong> — propositional logic must list every similar variable. Four facings multiply the movement rules by four for every action. It still works on 4×4. On 10×10 or 100×100 there are too many distinct propositions. First-order logic is the more powerful device.
+              <span class="zh">命題邏輯必須把每一個相似的變數列出來。四個朝向讓每一個動作的移動規則乘上四。它在 4×4 上仍然做得到。到了 10×10 或 100×100，不同的命題就太多。更有力的工具是一階邏輯。</span>
+            </li>
+            <li>
+              <strong>Object, predicate, function</strong> — a relation is a link among objects and is also called a predicate. A function is a relation that returns one object for one input object. Almost any fact is objects plus properties or relations. The picture is the list of sums against +(x, x) = 2x.
+              <span class="zh">關係是對象之間的連結，也叫謂詞。函數也是關係，給一個對象就傳回唯一的一個對象。幾乎任何事實都是對象加上性質或關係。圖是一長串加法，對上 +(x, x) = 2x。</span>
+            </li>
+            <li>
+              <strong>Model and domain</strong> — a model is a combination of truth values of the variables in a sentence. In propositional logic those variables are only True or False. A first-order model also contains objects. The domain is the set of possible objects, the domain elements, in the KB.
+              <span class="zh">模型是句子裡那些變數的一組真值組合。在命題邏輯裡，那些變數只有 True 或 False。一階模型另外還有對象。論域是知識庫裡可能的對象，也就是論域元素，所成的集合。</span>
+            </li>
+            <li>
+              <strong>Term / atomic sentence</strong> — a term is a constant (1, a, peter), a variable (X, Y, Human), or a function (fatherof(peter), plus(1, 2)). An atomic sentence is a predicate plus terms, the sort of fact Prolog stores: brother(richard, john).
+              <span class="zh">項是常數（1、a、peter）、變數（X、Y、Human），或函數（fatherof(peter)、plus(1, 2)）。原子句是謂詞加上項，也就是 Prolog 存放的那種事實：brother(richard, john)。</span>
+            </li>
+            <li>
+              <strong>Quantifiers</strong> — ∀ is “for all” domain elements and is a conjunction over the domain. ∃ is “there exists” and is a disjunction. ⇒ is the natural partner of ∀. ∧ is the natural partner of ∃. The order of different quantifiers is not commutative. Prolog uses only ∀, because either one can define the other.
+              <span class="zh">∀ 是「對每一個」論域元素，它是論域上的合取。∃ 是「存在」，它是析取。⇒ 是 ∀ 的自然搭配。∧ 是 ∃ 的自然搭配。不同量詞的順序不能交換。Prolog 只用 ∀，因為兩者可以互相定義。</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="ppt" aria-labelledby="ppt-heading">
+          <h2 id="ppt-heading">PPT對照 Walkthrough</h2>
+          <p class="en">
+            Eleven topic cards, in lecture order. Each card restates the slides. Read the English bullets as the exam wording. Use the Chinese line to check the point.
+          </p>
+          <p class="zh">十一張主題卡，按講義順序。英文是考試用語，中文用來確認你看懂。本頁不提供 PPT 下載。</p>
+
+          <article class="ppt-card">
+            <h3>Knowledge-based agent <span class="zh">句子、TELL、ASK、推論引擎</span></h3>
+            <div class="en">
+              <ul>
+                <li>Previous agents solve problems by searching. The current percept becomes the initial state. The initial state plus the operators becomes a tree.</li>
+                <li>Unobserved information is the gap. A percept does not directly provide certain important attributes. Searching cannot help, and it does not use past knowledge.</li>
+                <li>Reusing knowledge, or reasoning about knowledge, can provide or generate what was not observed. New facts are concluded under logical reasoning. Reasoning matters especially in partially observable problems, where the result of an action may be unknown.</li>
+                <li>The central component of a KB agent is its memory, the knowledge base. A KB is a set of representations of facts about the world. Each representation is a logical sentence. The slide sets this beside a database and labels the KB as past knowledge.</li>
+                <li>Two procedures work with a KB. TELL adds new sentences, and the slide’s examples of those sentences are percepts. ASK queries what sentences the KB contains.</li>
+                <li>The other main component is the inference engine. The example is a DBMS. It answers the ASK from the sentences that were TELLed. The picture is “1+1=2” told, “1+1=?” asked, and the engine answering by reasoning.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              前面的代理人用搜尋解題。當下的感知變成初始狀態。初始狀態加上算子變成一棵樹。缺口是沒有觀察到的資訊。感知並不直接提供某些重要屬性。搜尋幫不上忙，而且它不用過去的知識。重用知識，或對知識做推理，可以提供或產生沒觀察到的東西。新事實是在邏輯推理之下得出的。推理在部分可觀察的問題裡特別重要，因為動作的結果可能未知。KB 代理人的中心部件是它的記憶，也就是知識庫。知識庫是一組關於世界的事實表示。每一個表示是一個邏輯句子。投影片把這放在資料庫旁邊，並把知識庫標成過去的知識。和知識庫共事的程序有兩個。TELL 加入新句子，投影片說的那些句子是感知。ASK 查詢知識庫含有哪些句子。另一個主要部件是推論引擎。例子是 DBMS。它根據 TELL 進去的句子回答 ASK。圖是被告知「1+1=2」，被問「1+1=?」，引擎用推理回答。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> TELL writes. ASK reads a query. The engine is what makes the answer follow. A choice that swaps TELL and ASK, or that says search already stores the unobserved attributes, reverses the opening slides.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Wumpus PEAS: score, grid, start <span class="zh">+1000、−1000、−1、−10</span></h3>
+            <div class="en">
+              <ul>
+                <li>The Wumpus world is the partially observable example. The words on the opening picture are breeze (風), pit (深坑), and stench (臭味). The initial state has an arrow.</li>
+                <li>PEAS is how the previous problem is made precise: Performance, Environment, Actuators, Sensors.</li>
+                <li>Performance: +1000 for picking up the gold. −1000 for falling into a pit or being killed by the wumpus. −1 for each action taken. −10 for using up the arrow.</li>
+                <li>Environment: a 4×4 grid of rooms. The player does not know that, and explores. The agent always starts in [1,1], facing right.</li>
+                <li>The gold and the wumpus are placed randomly and uniformly on squares other than [1,1]. Every square except [1,1] may be a pit, with probability 0.2.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Wumpus 世界是部分可觀察的例子。開場那張圖上的詞是 breeze（風）、pit（深坑）、stench（臭味）。初始狀態有一支箭。PEAS 把前面那個問題寫精確：Performance、Environment、Actuators、Sensors。表現：撿到金子 +1000。掉進深坑，或被 wumpus 殺死，−1000。每採取一個動作 −1。用掉箭 −10。環境：4×4 的房間格子。玩家並不知道，要自己探索。代理人永遠從 [1,1] 出發，面向右。金子和 wumpus 在 [1,1] 以外的格子上隨機且均勻地放置。除了 [1,1]，每一格都可能是深坑，機率 0.2。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> 0.2 is the pit probability, not the share of unwinnable worlds. [1,1] is exempt from the pit coin-flip, and it is also excluded from the random placement of the gold and the wumpus. The start facing is right, not up.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Wumpus PEAS: actions and five percepts <span class="zh">箭只用一次，尖叫傳遍每一格</span></h3>
+            <div class="en">
+              <ul>
+                <li>Actuators: move forward, turn left, and turn right by 90°. If there is a wall, forward has no effect and the agent receives a bump. Grab picks up an object in the same square.</li>
+                <li>Shoot fires an arrow in a straight line in the facing direction. The arrow continues until it hits the wumpus or a wall. It can be used only once, and that use is the −10. The agent dies if it enters a square with a pit or with a living wumpus. Entering is safe if the wumpus is dead.</li>
+                <li>Five percepts. Stench: in the square that contains the wumpus, alive or dead, and in the directly adjacent squares. Breeze: in a square directly adjacent to a pit. Glitter: in the square containing the gold. Bump: when the agent walks into a wall. Scream: in every square [x, y], when the wumpus is killed.</li>
+                <li>The percept is a five-element state [St, Bz, Gtr, Bp, Scr]. In [2,3] the example is [Stench, Breeze, Glitter, None, None].</li>
+                <li>The agent cannot perceive the locations adjacent to itself, only its own location, so this is a typical partially observable environment. Actions are contingent, meaning nondeterministic. Moving forward has an unknown result: safe, or die.</li>
+                <li>In most cases the agent can retrieve the gold safely. In about 21% of the environments there is no way to succeed. The examples are pits surrounding the gold, and gold sitting in a pit. Thinking logically lets the agent take the actions that have been proved correct.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              致動器：向前、左轉、右轉 90°。若有牆，向前沒有效果，代理人收到 bump。Grab 撿起同一格裡的物件。Shoot 沿面向的方向直線射出一支箭。箭一直飛到打中 wumpus 或牆。只能用一次，這一次就是那個 −10。代理人若走進有深坑的格子，或有活 wumpus 的格子，就會死。wumpus 已經死了，走進那一格是安全的。五種感知。臭味：在有 wumpus 的那一格，不論死活，以及直接相鄰的格子。微風：在直接鄰接深坑的格子。耀眼：在有金子的那一格。撞擊：走進牆的時候。尖叫：wumpus 被殺死時，每一格 [x, y] 都感知得到。感知是五元狀態 [St, Bz, Gtr, Bp, Scr]。在 [2,3] 的例子是 [Stench, Breeze, Glitter, None, None]。代理人不能感知自己鄰近的位置，只能感知自己的位置，所以這是典型的部分可觀察環境。動作是偶發的，也就是非確定的。向前走的結果未知：安全，或死亡。大多數情況下，代理人可以安全取回金子。大約 21% 的環境沒有辦法成功。例子是金子周圍都是深坑，以及金子本身在深坑裡。合乎邏輯地思考，讓代理人採取已經被證明正確的動作。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Stench includes the wumpus’s own square, dead or alive, plus the neighbors. Breeze is stated for a square adjacent to a pit. Scream is everywhere, not only where the arrow hits. 21% is “no way to succeed,” not the pit probability 0.2.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Propositional logic: syntax <span class="zh">命題是布林變數，五個連接詞</span></h3>
+            <div class="en">
+              <ul>
+                <li>A proposition is a Boolean variable. The syntax includes the logical constants True and False, propositional symbols such as P and Q, and the connectives ∧, ∨, ⇒, ⇔, ¬, together with parentheses.</li>
+                <li>True and False are sentences. A propositional symbol is itself a sentence.</li>
+                <li>A sentence is also formed by combining sentences with one of the five connectives. ¬ is negation. ∧ is conjunction. ∨ is disjunction. ⇒ is implication: P ⇒ Q means if P then Q. The left side is the antecedent or premise. The right side is the conclusion or consequent. ⇔ is bidirectional.</li>
+                <li>An atomic sentence, also called a literal here, contains one symbol. The examples are P and ¬Q. A complex sentence is constructed from atomic sentences using the connectives.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              命題是布林變數。語法包括邏輯常數 True 和 False、像 P 和 Q 這樣的命題符號，以及連接詞 ∧、∨、⇒、⇔、¬，還有括號。True 和 False 是句子。命題符號本身也是句子。句子也可以由句子配上五個連接詞之一組成。¬ 是否定。∧ 是合取。∨ 是析取。⇒ 是蘊涵：P ⇒ Q 的意思是若 P 則 Q。左邊是前件或前提。右邊是結論或後件。⇔ 是雙向。原子句在這裡也叫 literal，只含一個符號。例子是 P 和 ¬Q。複雜句由原子句用連接詞構成。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> ⇒ is “if P then Q,” not “if and only if.” ⇔ is the biconditional. Quantifiers, constants such as peter, and function symbols are not in this syntax. They arrive with first-order logic.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Propositional logic: semantics and R1–R5 <span class="zh">七個符號，128 列</span></h3>
+            <div class="en">
+              <ul>
+                <li>Semantics maps a sentence to {True, False}. It assigns True or False to the symbols. The easiest summary of the combinations is a truth table.</li>
+                <li>The sample knowledge base defines only pits and breezes. Each square needs one proposition. Pi,j is true if there is a pit in [i, j]. Bi,j is true if there is a breeze in [i, j]. Those propositions are sentences, stored as rules.</li>
+                <li>R1: ¬P1,1. There is no pit in [1,1].</li>
+                <li>A square is breezy if and only if a neighboring square has a pit. Every square must be stated. The slide shows several, not the whole grid. Breeze percepts arrive from the agent at runtime. The KB then contains five rules.</li>
+                <li>R1: ¬P1,1. R2: B1,1 ⇔ (P1,2 ∨ P2,1). R3: B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1). R4: ¬B1,1. R5: B2,1.</li>
+                <li>Inference asks a query of this KB. The printed query is whether [1,2] is a pit, that is whether P1,2 is true. The method shown is a truth table. R1 through R5 use 7 symbols, so the table has 128 rows.</li>
+                <li>A large KB has thousands of variables. The truth table then needs a huge amount of memory. n symbols give 2<sup>n</sup> rows, O(2<sup>n</sup>), which the lecture calls prohibited. Constructing and searching the table also takes too much time. The preference is simple inference rules instead of truth tables.</li>
+                <li>An inference rule captures a pattern in which B is derived from A, written A ⊢ B. All logical equivalences can be used as inference rules. The equivalence list itself is a figure, so it is not copied here.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              語意把句子對到 {True, False}。它替符號指派 True 或 False。組合最容易的整理方式是真值表。這個小型知識庫只定義深坑和微風。每一格需要一個命題。若 [i, j] 有深坑，Pi,j 為真。若 [i, j] 有微風，Bi,j 為真。這些命題被當成句子，以規則存進知識庫。R1：¬P1,1。 [1,1] 沒有深坑。一格有微風，若且唯若鄰格有深坑。每一格都必須寫出來。投影片只展示其中幾格，不是整張格子。微風的感知是執行時從代理人來的。知識庫於是有五條規則。R1：¬P1,1。R2：B1,1 ⇔ (P1,2 ∨ P2,1)。R3：B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1)。R4：¬B1,1。R5：B2,1。推論對這個知識庫提出查詢。印出來的查詢是 [1,2] 是否為深坑，也就是 P1,2 是否為真。展示的方法是真值表。R1 到 R5 用了 7 個符號，所以表有 128 列。大型知識庫有成千上萬個變數。真值表就需要大量記憶體。n 個符號有 2<sup>n</sup> 列，即 O(2<sup>n</sup>)，講義說這不可行。建造和搜尋這張表的時間也不短。偏好是用簡單的推論規則，而不是真值表。推論規則抓住一種模式：由 A 得出 B，寫成 A ⊢ B。所有邏輯等價式都可以當推論規則。等價式的清單本身是圖，所以這裡不抄。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> 128 is 2<sup>7</sup>, not 7×2 and not the later “about 120 sentences.” R4 and R5 are percepts. R1 is the known safe start. The biconditional in R2 and R3 is ⇔, and the neighboring pits are joined by ∨. The slide asks whether P1,2 is true and does not print the finished 128-row table.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>A propositional Wumpus agent <span class="zh">約 120 句，至少 64 個符號</span></h3>
+            <div class="en">
+              <ul>
+                <li>Finding pits and wumpuses for every [x, y] needs breeze rules, stench rules, and wumpus rules.</li>
+                <li>At least one wumpus: W1,1 ∨ W1,2 ∨ … ∨ W4,4. At most one wumpus: for any two squares, one of them must be wumpus-free.</li>
+                <li>For a 4×4 world there are about 120 sentences, containing at least 64 distinct symbols. Each square has many percepts: S, B, W, P, and so on.</li>
+                <li>Location and orientation are tracked separately. In every square the player may face up, down, left, or right. Letting the player move forward multiplies the number of rules by 4 for every action. Too many rules, and reasoning gets less efficient.</li>
+                <li>It still works in a small 4×4 domain. The question on the next slide is 10×10, and then 100×100. The main problem is too many distinct propositions. The weakness is lack of expressiveness (表達能力): every similar variable must be listed. The more powerful device is first-order logic, also called predicate logic.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              替每一個 [x, y] 找出深坑和 wumpus，需要微風的規則、臭味的規則，以及 wumpus 的規則。至少一隻 wumpus：W1,1 ∨ W1,2 ∨ … ∨ W4,4。最多一隻：任意兩格之中，必有一格沒有 wumpus。4×4 的世界大約有 120 個句子，含有至少 64 個不同的符號。每一格有許多感知：S、B、W、P，等等。位置和朝向另外追蹤。在每一格，玩家可能面向上、下、左或右。要讓玩家向前走，每一個動作的規則數就乘上 4。規則太多，推理的效率就變差。它在小型的 4×4 領域仍然做得到。下一頁的問題是 10×10，然後是 100×100。主要問題是不同的命題太多。弱點是缺乏表達力：每一個相似的變數都必須列出來。更有力的裝置是一階邏輯，也叫謂詞邏輯。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Keep the two counts apart. About 120 sentences and at least 64 symbols is the 4×4 inventory on this slide. “1000+ rules” is the later comparison slide, after similar objects and the four facings have been cited as the reason the list explodes. Neither number is 2<sup>7</sup>.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>First-order logic <span class="zh">對象、關係、可以直接寫成 Prolog</span></h3>
+            <div class="en">
+              <ul>
+                <li>Propositional logic is not expressive enough. Even the simple 4×4 world needs a huge number of rules, and the slide writes 1000+. It has no power over a group of similar objects. Every object is specified individually. Every square needs its own set of propositions.</li>
+                <li>First-order logic introduces objects, and properties or relations, also called predicates, to overcome that weakness. The picture is the list 1+1=2, 2+2=4, …, 1000+1000=2000, against the one rule +(x, x) = 2x.</li>
+                <li>A relation is a link among objects, also called a predicate. The slide asks whether this is like a relational database. A function is also a relation: one input object, one unique output object. Almost any fact is a combination of objects and properties or relations.</li>
+                <li>Why FOL: almost any of our concepts can be expressed in it. It can express anything that can be programmed, in the sense that it translates directly and easily into Prolog.</li>
+                <li>The drawbacks on the same slide: FOL has no mechanisms for categories or classification, for time (temporal logic), or for events.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              命題邏輯的表達力不夠。即使是簡單的 4×4，也需要數量龐大的規則，投影片寫的是 1000+。它沒有能力處理一群相似的對象。每一個對象都要個別指明。每一格都需要自己的一組命題。一階邏輯引入對象，以及性質或關係（也叫謂詞），用來克服這個弱點。圖是清單 1+1=2、2+2=4、一直到 1000+1000=2000，對上單一規則 +(x, x) = 2x。關係是對象之間的連結，也叫謂詞。投影片問這是不是像關聯式資料庫。函數也是一種關係：一個輸入對象，一個唯一的輸出對象。幾乎任何事實都是對象與性質或關係的組合。為什麼用 FOL：我們的概念幾乎都可以用它表達。它能表達任何可以寫成程式的東西，意思是可以直接、容易地翻譯成 Prolog。同一頁的缺點：FOL 沒有分類的機制，沒有時間（時態邏輯），也沒有事件。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Anything that can be programmed” is the lecture’s claim about translation into Prolog. It is not a claim that FOL already contains categories, time, and events. Those three are the drawbacks printed underneath.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>PL versus FOL <span class="zh">x 是真值，brother(x, y) 的 x 是對象</span></h3>
+            <div class="en">
+              <ul>
+                <li>PL considers only facts and truth values. x is True or False. It uses semantic interpretation, a truth table or inference rules, and checks whether the sentence is true or false.</li>
+                <li>FOL considers relations with objects. brother(x, y) is True or False, and x and y are any objects, not only True or False. Under relations, similar objects are handled easily. FOL also uses semantic interpretation.</li>
+                <li>A model is a combination of truth values of the variables in a sentence. In PL, only True or False exists for those variables.</li>
+                <li>An FOL model contains more than true and false. It contains objects. The example is father(X, Y) ⇒ male(X). The objects that make father(X, Y) true, such as X = peter and Y = john, are searched for in the KB, the facts available to Prolog.</li>
+                <li>The domain of an FOL model is the set of possible objects, the domain elements, in the KB.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              命題邏輯只考慮事實和真值。x 是 True 或 False。它使用語意解釋，也就是真值表或推論規則，並檢查句子為真還是為假。一階邏輯考慮的是帶著對象的關係。brother(x, y) 為 True 或 False，而 x 和 y 是任何對象，不只是 True 或 False。在關係之下，相似的對象很容易一起處理。一階邏輯同樣使用語意解釋。模型是句子裡那些變數的一組真值組合。在命題邏輯裡，那些變數只有 True 或 False。一階模型含有的不只是真和假。它含有對象。例子是 father(X, Y) ⇒ male(X)。哪些對象能使 father(X, Y) 為真，例如 X = peter、Y = john，要到知識庫裡找，也就是 Prolog 可用的那些事實。一階模型的論域，是知識庫裡可能對象（論域元素）的集合。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Both languages check truth. The difference is what the variables stand for, and what a model contains. “FOL does not use semantics” contradicts the comparison slide. “PL variables range over objects” contradicts it the other way.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>FOL syntax <span class="zh">五個對象、項、原子句</span></h3>
+            <div class="en">
+              <ul>
+                <li>The figure’s domain has five objects. Under them: two binary relations, brother and onhead; three unary relations, person, king, and crown; one unary function, left-leg.</li>
+                <li>A term is a logical expression of an object. Terms are constant symbols (1, a, b, peter), variables (X, Y, Human), and function symbols (fatherof(peter), plus(1, 2)).</li>
+                <li>An atomic sentence is a relation plus objects. These are the facts in Prolog: a predicate symbol plus terms. Examples: brother(richard, john), and married(father(richard), mother(john)).</li>
+                <li>A complex sentence joins atomic sentences with connectives. Examples: brother(richard, john) ∧ brother(john, richard), and older(john, 30) ⇒ ¬younger(john, 30).</li>
+              </ul>
+            </div>
+            <p class="zh">
+              圖裡的論域有五個對象。在它們之下：兩個二元關係 brother 和 onhead；三個一元關係 person、king、crown；一個一元函數 left-leg。項是對象的邏輯表達式。項包括常數符號（1、a、b、peter）、變數（X、Y、Human），以及函數符號（fatherof(peter)、plus(1, 2)）。原子句是關係加上對象。這些就是 Prolog 裡的事實：謂詞符號加上項。例子：brother(richard, john)，以及 married(father(richard), mother(john))。複雜句用連接詞把原子句接起來。例子：brother(richard, john) ∧ brother(john, richard)，以及 older(john, 30) ⇒ ¬younger(john, 30)。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> A term names an object. It is not by itself true or false. The atomic sentence, predicate applied to terms, is what is true or false. left-leg is the function. brother and onhead are the binary relations. Do not swap those two lists.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Quantifiers <span class="zh">⇒ 配 ∀，∧ 配 ∃，順序不能換</span></h3>
+            <div class="en">
+              <ul>
+                <li>Quantifiers state a property of a whole collection of objects. ∀, universal quantification, means all domain elements in the KB, read “for all.” The example is “All kings are persons”: ∀x King(x) ⇒ Person(x). If x is a king, then x is a person. x is a variable and is written in lowercase. A constant is a ground term.</li>
+                <li>∀x King(x) ⇒ Person(x) is true exactly when the sentence stays true for every domain element. The extended interpretation on the slide is Richard the Lionheart, King John, Richard’s left leg, John’s left leg, and the crown. The universal quantifier produces that list of similar sentences and so reduces the work. In PL, the writer makes every one of those sentences.</li>
+                <li>∃, existential quantification, means some domain elements, read “there exists” or “for some.” The example is ∃x Crown(x) ∧ OnHead(x, John). If a domain element satisfies the sentence, it is true.</li>
+                <li>∧ together with ∀ is too strong. ⇒ together with ∃ is too weak. ⇒ is the natural connective with ∀. ∧ is the natural connective with ∃.</li>
+                <li>Nested quantifiers of the same kind can be written together: ∀x ∀y Brother(x, y) ⇒ Sibling(x, y) may be written ∀x, y. Mixed quantifiers cannot. ∀x ∃y Loves(x, y) means everybody loves somebody. ∃y ∀x Loves(x, y) means there is somebody loved by everybody. Quantifiers are not commutative. Parentheses set the scope, as in ∃y (∀x Loves(x, y)). The slide compares the order with a query: project then join, or join then project.</li>
+                <li>∀ is a conjunction over the domain. ∃ is a disjunction. De Morgan’s laws apply: ∀x ¬P ≡ ¬∃x P, ∀x P ≡ ¬∃x ¬P, ¬∀x P ≡ ∃x ¬P, and ∃x P ≡ ¬∀x ¬P. Only one of the two is necessary. That is why Prolog uses only ∀.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              量詞用來表達一整群對象的性質。∀，全稱量化，意思是知識庫裡的每一個論域元素，讀成「對所有」。例子是「所有國王都是人」：∀x King(x) ⇒ Person(x)。若 x 是國王，則 x 是人。x 是變數，用小寫。常數是 ground term。∀x King(x) ⇒ Person(x) 為真，正好是這句話對每一個論域元素都仍然為真。投影片上的擴充解釋是 Richard the Lionheart、King John、Richard 的左腿、John 的左腿，以及皇冠。全稱量詞產生那一串相似的句子，因此減少工作。在命題邏輯裡，那些句子每一句都要寫的人自己造。∃，存在量化，意思是某些論域元素，讀成「存在」或「對某些」。例子是 ∃x Crown(x) ∧ OnHead(x, John)。若有一個論域元素滿足這個句子，它就為真。∧ 配上 ∀ 太強。⇒ 配上 ∃ 太弱。⇒ 是 ∀ 的自然連接詞。∧ 是 ∃ 的自然連接詞。同類的巢狀量詞可以寫在一起：∀x ∀y Brother(x, y) ⇒ Sibling(x, y) 可以寫成 ∀x, y。混在一起的量詞不行。∀x ∃y Loves(x, y) 的意思是每個人都愛某個人。∃y ∀x Loves(x, y) 的意思是有一個人被每個人愛。量詞不可交換。括號標出範圍，例如 ∃y (∀x Loves(x, y))。投影片把這個順序比成查詢：先投影再連接，或先連接再投影。∀ 是論域上的合取。∃ 是析取。De Morgan 定律適用：∀x ¬P ≡ ¬∃x P、∀x P ≡ ¬∃x ¬P、¬∀x P ≡ ∃x ¬P、∃x P ≡ ¬∀x ¬P。兩者只需要一個。這就是 Prolog 只用 ∀ 的原因。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The king sentence uses ⇒, not ∧. The crown sentence uses ∧, not ⇒. Swapping those is the “too strong / too weak” slide. ∀x ∃y and ∃y ∀x are different sentences. Prolog’s single quantifier is ∀, not ∃.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>The Wumpus world in FOL <span class="zh">時間是參數，微風的規則只寫一次</span></h3>
+            <div class="en">
+              <ul>
+                <li>The agent still receives [Stench, Breeze, Glitter, Bump, Scream]. Because the percept is time-critical, an integer time step is added: percept([S, B, G, None, None], 5). S, B, and G are constant symbols.</li>
+                <li>Actions include Turn(Right), Turn(Left), Forward, and Grab. The objective is to pick the best action among them for any time.</li>
+                <li>Objects in the environment are squares, pits, and the wumpus. A square is named S([x, y]). Adjacent squares are defined by a rule. The rule’s text is a figure, so it is not invented here.</li>
+                <li>Pits do not each need a private name. A unary predicate indicates which squares are pits. The form on the slide is Pit([S([3,1]), S([3,3]), S([4,4])]).</li>
+                <li>There is one wumpus, and it lives in exactly one square, so a function can name that square: Home(wumpus) = S([1,3]). If there were several, the slide writes a predicate in the same style as Pit, wumpus([W([1,3]), W([3,4])]).</li>
+                <li>As the agent moves, its location L([x, y]) changes over time. At(agent, s, t) says that at time t the agent is at s. A history of locations is kept. Properties of the environment stay constant. A square is breezy: ∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s). Smelly has the same shape: ∀s, t At(agent, s, t) ∧ Stench(t) ⇒ Smelly(s).</li>
+              </ul>
+            </div>
+            <p class="zh">
+              代理人收到的仍是 [Stench, Breeze, Glitter, Bump, Scream]。因為感知和時間有關，所以加上一個整數時間步：percept([S, B, G, None, None], 5)。S、B、G 是常數符號。動作包括 Turn(Right)、Turn(Left)、Forward、Grab。目標是在任何時刻，從這些動作裡挑出最好的一個。環境裡的對象是格子、深坑和 wumpus。格子命名為 S([x, y])。相鄰的格子用一條規則定義。規則的文字是圖，所以這裡不編造。深坑不必各自取一個私有名字。一個一元謂詞指出哪些格子是深坑。投影片上的形式是 Pit([S([3,1]), S([3,3]), S([4,4])])。wumpus 只有一隻，而且正好住在一格，所以可以用函數命名那一格：Home(wumpus) = S([1,3])。若有好幾隻，投影片用和 Pit 相同風格的謂詞來寫：wumpus([W([1,3]), W([3,4])])。代理人移動時，位置 L([x, y]) 隨時間改變。At(agent, s, t) 說在時間 t，代理人在 s。位置的歷史被保留。環境的性質保持不變。某一格有微風：∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s)。有臭味的形狀相同：∀s, t At(agent, s, t) ∧ Stench(t) ⇒ Smelly(s)。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The earlier slide said FOL has no temporal logic. This slide does not add temporal logic. It adds an integer argument by hand. Location changes, so it is stored with a time. Breezy(s) does not change with time. The adjacency rule is a figure and is not given a formula on this page.</p>
+          </article>
+        </section>
+
+        <section id="examples" aria-labelledby="examples-heading">
+          <h2 id="examples-heading">Worked Mini-Examples</h2>
+          <p class="en">Three short problems in the lecture’s terms. Use the slide’s squares, symbols, and counts. Do not fill a truth-table row, an adjacency formula, or an equivalence that this extract does not print.</p>
+          <p class="zh">三個小例子都用講義的格子、符號和數字。文字稿沒有印出的真值表列、相鄰公式，以及等價式清單，不要拿來填空。</p>
+
+          <article class="card">
+            <h3>1. Read one percept, and say what is still missing</h3>
+            <div class="en">
+              <p>The agent is in [2,3]. The vector is [Stench, Breeze, Glitter, None, None].</p>
+              <ul>
+                <li><strong>What the five slots say.</strong> Stench and breeze and glitter are present. Bump is absent, so this step did not walk into a wall. Scream is absent, so the wumpus was not just killed. Glitter means the gold is in this square. The score for picking it up is +1000. Grab is the actuator that picks up an object in the same square.</li>
+                <li><strong>What the vector does not say.</strong> The agent does not perceive adjacent squares, only its own location. Stench is compatible with a wumpus here, alive or dead, or in a neighboring square. Breeze is compatible with a pit in an adjacent square. Which neighbor, and whether forward is safe, is not in the percept. Forward is contingent.</li>
+                <li><strong>What the agent does with it.</strong> TELL adds the percept sentence. ASK queries the KB. The inference engine answers from sentences already told, including past percepts. Search, given only this percept as a fresh initial state, does not use that past knowledge.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              代理人在 [2,3]。向量是 [Stench, Breeze, Glitter, None, None]。五個位置在說：有臭味、有微風、有耀眼。沒有撞擊，所以這一步沒有走進牆。沒有尖叫，所以 wumpus 不是剛被殺死。耀眼表示金子在這一格。撿起來的分數是 +1000。Grab 是撿起同一格物件的致動器。向量沒說的：代理人不感知鄰格，只感知自己的位置。臭味可以是 wumpus 就在這裡，不論死活，也可以在鄰格。微風可以是鄰格有深坑。是哪一個鄰居，以及向前是否安全，都不在這個感知裡。向前是偶發的。代理人怎麼用它：TELL 加入這句感知。ASK 查詢知識庫。推論引擎根據已經被告知的句子來回答，包括過去的感知。若搜尋只把這個感知當成一個全新的初始狀態，它不會用到那些過去的知識。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Glitter locates the gold in the current square. It does not locate the wumpus. None in the bump slot is not “no wall exists anywhere.” It is “this action did not hit a wall.”</p>
+          </article>
+
+          <article class="card">
+            <h3>2. Use R1–R5 without inventing the 128-row table</h3>
+            <div class="en">
+              <ul>
+                <li><strong>The five rules.</strong> R1 is ¬P1,1. R2 is B1,1 ⇔ (P1,2 ∨ P2,1). R3 is B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1). R4 is ¬B1,1. R5 is B2,1. R4 and R5 are runtime percepts. R1 is the safe start. R2 and R3 are the “breezy exactly when a neighbor has a pit” rule, written only for the squares the slide shows.</li>
+                <li><strong>Reading R4 with R2.</strong> There is no breeze in [1,1], and a breeze there would mean a pit in [1,2] or [2,1]. The lecture’s official method for the query “is P1,2 true?” is the truth table of the 7 symbols, 128 rows. That table is not printed, so this page does not invent a row. The count to remember is 2<sup>7</sup> = 128, and in general 2<sup>n</sup>, which is why a large KB abandons the table for rules of the form A ⊢ B.</li>
+                <li><strong>Reading R5 with R3 and R1.</strong> There is a breeze in [2,1], so at least one of P1,1, P2,2, P3,1 holds. R1 removes P1,1. The disjunction of the other two remains. The rules do not say which one. That is the partially observed case: a proved disjunction, not a proved pit.</li>
+                <li><strong>Scale.</strong> Doing this for every square, plus stench and wumpus, is the slide’s about 120 sentences and at least 64 symbols. “At least one wumpus” is one big disjunction. “At most one” is a sentence for every pair of squares. Four facings then multiply the movement rules by four.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              五條規則：R1 是 ¬P1,1。R2 是 B1,1 ⇔ (P1,2 ∨ P2,1)。R3 是 B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1)。R4 是 ¬B1,1。R5 是 B2,1。R4 和 R5 是執行時的感知。R1 是安全的起點。R2 和 R3 是「有微風若且唯若鄰格有深坑」，而且只替投影片展示的那些格子寫出來。把 R4 和 R2 一起讀： [1,1] 沒有微風，而那裡若有微風，就表示 [1,2] 或 [2,1] 有深坑。講義對「P1,2 是否為真？」的正式方法，是那 7 個符號的真值表，128 列。那張表沒有印出，所以這裡不編造某一列。要記住的數量是 2<sup>7</sup> = 128，一般是 2<sup>n</sup>。這就是大型知識庫放棄真值表、改用 A ⊢ B 這種規則的原因。把 R5、R3 和 R1 一起讀：[2,1] 有微風，所以 P1,1、P2,2、P3,1 至少有一個成立。R1 排除 P1,1。剩下兩個的析取還在。規則沒有說是哪一個。這就是部分觀察到的情況：證明了一個析取，沒有證明某一個深坑。規模：對每一格都做這件事，再加上臭味和 wumpus，就是投影片說的大約 120 個句子、至少 64 個符號。「至少一隻 wumpus」是一條大析取。「最多一隻」是每一對格子一句。四個朝向再把移動規則乘上四。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> A biconditional plus a missing breeze rules out every pit in that disjunction. A biconditional plus a breeze only keeps the disjunction. Answering “P2,2 is the pit” from R5 alone is stronger than the rules.</p>
+          </article>
+
+          <article class="card">
+            <h3>3. Write the same knowledge once</h3>
+            <div class="en">
+              <ul>
+                <li><strong>The propositional version.</strong> Each square has its own breeze symbol and its own neighbor-disjunction. Orientation copies the movement sentences four times. The comparison slide calls the result 1000+ rules and says similar objects are specified one by one.</li>
+                <li><strong>The first-order version of a breeze.</strong> Squares are objects S([x, y]). The agent’s changing place is At(agent, s, t). The property is constant: ∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s). Stench uses the same sentence with Smelly. One sentence is doing the work of the family R2, R3, and the rest of the grid.</li>
+                <li><strong>One wumpus, or several.</strong> One wumpus is the function Home(wumpus) = S([1,3]). Several are a predicate, wumpus([W([1,3]), W([3,4])]), in the same style as Pit([S([3,1]), S([3,3]), S([4,4])]). The time of a percept is an argument, percept([S, B, G, None, None], 5), not a temporal logic. S, B, and G are constants.</li>
+                <li><strong>Why the quantifier is the point.</strong> ∀x King(x) ⇒ Person(x) stays true for every domain element on the extended interpretation: Richard, John, both left legs, and the crown. PL would store five sentences. ∧ with ∀ would be too strong for that king rule. The crown rule goes the other way: ∃x Crown(x) ∧ OnHead(x, John). These sentences are the ones the lecture says translate directly into Prolog, which is what the TELL/ASK engine is being compared with.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              命題邏輯的版本：每一格有自己的微風符號，以及自己的鄰居析取。朝向把移動的句子抄四次。對照的那一頁把結果稱為 1000+ 條規則，並說相似的對象是一個一個指明的。微風的一階版本：格子是對象 S([x, y])。代理人會變的位置是 At(agent, s, t)。性質是不變的：∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s)。臭味用同一句，換成 Smelly。一個句子做的是 R2、R3，以及格子上其餘那些規則的工作。一隻 wumpus，或多隻：一隻是函數 Home(wumpus) = S([1,3])。多隻是謂詞 wumpus([W([1,3]), W([3,4])])，和 Pit([S([3,1]), S([3,3]), S([4,4])]) 同一種寫法。感知的時間是一個參數，percept([S, B, G, None, None], 5)，不是時態邏輯。S、B、G 是常數。為什麼重點是量詞：∀x King(x) ⇒ Person(x) 對擴充解釋裡的每一個論域元素都仍然為真：Richard、John、兩條左腿，以及皇冠。命題邏輯會存五個句子。把 ∧ 配上 ∀，對國王這條規則來說太強。皇冠那條規則相反：∃x Crown(x) ∧ OnHead(x, John)。這些句子就是講義說可以直接翻譯成 Prolog 的那種，而 TELL／ASK 的引擎一直被拿來和 Prolog 相比。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Quote one quantified sentence and say what it replaces. “FOL is more advanced” with no sentence is the miss the written question is built to catch. The king rule and the breeze rule are both ⇒ with ∀.</p>
+          </article>
+        </section>
+
+        <section id="mcq" aria-labelledby="mcq-heading">
+          <h2 id="mcq-heading">MCQ Drill</h2>
+          <p class="en">
+            Twenty-four questions, options a–e, with All Above and None Above. Check a question to record it.
+            A miss is stored in the <a href="practice.html">Wrong Book／錯題本</a>.
+            The bank covers the knowledge-based agent, Wumpus PEAS, propositional logic, first-order logic, and the difference between them.
+          </p>
+          <p class="zh">二十四題，選項 a–e，含 All Above／None Above。按 Check 會計入成績；答錯會進入錯題本。範圍是知識庫代理人、Wumpus 的 PEAS、命題邏輯、一階邏輯，以及兩者的分別。</p>
+          <div id="mcq-root" data-mcq="assets/data/ch6-mcq.json"></div>
+        </section>
+
+        <section id="written" aria-labelledby="written-heading">
+          <h2 id="written-heading">Written</h2>
+          <p class="en">
+            This is the only written question in the course style used here: 40%, about 15 minutes, parts (a) and (b).
+            The marking points stay visible. Open a model answer only after you have written your own.
+          </p>
+          <p class="zh">這裡是本站這套課程風格裡唯一的申論題：40%，約 15 分鐘，分成 (a) 和 (b)。給分點保持可見。先自己寫完，再打開範答。</p>
+          <div id="written-root" data-written="assets/data/written-ch6.json"></div>
+        </section>
+
+        <section id="check" aria-labelledby="check-heading">
+          <h2 id="check-heading">Quick Self-Check</h2>
+          <p class="en">Cover the answers and say them aloud. If you hesitate, go back to the card named in the answer.</p>
+          <p class="zh">先自己講答案，再展開。猶豫就回到對應的對照卡。</p>
+
+          <details class="card">
+            <summary>1. Why does the lecture leave search and introduce a KB agent?</summary>
+            <p class="en">Search sets the current percept as the initial state and grows a tree from operators. A percept does not directly provide every important attribute, and search does not use past knowledge, so unobserved facts stay missing. Reusing knowledge, or reasoning, can generate them. That matters most when the world is partially observable and an action’s result may be unknown. The memory is the KB, a set of sentences. TELL adds percepts. ASK queries the KB. The inference engine answers from what was told.</p>
+            <p class="zh">搜尋把當下感知當成初始狀態，並用算子長出樹。感知並不直接提供每一個重要屬性，搜尋也不用過去的知識，所以沒觀察到的事實一直缺著。重用知識或推理可以把它們產生出來。世界只是部分可觀察、動作結果可能未知時，這最要緊。記憶是知識庫，一組句子。TELL 加入感知。ASK 查詢知識庫。推論引擎根據已被告知的內容回答。</p>
+          </details>
+
+          <details class="card">
+            <summary>2. State the Wumpus PEAS numbers and the five percepts.</summary>
+            <p class="en">+1000 for the gold, −1000 for a pit or death by the wumpus, −1 per action, −10 for the arrow. The grid is 4×4 and unknown to the player. Start at [1,1] facing right. Gold and wumpus are uniform at random off [1,1]. Any other square is a pit with probability 0.2. Forward, turn left, turn right by 90°. A wall yields a bump and no move. Grab takes an object in the same square. The arrow flies straight until a wumpus or a wall, once only. Death is a pit or a living wumpus. Stench: wumpus square, alive or dead, and adjacent squares. Breeze: adjacent to a pit. Glitter: the gold’s square. Bump: a wall. Scream: every square, when the wumpus is killed.</p>
+            <p class="zh">金子 +1000，深坑或被 wumpus 殺死 −1000，每個動作 −1，箭 −10。格子是 4×4，玩家不知道。從 [1,1] 面向右出發。金子和 wumpus 在 [1,1] 以外均勻隨機。其他任何一格是深坑的機率 0.2。向前、左轉、右轉 90°。牆造成 bump 且不移動。Grab 拿走同一格的物件。箭直線飛到 wumpus 或牆，只用一次。死亡是深坑或活的 wumpus。臭味：wumpus 所在格，不論死活，以及鄰格。微風：鄰接深坑。耀眼：金子那一格。撞擊：牆。尖叫：wumpus 被殺時的每一格。</p>
+          </details>
+
+          <details class="card">
+            <summary>3. Why is the world partially observable, and what is the 21%?</summary>
+            <p class="en">The percept is [St, Bz, Gtr, Bp, Scr]. The [2,3] example is [Stench, Breeze, Glitter, None, None]. The agent senses only its own square, not the adjacent locations, so the environment is typically partially observable. Forward is contingent: the result may be safe or fatal. In most environments the gold can be retrieved safely. In about 21% there is no way to succeed, for example pits around the gold, or gold in a pit. Logical thinking is what selects an action that has been proved. 0.2 is a different number: the pit probability off the start square.</p>
+            <p class="zh">感知是 [St, Bz, Gtr, Bp, Scr]。[2,3] 的例子是 [Stench, Breeze, Glitter, None, None]。代理人只感知自己的格子，不感知鄰近位置，所以環境是典型的部分可觀察。向前是偶發的：結果可能安全或致命。大多數環境可以安全取回金子。大約 21% 沒有辦法成功，例如金子周圍是深坑，或金子在深坑裡。邏輯思考用來選出已經被證明的動作。0.2 是另一個數：起點以外的深坑機率。</p>
+          </details>
+
+          <details class="card">
+            <summary>4. Give R1–R5, and the size of the truth table.</summary>
+            <p class="en">Semantics assigns true or false and is summarized by a truth table. Pi,j is a pit. Bi,j is a breeze. A square is breezy exactly when a neighbor has a pit. R1: ¬P1,1. R2: B1,1 ⇔ (P1,2 ∨ P2,1). R3: B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1). R4: ¬B1,1. R5: B2,1. The query is whether P1,2 is true. Seven symbols give 128 rows. In general n symbols give 2<sup>n</sup> rows, O(2<sup>n</sup>), which is prohibited for a large KB. The lecture then prefers inference rules, A ⊢ B. Equivalences may be rules. Their list is a figure.</p>
+            <p class="zh">語意指派真或假，並用真值表整理。Pi,j 是深坑。Bi,j 是微風。一格有微風，正好是鄰格有深坑。R1：¬P1,1。R2：B1,1 ⇔ (P1,2 ∨ P2,1)。R3：B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1)。R4：¬B1,1。R5：B2,1。查詢是 P1,2 是否為真。七個符號有 128 列。一般來說 n 個符號有 2<sup>n</sup> 列，即 O(2<sup>n</sup>)，大型知識庫不可行。講義於是偏好推論規則，A ⊢ B。等價式可以當規則。它們的清單是圖。</p>
+          </details>
+
+          <details class="card">
+            <summary>5. Why does propositional logic fail as the grid grows?</summary>
+            <p class="en">Every square needs breeze rules, stench rules, and wumpus rules. At least one wumpus is the disjunction of all 16 squares. At most one says that in every pair, one square is wumpus-free. The 4×4 count is about 120 sentences and at least 64 symbols. Four facings multiply the movement rules by four for every action. It still works on 4×4. On 10×10 or 100×100 there are too many distinct propositions. The weakness is lack of expressiveness: similar variables must be listed one by one. The comparison slide’s figure for that explosion is 1000+ rules. The remedy named there is first-order logic, or predicate logic.</p>
+            <p class="zh">每一格都需要微風、臭味和 wumpus 的規則。至少一隻 wumpus 是全部 16 格的析取。最多一隻是說每一對格子裡，有一格沒有 wumpus。4×4 的數量是大約 120 個句子、至少 64 個符號。四個朝向讓每一個動作的移動規則乘上四。它在 4×4 上仍然做得到。到了 10×10 或 100×100，不同的命題太多。弱點是缺乏表達力：相似的變數必須一條一條列。對照頁給這次爆量的數字是 1000+ 條規則。那裡點名的補救是一階邏輯，或謂詞邏輯。</p>
+          </details>
+
+          <details class="card">
+            <summary>6. State the differences between PL and FOL, including models and quantifiers.</summary>
+            <p class="en">PL variables are true or false, checked by a truth table or by inference rules. FOL checks relations on objects: brother(x, y) is true or false, and x and y are objects. Both use semantic interpretation. A PL model is a truth assignment. An FOL model also has a domain of objects, looked up in the KB, as in father(X, Y) ⇒ male(X). The figure has five objects, binary brother and onhead, unary person, king, and crown, and the function left-leg. FOL has ∀ and ∃. PL does not. One universal sentence replaces the list PL would store. That is the expressiveness gap, the same gap as +(x, x) = 2x against a thousand sums.</p>
+            <p class="zh">命題邏輯的變數是真或假，用真值表或推論規則檢查。一階邏輯檢查對象上的關係：brother(x, y) 為真或假，x 和 y 是對象。兩者都使用語意解釋。命題邏輯的模型是真值指派。一階模型另外有一個對象論域，到知識庫裡查，例如 father(X, Y) ⇒ male(X)。圖有五個對象，二元的 brother 和 onhead，一元的 person、king、crown，以及函數 left-leg。一階邏輯有 ∀ 和 ∃。命題邏輯沒有。一個全稱句取代命題邏輯會存下來的那一串。這就是表達力的缺口，和 +(x, x) = 2x 對上一長串加法是同一個缺口。</p>
+          </details>
+
+          <details class="card">
+            <summary>7. Why is FOL the better language for the agent, and what does it still lack?</summary>
+            <p class="en">The agent never sees the whole cave, and a propositional encoding grows with every square and every facing. FOL writes the general fact once: ∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s), with the same shape for stench. One wumpus is Home(wumpus) = S([1,3]). A percept is percept([S, B, G, None, None], 5). Almost any concept can be said this way, and anything programmable translates directly into Prolog, which fits a TELL/ASK inference engine. The slide still denies FOL any built-in categories, temporal logic, or events. The time argument is added by hand. ∀ with ∧ is too strong, and ∃ with ⇒ is too weak. ∀x ∃y is not ∃y ∀x. ∀ is a conjunction, ∃ is a disjunction, De Morgan relates them, and Prolog keeps only ∀.</p>
+            <p class="zh">代理人從未看見整個洞穴，而命題編碼會隨著每一格、每一個朝向變大。一階邏輯把一般事實寫一次：∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s)，臭味用同一形狀。一隻 wumpus 是 Home(wumpus) = S([1,3])。感知是 percept([S, B, G, None, None], 5)。幾乎任何概念都可以這樣說，任何可寫成程式的東西都可以直接翻譯成 Prolog，這正好配上 TELL／ASK 的推論引擎。投影片仍然不給 FOL 內建的分類、時態邏輯或事件。時間參數是用手加上去的。∀ 配 ∧ 太強，∃ 配 ⇒ 太弱。∀x ∃y 不是 ∃y ∀x。∀ 是合取，∃ 是析取，De Morgan 把它們連起來，Prolog 只留 ∀。</p>
+          </details>
+        </section>
+      </main>
+    </div>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/mcq.js"></script>
+    <script src="assets/js/written.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const mcqRoot = document.getElementById("mcq-root");
+        if (mcqRoot) mountMcq(mcqRoot, mcqRoot.dataset.mcq);
+        const writtenRoot = document.getElementById("written-root");
+        if (writtenRoot) mountWritten(writtenRoot, writtenRoot.dataset.written);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,677 @@
+{
+  "chapter": 6,
+  "questions": [
+    {
+      "id": "ch6-q01",
+      "stem_en": "In previous chapters the agent solves a problem by searching: the current percept becomes the initial state, and the initial state plus the operators become a tree. The lecture says searching cannot help with unobserved information because:",
+      "stem_zh": "前幾章的代理人用搜尋解題：當下的感知變成初始狀態，初始狀態加上算子變成一棵樹。講義說搜尋無法處理沒有觀察到的資訊，因為：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A percept does not directly provide certain important attributes, and search does not use past knowledge. Reusing knowledge, or reasoning about it, can generate the missing facts. This matters especially when the environment is partially observable and the result of an action may be unknown",
+          "text_zh": "感知並不直接提供某些重要屬性，搜尋也不使用過去的知識。重用知識，或對知識做推理，可以產生那些缺掉的事實。環境只是部分可觀察、動作結果可能未知時，這特別重要"
+        },
+        {
+          "key": "b",
+          "text_en": "The current percept already stores every unobserved attribute, so a knowledge base would only copy the search tree",
+          "text_zh": "當下的感知已經存下每一個沒觀察到的屬性，所以知識庫只會把搜尋樹再抄一遍"
+        },
+        {
+          "key": "c",
+          "text_en": "Reasoning is required only in a fully observable environment, where every attribute is already on the percept",
+          "text_zh": "只有在完全可觀察的環境裡才需要推理，因為那裡每一個屬性都已經在感知上"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "a",
+      "explain_en": "The opening slide contrasts fully observable and partially observable worlds. Search builds a tree from the current percept and the operators. It cannot fill an attribute the percept never contained, and it does not use past knowledge. Logical reasoning concludes new facts from knowledge that is reused. The lecture ties that need to partially observable problems, where the result of an action may be unknown. Saying the percept already holds the hidden attributes, or that reasoning is only for the fully observable case, reverses the slide.",
+      "explain_zh": "開頭的投影片把完全可觀察和部分可觀察對照起來。搜尋用當下感知和算子建樹。感知裡從未出現的屬性，它補不上，它也不用過去的知識。邏輯推理從被重用的知識得出新事實。講義把這個需要連到部分可觀察的問題，也就是動作結果可能未知的地方。若說感知已經含有隱藏屬性，或說推理只給完全可觀察的情況，都把這一頁說反了。",
+      "tags": ["kb-agent", "partial-observability"]
+    },
+    {
+      "id": "ch6-q02",
+      "stem_en": "The central component of a knowledge-based agent is its memory. Which description matches the knowledge-base slide?",
+      "stem_zh": "知識庫代理人的中心部件是它的記憶。哪一種描述符合知識庫那一頁？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The knowledge base is the inference engine. Each row of a truth table is called a sentence, and TELL is the only operation",
+          "text_zh": "知識庫就是推論引擎。真值表的每一列叫做一個句子，而且 TELL 是唯一的操作"
+        },
+        {
+          "key": "b",
+          "text_en": "The knowledge base is a set of representations of facts about the world. Each representation is a logical sentence. It is the agent’s past knowledge, set beside a database on the slide",
+          "text_zh": "知識庫是一組關於世界的事實表示。每一個表示是一個邏輯句子。它是代理人的過去知識，投影片把它放在資料庫旁邊"
+        },
+        {
+          "key": "c",
+          "text_en": "The knowledge base stores only the current percept vector and deletes every earlier sentence, because search already failed to use past knowledge",
+          "text_zh": "知識庫只存當下的感知向量，並刪掉先前的每一個句子，因為搜尋已經證明用不到過去的知識"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "b",
+      "explain_en": "The slide calls the knowledge base the agent’s memory and defines it as a set of representations of facts. Each representation is a logical sentence. The figure places that memory next to a database and labels it past knowledge. The inference engine is a second component, introduced on the next slide, not the knowledge base itself. A truth-table row is not what the slide names a sentence. Deleting past sentences would throw away the reason the knowledge base exists.",
+      "explain_zh": "這一頁把知識庫稱為代理人的記憶，並把它定義成一組事實的表示。每一個表示是一個邏輯句子。圖把這塊記憶放在資料庫旁邊，並標成過去的知識。推論引擎是下一頁才出現的第二個部件，不是知識庫本身。真值表的一列並不是這一頁所說的句子。刪掉過去的句子，等於丟掉知識庫存在的理由。",
+      "tags": ["kb", "sentence"]
+    },
+    {
+      "id": "ch6-q03",
+      "stem_en": "The slide draws TELL and ASK around a knowledge base, with an inference engine beside an arithmetic picture. Which reading matches that picture?",
+      "stem_zh": "投影片把 TELL 和 ASK 畫在知識庫周圍，推論引擎旁邊是一幅算術圖。哪一種讀法符合那張圖？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "ASK adds 1+1=2 to the knowledge base. TELL is the query 1+1=?, and the engine is not used",
+          "text_zh": "ASK 把 1+1=2 加進知識庫。TELL 是查詢 1+1=?，而且引擎沒有被使用"
+        },
+        {
+          "key": "b",
+          "text_en": "The engine replaces the knowledge base. Once it answers, every sentence that was TELLed is deleted",
+          "text_zh": "引擎取代知識庫。它一回答，每一個被 TELL 進去的句子就被刪掉"
+        },
+        {
+          "key": "c",
+          "text_en": "TELL adds sentences, such as 1+1=2. ASK queries the knowledge base, such as 1+1=?. The inference engine, for example a DBMS, answers that query by reasoning from the sentences that were TELLed",
+          "text_zh": "TELL 加入句子，例如 1+1=2。ASK 查詢知識庫，例如 1+1=?。推論引擎，例如一個 DBMS，根據已經 TELL 進去的句子，用推理回答那個查詢"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "c",
+      "explain_en": "TELL adds new sentences. The slide’s examples are percepts, and the arithmetic picture tells 1+1=2. ASK queries what the knowledge base contains, pictured as 1+1=?. The inference engine answers the ASK from those sentences. A DBMS is the example. The figure labels the step as reasoning. Swapping TELL with ASK, or deleting the told sentences after the answer, is not the procedure on the slide.",
+      "explain_zh": "TELL 加入新句子。投影片的例子是感知，算術圖則告訴它 1+1=2。ASK 查詢知識庫含有什麼，圖上是 1+1=?。推論引擎根據那些句子回答 ASK。例子是 DBMS。圖把這一步標成推理。把 TELL 和 ASK 對調，或回答之後刪掉已告訴它的句子，都不是這一頁的程序。",
+      "tags": ["tell", "ask", "inference"]
+    },
+    {
+      "id": "ch6-q04",
+      "stem_en": "Which line is the lecture’s performance measure for the Wumpus world?",
+      "stem_zh": "哪一行是講義給 Wumpus 世界的表現衡量？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "+1000 for picking up the gold, −1000 for falling into a pit or being killed by the wumpus, −1 for each action, and −10 for using up the arrow",
+          "text_zh": "撿到金子 +1000，掉進深坑或被 wumpus 殺死 −1000，每個動作 −1，用掉箭 −10"
+        },
+        {
+          "key": "b",
+          "text_en": "+1000 for each safe move, −1 for the gold, and −10 for feeling a breeze",
+          "text_zh": "每一步安全的移動 +1000，金子 −1，感覺到微風 −10"
+        },
+        {
+          "key": "c",
+          "text_en": "+1000 for killing the wumpus, −1000 for shooting, and no penalty for falling into a pit",
+          "text_zh": "殺死 wumpus +1000，射箭 −1000，掉進深坑沒有懲罰"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "a",
+      "explain_en": "The performance slide lists four numbers and no others: +1000 for the gold, −1000 for a pit or for being killed by the wumpus, −1 per action, and −10 for using up the arrow. A safe step is not worth +1000. The gold is not a penalty. Shooting is the −10, not a −1000, and a pit is a −1000, not free. PEAS is the heading: Performance, Environment, Actuators, Sensors.",
+      "explain_zh": "表現那一頁只列了四個數字：金子 +1000，深坑或被 wumpus 殺死 −1000，每個動作 −1，用掉箭 −10。安全的一步並不是 +1000。金子不是懲罰。射箭是 −10，不是 −1000，深坑是 −1000，不是免費。標題是 PEAS：Performance、Environment、Actuators、Sensors。",
+      "tags": ["peas", "performance"]
+    },
+    {
+      "id": "ch6-q05",
+      "stem_en": "Which description of the Wumpus environment matches the lecture?",
+      "stem_zh": "哪一種 Wumpus 環境的描述符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The agent starts on a random square, the wumpus may begin in [1,1], and every square including [1,1] is a pit with probability 0.2",
+          "text_zh": "代理人從隨機的一格出發，wumpus 可以從 [1,1] 開始，而且包含 [1,1] 在內的每一格是深坑的機率都是 0.2"
+        },
+        {
+          "key": "b",
+          "text_en": "The grid is 4×4, but the player does not know that and explores. The agent always starts in [1,1], facing right. Gold and the wumpus are placed randomly and uniformly on squares other than [1,1]. Every square except [1,1] may be a pit with probability 0.2",
+          "text_zh": "格子是 4×4，但玩家並不知道，要自己探索。代理人永遠從 [1,1] 出發，面向右。金子和 wumpus 在 [1,1] 以外的格子上隨機且均勻放置。除了 [1,1]，每一格可能是深坑的機率是 0.2"
+        },
+        {
+          "key": "c",
+          "text_en": "The grid is 8×8, the agent starts facing up, and pits are forbidden everywhere except [1,1]",
+          "text_zh": "格子是 8×8，代理人開始時面向上，而且除了 [1,1] 以外每一格都禁止有深坑"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "b",
+      "explain_en": "The environment slide is a 4×4 grid the player does not know. The start is always [1,1], facing right. Gold and the wumpus are chosen randomly and uniformly from the other squares. The pit probability 0.2 applies to every square except [1,1]. Starting at random, allowing the wumpus in [1,1], putting a pit in the start square, an 8×8 grid, facing up, and forbidding pits off the start all contradict that slide. The 21% figure is a later slide and is not this probability.",
+      "explain_zh": "環境那一頁是玩家不知道的 4×4 格子。起點永遠是 [1,1]，面向右。金子和 wumpus 從其他格子隨機且均勻地選出。深坑機率 0.2 用在除了 [1,1] 以外的每一格。隨機起點、允許 wumpus 在 [1,1]、起點有深坑、8×8、面向上、以及禁止起點以外的深坑，都和這一頁相反。21% 是後面另一頁的數字，不是這個機率。",
+      "tags": ["peas", "environment"]
+    },
+    {
+      "id": "ch6-q06",
+      "stem_en": "Which account of the Wumpus actuators matches the lecture?",
+      "stem_zh": "哪一種 Wumpus 致動器的說法符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The arrow may be fired any number of times. A bump is felt in every adjacent square, not only against a wall. Turning changes the facing by 45°",
+          "text_zh": "箭可以射任意多次。每一個鄰格都會感到 bump，不只是撞牆。轉向每次改變 45°"
+        },
+        {
+          "key": "b",
+          "text_en": "Grab picks up an object in a neighboring square. Forward into a wall moves the agent through the wall and does not produce a bump",
+          "text_zh": "Grab 撿起鄰格的物件。向前走進牆會穿牆而過，而且不會產生 bump"
+        },
+        {
+          "key": "c",
+          "text_en": "Forward, turn left, and turn right by 90°. Into a wall, forward has no effect and the agent receives a bump. Grab picks up an object in the same square. Shoot fires one arrow straight in the facing direction until it hits the wumpus or a wall, and that use costs −10. The agent dies on entering a pit or a square with a living wumpus. A dead wumpus is safe to enter",
+          "text_zh": "向前、左轉、右轉 90°。走進牆時，向前沒有效果，代理人收到 bump。Grab 撿起同一格的物件。Shoot 沿面向直線射出一支箭，直到打中 wumpus 或牆，這一次花費 −10。走進深坑，或走進有活 wumpus 的格子，代理人會死。wumpus 已死則可以安全進入"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "c",
+      "explain_en": "The actuator slide lists forward, turn left, and turn right by 90°. A wall blocks forward and returns a bump. Grab applies to an object in the same square, not a neighbor. The arrow travels in a straight line in the facing direction until the wumpus or a wall, once only, which is also the −10. Death is entering a pit or a living wumpus. The slide says it is safe to enter if the wumpus is dead. Unlimited shots, a 45° turn, and grabbing from a neighbor are not on the slide.",
+      "explain_zh": "致動器那一頁列出向前、左轉、右轉 90°。牆擋住向前，並傳回 bump。Grab 作用在同一格的物件，不是鄰居。箭沿面向直線飛行，直到 wumpus 或牆，只用一次，那也是 −10。死亡是走進深坑或活的 wumpus。投影片說 wumpus 已死就可以安全進入。無限次射擊、45° 轉向，以及從鄰格撿東西，都不在這一頁。",
+      "tags": ["peas", "actuators"]
+    },
+    {
+      "id": "ch6-q07",
+      "stem_en": "The lecture lists five percepts and then writes them as a state vector. Which of the following are on those slides?",
+      "stem_zh": "講義列出五種感知，然後把它們寫成一個狀態向量。下列哪些出現在那些頁上？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Stench is perceived in the square that contains the wumpus, whether the wumpus is alive or dead, and also in the directly adjacent squares",
+          "text_zh": "臭味在含有 wumpus 的那一格感知到，不論 wumpus 是死是活，也在直接相鄰的格子感知到"
+        },
+        {
+          "key": "b",
+          "text_en": "Breeze is perceived in a square directly adjacent to a pit. Glitter is perceived in the square containing the gold. Bump is perceived when the agent walks into a wall",
+          "text_zh": "微風在直接鄰接深坑的格子感知到。耀眼在含有金子的格子感知到。代理人走進牆時感知到撞擊"
+        },
+        {
+          "key": "c",
+          "text_en": "Scream is perceived in every square [x, y] when the wumpus is killed. The percept is the five-element vector [St, Bz, Gtr, Bp, Scr]. In [2,3] the example is [Stench, Breeze, Glitter, None, None]",
+          "text_zh": "wumpus 被殺死時，每一格 [x, y] 都感知到尖叫。感知是五元向量 [St, Bz, Gtr, Bp, Scr]。在 [2,3] 的例子是 [Stench, Breeze, Glitter, None, None]"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "d",
+      "explain_en": "All three lines are on the sensor slide and the percept-vector slide that follows it. Stench covers the wumpus square itself, alive or dead, and the adjacent squares. Breeze is stated for a square adjacent to a pit. Glitter is only the gold’s square. Bump is walking into a wall. Scream reaches every [x, y] when the wumpus is killed. The vector is [St, Bz, Gtr, Bp, Scr], and the [2,3] example fills the first three slots and leaves bump and scream as None. Dropping any one of the three choices makes All Above the wrong selection, but the slides include each of them.",
+      "explain_zh": "三句都在感知那一頁，以及緊接著的感知向量那一頁。臭味涵蓋 wumpus 自己的格子，不論死活，以及相鄰的格子。微風是對鄰接深坑的格子說的。耀眼只在金子那一格。撞擊是走進牆。wumpus 被殺時，尖叫傳到每一個 [x, y]。向量是 [St, Bz, Gtr, Bp, Scr]，[2,3] 的例子填了前三格，撞擊和尖叫是 None。漏掉三句中的任何一句，All Above 就會選錯，但投影片每一句都有。",
+      "tags": ["sensors", "percept"]
+    },
+    {
+      "id": "ch6-q08",
+      "stem_en": "Which claim about what the Wumpus agent can perceive, or about its actions, matches the lecture?",
+      "stem_zh": "關於 Wumpus 代理人能感知什麼，或關於它的動作，哪一句符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The agent sees the contents of every adjacent square, so the environment is fully observable",
+          "text_zh": "代理人看得到每一個鄰格的內容，所以環境是完全可觀察的"
+        },
+        {
+          "key": "b",
+          "text_en": "In [2,3] the lecture’s percept is [None, None, None, Bump, Scream], and the vector has no place for glitter",
+          "text_zh": "在 [2,3]，講義的感知是 [None, None, None, Bump, Scream]，而且向量沒有耀眼的位置"
+        },
+        {
+          "key": "c",
+          "text_en": "Moving forward has one determined result. The agent cannot die, because a pit and a living wumpus are both visible before the agent enters",
+          "text_zh": "向前走只有一個確定的結果。代理人不會死，因為深坑和活的 wumpus 在進入之前都看得見"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "e",
+      "explain_en": "None of the three is the lecture. The restriction is that the agent cannot perceive locations adjacent to itself, only its own location, so the environment is typically partially observable. The [2,3] example is [Stench, Breeze, Glitter, None, None], so glitter is the third element and bump and scream are the Nones. Actions are contingent, which the slide glosses as nondeterministic: moving forward may be safe or fatal. The agent dies on entering a pit or a living wumpus. That result is not known in advance from a view of the neighboring squares.",
+      "explain_zh": "三句都不是講義。限制是代理人不能感知自己鄰近的位置，只能感知自己的位置，所以環境是典型的部分可觀察。[2,3] 的例子是 [Stench, Breeze, Glitter, None, None]，所以耀眼是第三個元素，撞擊和尖叫才是 None。動作是偶發的，投影片把它說成非確定：向前走可能安全，也可能致命。走進深坑或活的 wumpus 就會死。那個結果不能靠事先看見鄰格而知道。",
+      "tags": ["partial-observability", "contingent"]
+    },
+    {
+      "id": "ch6-q09",
+      "stem_en": "After the rules of the Wumpus world, the lecture comments on how often the agent can succeed. Which statement matches that slide?",
+      "stem_zh": "講完 Wumpus 世界的規則之後，講義評論代理人多久能成功一次。哪一句符合那一頁？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "In most environments the agent can retrieve the gold safely. In about 21% there is no way to succeed, for example when the squares around the gold are pits, or the gold itself is in a pit. Thinking logically lets the agent take actions that have been proved correct",
+          "text_zh": "在大多數環境裡，代理人可以安全取回金子。大約 21% 的環境沒有辦法成功，例如金子周圍的格子是深坑，或金子本身在深坑裡。合乎邏輯地思考，讓代理人採取已經被證明正確的動作"
+        },
+        {
+          "key": "b",
+          "text_en": "About 21% of environments are guaranteed wins, and the other 79% are unwinnable because [1,1] is a pit",
+          "text_zh": "大約 21% 的環境保證能贏，其餘 79% 無法成功，因為 [1,1] 是深坑"
+        },
+        {
+          "key": "c",
+          "text_en": "21% is the probability that a single square, including [1,1], contains a pit",
+          "text_zh": "21% 是單一格子、包括 [1,1]，含有深坑的機率"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "a",
+      "explain_en": "The slide says that in most cases the agent can retrieve the gold safely, and that about 21% of environments have no way to succeed. The two examples are pits around the gold, and gold sitting in a pit. The following line says logical thinking lets the agent take the actions that have been proved correct. The pit probability on the earlier slide is 0.2, and it excludes [1,1]. 21% is not that probability, and it is not a guaranteed-win rate. The start square is not described as a pit.",
+      "explain_zh": "這一頁說，大多數情況下代理人可以安全取回金子，大約 21% 的環境沒有辦法成功。兩個例子是金子周圍是深坑，以及金子在深坑裡。下一句說，合乎邏輯地思考讓代理人採取已經被證明正確的動作。前面那一頁的深坑機率是 0.2，而且不含 [1,1]。21% 不是那個機率，也不是保證獲勝的比例。起點沒有被描述成深坑。",
+      "tags": ["wumpus", "success-rate"]
+    },
+    {
+      "id": "ch6-q10",
+      "stem_en": "A proposition is a Boolean variable. Which list is the syntax of propositional logic on the lecture slide?",
+      "stem_zh": "命題是布林變數。哪一張清單是講義那一頁上的命題邏輯語法？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Only the connectives ∧ and ∨. True and False are not sentences. A symbol such as P is not itself a sentence",
+          "text_zh": "只有連接詞 ∧ 和 ∨。True 和 False 不是句子。像 P 這樣的符號本身不是句子"
+        },
+        {
+          "key": "b",
+          "text_en": "The logical constants True and False, propositional symbols such as P and Q, and the connectives ∧, ∨, ⇒, ⇔, ¬, together with parentheses. True, False, and a propositional symbol are themselves sentences",
+          "text_zh": "邏輯常數 True 和 False、像 P 和 Q 的命題符號，以及連接詞 ∧、∨、⇒、⇔、¬，還有括號。True、False，以及一個命題符號，本身就是句子"
+        },
+        {
+          "key": "c",
+          "text_en": "The quantifiers ∀ and ∃, constant symbols such as peter, and function symbols. Propositional symbols are forbidden",
+          "text_zh": "量詞 ∀ 和 ∃、像 peter 這樣的常數符號，以及函數符號。命題符號是被禁止的"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "b",
+      "explain_en": "The syntax slide lists three ingredients: the constants True and False, propositional symbols such as P and Q, and the connectives ∧, ∨, ⇒, ⇔, ¬, with parentheses. It then says True, False, and a propositional symbol are sentences. Stopping at ∧ and ∨ drops three connectives and the constants. Quantifiers, the constant peter, and function symbols belong to the first-order syntax later in the lecture, not to this slide.",
+      "explain_zh": "語法那一頁列了三樣東西：常數 True 和 False、像 P 和 Q 的命題符號，以及連接詞 ∧、∨、⇒、⇔、¬，還有括號。接著它說 True、False 和命題符號都是句子。停在 ∧ 和 ∨ 會漏掉三個連接詞和那些常數。量詞、常數 peter 和函數符號屬於講義後面的一階語法，不屬於這一頁。",
+      "tags": ["pl", "syntax"]
+    },
+    {
+      "id": "ch6-q11",
+      "stem_en": "The lecture distinguishes an atomic sentence from a complex sentence and names five connectives. Which reading matches those slides?",
+      "stem_zh": "講義把原子句和複雜句分開，並為五個連接詞命名。哪一種讀法符合那些頁？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A literal must contain at least two symbols. ⇒ is read “P if and only if Q,” and ⇔ is read “if P then Q”",
+          "text_zh": "一個 literal 至少要有兩個符號。⇒ 讀成「P 若且唯若 Q」，⇔ 讀成「若 P 則 Q」"
+        },
+        {
+          "key": "b",
+          "text_en": "Parentheses are a sixth connective, and writing them turns a proposition into a predicate",
+          "text_zh": "括號是第六個連接詞，寫上括號就把命題變成謂詞"
+        },
+        {
+          "key": "c",
+          "text_en": "An atomic sentence, also called a literal here, contains one symbol, for example P or ¬Q. A complex sentence is built from atomic sentences with connectives. ¬ is negation, ∧ conjunction, ∨ disjunction, ⇒ implication (“if P then Q,” from antecedent or premise to conclusion or consequent), and ⇔ bidirectional",
+          "text_zh": "原子句在這裡也叫 literal，只含一個符號，例如 P 或 ¬Q。複雜句由原子句用連接詞組成。¬ 是否定，∧ 是合取，∨ 是析取，⇒ 是蘊涵（「若 P 則 Q」，由前件或前提到結論或後件），⇔ 是雙向"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "c",
+      "explain_en": "The slide’s atomic sentence, which it also calls a literal, contains one symbol. P and ¬Q are the examples. A complex sentence is built from atomic sentences by connectives. The five names are negation, conjunction, disjunction, implication, and bidirectional. P ⇒ Q is “if P then Q,” with antecedent or premise on the left and conclusion or consequent on the right. ⇔ is the bidirectional connective, not the implication. Parentheses are part of the syntax. They are not a sixth connective and they do not create a predicate.",
+      "explain_zh": "這一頁的原子句，它也叫 literal，只含一個符號。例子是 P 和 ¬Q。複雜句由原子句用連接詞組成。五個名字是否定、合取、析取、蘊涵、雙向。P ⇒ Q 是「若 P 則 Q」，左邊是前件或前提，右邊是結論或後件。⇔ 是雙向連接詞，不是蘊涵。括號是語法的一部分。它們不是第六個連接詞，也不會造出謂詞。",
+      "tags": ["pl", "connectives"]
+    },
+    {
+      "id": "ch6-q12",
+      "stem_en": "Semantics maps a propositional sentence to {True, False} by assigning truth values to the symbols. The lecture’s easiest summary of those combinations is:",
+      "stem_zh": "語意把一個命題句子對到 {True, False}，做法是替符號指派真值。講義對這些組合最容易的整理方式是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A truth table",
+          "text_zh": "一張真值表"
+        },
+        {
+          "key": "b",
+          "text_en": "A Prolog program with no truth values, because propositional semantics does not assign True or False",
+          "text_zh": "一段沒有真值的 Prolog 程式，因為命題語意不指派 True 或 False"
+        },
+        {
+          "key": "c",
+          "text_en": "The four PEAS performance numbers",
+          "text_zh": "PEAS 的四個表現數字"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "a",
+      "explain_en": "The semantics slide says a sentence is interpreted as True or False by assigning truth values to the symbols, and that a truth table is the easiest summary of the combinations. Prolog is the later remark about first-order logic translating into a program. It is not the semantics of a propositional sentence. The PEAS numbers score the Wumpus agent. They do not interpret a sentence. A large knowledge base later makes the table unattractive, but the summary named on this slide is still the table.",
+      "explain_zh": "語意那一頁說，句子被解釋為 True 或 False，做法是替符號指派真值，而真值表是這些組合最容易的整理。Prolog 是後面關於一階邏輯可以翻譯成程式的說法。它不是命題句子的語意。PEAS 的數字用來給 Wumpus 代理人計分。它們不解釋一個句子。大型知識庫後來會讓真值表變得不可取，但這一頁點名的整理方式仍然是那張表。",
+      "tags": ["pl", "semantics"]
+    },
+    {
+      "id": "ch6-q13",
+      "stem_en": "The sample propositional knowledge base defines only pits and breezes. Which rules are the five the lecture writes into the KB?",
+      "stem_zh": "這個命題邏輯的小型知識庫只定義深坑和微風。講義寫進知識庫的五條規則是哪一組？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "R1 says there is a pit in [1,1]. R2 joins the neighboring pits with ∧. R5 is ¬B2,1. Each rule is already quantified with ∀i, j, so five rules cover the whole 4×4 grid",
+          "text_zh": "R1 說 [1,1] 有深坑。R2 用 ∧ 連接鄰近的深坑。R5 是 ¬B2,1。每一條規則都已經用 ∀i, j 量化，所以五條規則蓋住整個 4×4"
+        },
+        {
+          "key": "b",
+          "text_en": "R1: ¬P1,1. R2: B1,1 ⇔ (P1,2 ∨ P2,1). R3: B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1). R4: ¬B1,1. R5: B2,1. R1 says the start has no pit. R4 and R5 are breeze percepts from the agent at runtime. A square is breezy if and only if a neighbor has a pit, and the slide shows only some of the squares",
+          "text_zh": "R1：¬P1,1。R2：B1,1 ⇔ (P1,2 ∨ P2,1)。R3：B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1)。R4：¬B1,1。R5：B2,1。R1 說起點沒有深坑。R4 和 R5 是執行時從代理人來的微風感知。一格有微風若且唯若鄰格有深坑，而投影片只展示其中一些格子"
+        },
+        {
+          "key": "c",
+          "text_en": "There is one rule, ∀s Breezy(s), and the symbols P1,1 and B2,1 are not used",
+          "text_zh": "只有一條規則 ∀s Breezy(s)，而且沒有使用符號 P1,1 和 B2,1"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "b",
+      "explain_en": "Pi,j means a pit in [i, j] and Bi,j means a breeze. R1 is ¬P1,1, no pit in the start square. The breeze law is a biconditional with a disjunction of neighboring pits. R2 and R3 are the two squares the slide writes out. R4 is no breeze in [1,1]. R5 is a breeze in [2,1]. Both are percepts. The slide says every square must be stated and then shows only several, so these five rules are not a quantified schema and they do not use ∧ in place of ∨. The single sentence ∀s Breezy(s) belongs to the later first-order encoding, and even there it is not the whole rule.",
+      "explain_zh": "Pi,j 表示 [i, j] 有深坑，Bi,j 表示有微風。R1 是 ¬P1,1，起點沒有深坑。微風的定律是雙向條件，右邊是鄰近深坑的析取。R2 和 R3 是投影片寫出來的兩格。R4 是 [1,1] 沒有微風。R5 是 [2,1] 有微風。兩者都是感知。投影片說每一格都必須寫出，然後只展示其中幾格，所以這五條不是一個帶量詞的通式，也沒有用 ∧ 取代 ∨。單一句子 ∀s Breezy(s) 屬於後面的一階寫法，而且即使在那裡它也不是完整的規則。",
+      "tags": ["pl", "wumpus-kb"]
+    },
+    {
+      "id": "ch6-q14",
+      "stem_en": "The query against R1–R5 is whether [1,2] is a pit, that is whether P1,2 is true. The lecture builds a truth table of the 7 symbols in those rules. What does it conclude about that method?",
+      "stem_zh": "對 R1 到 R5 的查詢是 [1,2] 是否為深坑，也就是 P1,2 是否為真。講義為這五條規則裡的 7 個符號建一張真值表。它對這個方法的結論是什麼？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The table has 7 rows, which is O(n), and this is why truth tables are preferred for a knowledge base with thousands of variables",
+          "text_zh": "表有 7 列，也就是 O(n)，這就是有成千上萬個變數的知識庫仍然偏好真值表的原因"
+        },
+        {
+          "key": "b",
+          "text_en": "The table has 2×7 = 14 rows, one true row and one false row for each symbol, and inference rules are forbidden",
+          "text_zh": "表有 2×7 = 14 列，每個符號一列真、一列假，而且禁止使用推論規則"
+        },
+        {
+          "key": "c",
+          "text_en": "Seven symbols give 128 rows, because n symbols give 2^n rows. For a large knowledge base that is O(2^n), which the lecture calls prohibited in memory and not short in time. It prefers simple inference rules. A rule concludes B from A and is written A ⊢ B. Logical equivalences may also be used as rules",
+          "text_zh": "七個符號有 128 列，因為 n 個符號有 2^n 列。對大型知識庫這是 O(2^n)，講義說這在記憶體上不可行，時間也不短。它偏好簡單的推論規則。一條規則由 A 得出 B，寫成 A ⊢ B。邏輯等價式也可以當規則"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "c",
+      "explain_en": "The query slide says R1 through R5 contain 7 symbols and the table has 128 rows. The next slide generalizes: n symbols give 2^n rows, O(2^n), prohibitive in memory, and slow to build or search. The preference is simple inference rules rather than the table. An inference rule is a pattern in which B is concluded from A, written A ⊢ B. The following slide says logical equivalences can be used as such rules. The list of equivalences is a figure and is not printed as text. 7 rows and 14 rows are the wrong counts. The lecture does not print a finished row that answers P1,2.",
+      "explain_zh": "查詢那一頁說 R1 到 R5 含有 7 個符號，表有 128 列。下一頁推廣：n 個符號有 2^n 列，即 O(2^n)，記憶體上不可行，建造或搜尋也很慢。偏好是簡單的推論規則，而不是那張表。推論規則是一種模式，由 A 得出 B，寫成 A ⊢ B。再下一頁說邏輯等價式可以當這種規則。等價式的清單是圖，沒有印成文字。7 列和 14 列都是錯誤的數量。講義沒有印出回答 P1,2 的那一列。",
+      "tags": ["truth-table", "inference-rule"]
+    },
+    {
+      "id": "ch6-q15",
+      "stem_en": "A propositional agent that looks for pits and wumpuses on the 4×4 grid has to write a large knowledge base. Which of the following does the lecture say?",
+      "stem_zh": "一個在 4×4 格子上尋找深坑和 wumpus 的命題代理人，必須寫下一個很大的知識庫。講義說了下列哪些？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The inventory is about 120 sentences, containing at least 64 distinct symbols, because each square has many percept symbols such as S, B, W, and P",
+          "text_zh": "清單大約是 120 個句子，含有至少 64 個不同的符號，因為每一格有許多感知符號，例如 S、B、W、P"
+        },
+        {
+          "key": "b",
+          "text_en": "“At least one wumpus” is the disjunction W1,1 ∨ W1,2 ∨ … ∨ W4,4. “At most one” says that for any two squares, one of them is wumpus-free",
+          "text_zh": "「至少一隻 wumpus」是析取 W1,1 ∨ W1,2 ∨ … ∨ W4,4。「最多一隻」是說任意兩格之中，有一格沒有 wumpus"
+        },
+        {
+          "key": "c",
+          "text_en": "Separate rules are needed for breeze, for stench, and for the wumpus, for every square. The sample R1–R5 is only the pit-and-breeze fragment the earlier slide wrote out",
+          "text_zh": "每一格都需要微風的規則、臭味的規則，以及 wumpus 的規則。R1 到 R5 只是前面那一頁寫出來的深坑與微風片段"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "d",
+      "explain_en": "The slide that scales the agent up from the five-rule sample says the agent needs breeze rules, stench rules, and wumpus rules for every square. At least one wumpus is the long disjunction over the grid. At most one wumpus is the pairwise claim that one of any two squares is free of a wumpus. The count printed there is about 120 sentences and at least 64 distinct symbols, with several symbols per square. R1–R5 remain the small pit-and-breeze example, whose 7 symbols and 128 rows are a different count. All three choices match that slide, so the answer is All Above.",
+      "explain_zh": "把代理人從五條規則放大的那一頁說，每一格都需要微風、臭味和 wumpus 的規則。至少一隻 wumpus 是蓋住整張格子的長析取。最多一隻是成對的說法：任意兩格之中有一格沒有 wumpus。那一頁印出的數量是大約 120 個句子、至少 64 個不同符號，每一格有好幾個符號。R1 到 R5 仍然是小型的深坑與微風例子，它的 7 個符號和 128 列是另一個數量。三個選項都符合那一頁，所以答案是以上皆是。",
+      "tags": ["pl", "scale"]
+    },
+    {
+      "id": "ch6-q16",
+      "stem_en": "Which claim about orientation, or about the weakness of propositional logic, matches the lecture?",
+      "stem_zh": "關於朝向，或關於命題邏輯的弱點，哪一句符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Four headings, up, down, left, and right, divide the number of movement rules by four, so a 100×100 world is easier to reason about than a 4×4 world",
+          "text_zh": "上、下、左、右四個朝向把移動規則的數量除以四，所以 100×100 的世界比 4×4 更容易推理"
+        },
+        {
+          "key": "b",
+          "text_en": "The weakness named on the slide is a shortage of connectives. Expressiveness is not the problem, and similar variables do not have to be listed",
+          "text_zh": "這一頁點名的弱點是連接詞不夠。表達力不是問題，相似的變數也不必列出來"
+        },
+        {
+          "key": "c",
+          "text_en": "Propositional logic already handles a group of similar objects in one sentence, so a 10×10 world needs no sentences beyond R1–R5",
+          "text_zh": "命題邏輯已經能用一個句子處理一群相似的對象，所以 10×10 的世界不需要 R1 到 R5 以外的句子"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "e",
+      "explain_en": "None of the three matches the slides. In every square the player may face up, down, left, or right. Letting the player move forward multiplies the number of rules by four for every action, which hurts efficiency because there are too many rules. The method still works on a small 4×4 domain. The question asked next is 10×10 and then 100×100. The weakness is lack of expressiveness: there are too many distinct propositions, and every similar variable must be listed. The more powerful device named there is first-order logic, also called predicate logic. A later slide adds that even 4×4 can run past a thousand rules for that reason.",
+      "explain_zh": "三句都不符合投影片。在每一格，玩家可能面向上、下、左或右。要讓玩家向前走，每一個動作的規則數就乘上四，規則太多，效率就變差。這個方法在小型的 4×4 上仍然做得到。接著被問到的是 10×10，然後是 100×100。弱點是缺乏表達力：不同的命題太多，每一個相似的變數都必須列出來。那裡點名的更有力裝置是一階邏輯，也叫謂詞邏輯。後面有一頁補上，就因為這個原因，即使 4×4 也可能超過一千條規則。",
+      "tags": ["expressiveness", "orientation"]
+    },
+    {
+      "id": "ch6-q17",
+      "stem_en": "The comparison slide says propositional logic needs a huge number of rules, written as 1000+, even for a simple 4×4 Wumpus world, because it cannot handle a group of similar objects. What does first-order logic change?",
+      "stem_zh": "對照的那一頁說，即使是簡單的 4×4 Wumpus 世界，命題邏輯也需要數量龐大的規則，寫成 1000+，因為它不能處理一群相似的對象。一階邏輯改變了什麼？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "It introduces objects, and properties or relations, also called predicates. A function is included among the relations. The picture is the long list of sums, from 1+1=2 through 1000+1000=2000, against the one rule +(x, x) = 2x",
+          "text_zh": "它引入對象，以及性質或關係，關係也叫謂詞。函數算在關係之中。圖是一長串加法，從 1+1=2 到 1000+1000=2000，對上單一規則 +(x, x) = 2x"
+        },
+        {
+          "key": "b",
+          "text_en": "It removes objects and keeps a separate Boolean for each sum, so the list of a thousand additions is the recommended encoding",
+          "text_zh": "它拿掉對象，並替每一次加法各留一個布林值，所以那一千次加法的清單才是被推薦的寫法"
+        },
+        {
+          "key": "c",
+          "text_en": "It is only a new name for the truth table. A 4×4 world still needs one proposition per square and has no relations",
+          "text_zh": "它只是真值表的另一個名字。4×4 的世界仍然每一格需要一個命題，而且沒有關係"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "a",
+      "explain_en": "The slide’s reason for the 1000+ rules is that propositional logic specifies every object individually and gives every square its own propositions. First-order logic, also called predicate logic, introduces objects and properties or relations, called predicates, to overcome that. The arithmetic picture replaces the enumerated sums with +(x, x) = 2x. The next slide adds that a function is also a relation: one input object, one unique output object. Keeping a Boolean per sum, or treating first-order logic as a truth table with no relations, is the propositional side of the comparison. The “about 120 sentences” count is a different slide and is not cancelled by the 1000+ figure. Both numbers are printed.",
+      "explain_zh": "這一頁把 1000+ 條規則的原因說成：命題邏輯把每一個對象個別指明，並給每一格自己的命題。一階邏輯也叫謂詞邏輯，它引入對象以及性質或關係（謂詞），用來克服這一點。算術圖用 +(x, x) = 2x 取代逐條列舉的加法。下一頁補上，函數也是一種關係：一個輸入對象，一個唯一的輸出對象。替每次加法留一個布林值，或把一階邏輯當成沒有關係的真值表，都是這個對照裡命題邏輯的那一側。「大約 120 個句子」是另一頁的數量，並沒有被 1000+ 取消。兩個數字都印在講義上。",
+      "tags": ["fol", "expressiveness"]
+    },
+    {
+      "id": "ch6-q18",
+      "stem_en": "The slide titled with relations asks what a relation is, and mentions functions in the same breath. Which reading matches it?",
+      "stem_zh": "以關係為題的那一頁問關係是什麼，並在同一口氣裡提到函數。哪一種讀法符合它？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A function may return several unrelated truth values, and a predicate is one of the four PEAS performance numbers",
+          "text_zh": "函數可以傳回好幾個互不相關的真值，而謂詞是 PEAS 四個表現數字之一"
+        },
+        {
+          "key": "b",
+          "text_en": "A relation is a link among objects and is also called a predicate. The slide compares this with a relational database. A function is also a relation: a given input object has a unique output object. Almost any fact is a combination of objects and properties or relations",
+          "text_zh": "關係是對象之間的連結，也叫謂詞。投影片把這比成關聯式資料庫。函數也是一種關係：給定一個輸入對象，就有唯一的輸出對象。幾乎任何事實都是對象與性質或關係的組合"
+        },
+        {
+          "key": "c",
+          "text_en": "Relations are allowed only in propositional logic. A first-order sentence cannot mention an object",
+          "text_zh": "關係只允許出現在命題邏輯。一階句子不能提到對象"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "b",
+      "explain_en": "The slide defines a relation as a link among objects and gives predicate as the other name. The parenthetical question is whether this is a relational database. A function is included: one object in, one unique object out. The closing claim is that almost any fact is objects combined with properties or relations. A function is not a bag of unrelated truth values, and a predicate is not a performance score. Putting relations only in propositional logic reverses the reason first-order logic was introduced.",
+      "explain_zh": "這一頁把關係定義成對象之間的連結，另一個名字是謂詞。括號裡的問題是這算不算關聯式資料庫。函數也被算進去：一個對象進去，唯一的一個對象出來。收尾的說法是，幾乎任何事實都是對象配上性質或關係。函數不是一袋互不相關的真值，謂詞也不是表現分數。把關係只放在命題邏輯裡，等於把引入一階邏輯的理由說反。",
+      "tags": ["fol", "relation", "function"]
+    },
+    {
+      "id": "ch6-q19",
+      "stem_en": "The slide asks “Why FOL?” and then lists drawbacks. Which pair matches that slide?",
+      "stem_zh": "有一頁問「為什麼用 FOL？」，然後列出缺點。哪一組符合那一頁？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "FOL cannot be translated into Prolog. Its advantage is that it already contains categories, temporal logic, and events",
+          "text_zh": "FOL 不能翻譯成 Prolog。它的優點是已經含有分類、時態邏輯和事件"
+        },
+        {
+          "key": "b",
+          "text_en": "FOL is suitable because it forbids quantifiers, which a Prolog program cannot run",
+          "text_zh": "FOL 合適，是因為它禁止量詞，而 Prolog 程式跑不了量詞"
+        },
+        {
+          "key": "c",
+          "text_en": "Almost any concept or piece of knowledge can be written in FOL, and FOL can express anything that can be programmed, because it translates directly and easily into Prolog. It still has no mechanisms for categories or classification, for time as temporal logic, or for events",
+          "text_zh": "幾乎任何概念或知識都可以寫成 FOL，而且 FOL 能表達任何可以寫成程式的東西，因為它可以直接、容易地翻譯成 Prolog。它仍然沒有分類的機制，沒有作為時態邏輯的時間，也沒有事件"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "c",
+      "explain_en": "The “Why FOL?” slide gives two positive claims: almost any of our concepts can be expressed, and anything that can be programmed translates directly and easily into Prolog. The drawbacks are printed immediately underneath. There is no mechanism for categories or classification, none for time in the sense of temporal logic, and none for events. Later, the Wumpus encoding adds an integer time argument by hand. That does not put temporal logic into the language. Forbidding quantifiers is the opposite of the syntax that follows, and Prolog is the system the lecture says uses ∀.",
+      "explain_zh": "「為什麼用 FOL？」那一頁給了兩個正面說法：我們的概念幾乎都可以表達，任何可以寫成程式的東西都可以直接、容易地翻譯成 Prolog。缺點立刻印在下面。沒有分類的機制，沒有時態邏輯意義下的時間，也沒有事件。後面的 Wumpus 寫法是用手加上一個整數時間參數。那並沒有把時態邏輯放進這個語言。禁止量詞和後面的語法相反，而 Prolog 正是講義說只用 ∀ 的那個系統。",
+      "tags": ["fol", "prolog"]
+    },
+    {
+      "id": "ch6-q20",
+      "stem_en": "The slide headed “Difference of FOL and PL” contrasts what the two languages talk about. Which contrast matches it?",
+      "stem_zh": "標題為 FOL 與 PL 之分別的那一頁，對照兩種語言在談什麼。哪一種對照符合它？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "PL considers facts and truth values: x is True or False, and a sentence is checked by semantic interpretation, a truth table or inference rules. FOL considers relations with objects: brother(x, y) is True or False, while x and y are objects, not only True or False. Similar objects are then easy to handle together. FOL also uses semantic interpretation",
+          "text_zh": "命題邏輯考慮事實和真值：x 是 True 或 False，句子用語意解釋來檢查，也就是真值表或推論規則。一階邏輯考慮帶著對象的關係：brother(x, y) 為 True 或 False，而 x 和 y 是對象，不只是 True 或 False。相似的對象於是容易一起處理。一階邏輯同樣使用語意解釋"
+        },
+        {
+          "key": "b",
+          "text_en": "Both languages treat x as a proposition that is only True or False. FOL only adds a truth table with more rows",
+          "text_zh": "兩種語言都把 x 當成只有 True 或 False 的命題。FOL 只是多加了一張列數更多的真值表"
+        },
+        {
+          "key": "c",
+          "text_en": "FOL gives up semantic interpretation. Only PL checks whether a sentence is true or false",
+          "text_zh": "FOL 放棄語意解釋。只有命題邏輯會檢查一個句子為真還是為假"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "a",
+      "explain_en": "The comparison slide keeps semantic interpretation on both sides. PL uses it, by truth table or inference rule, to check a sentence whose variables are simply true or false. FOL uses it as well, but the thing that is true or false is a relation such as brother(x, y), and the variables are objects. The point of the relation is that similar objects can be handled together. Saying FOL drops semantics, or that both languages let x range only over truth values, contradicts that slide.",
+      "explain_zh": "對照的那一頁把語意解釋留在兩邊。命題邏輯用它，透過真值表或推論規則，檢查一個變數只是真或假的句子。一階邏輯也用它，但為真或為假的東西是像 brother(x, y) 這樣的關係，變數則是對象。關係的重點是相似的對象可以一起處理。若說 FOL 放棄語意，或說兩種語言都讓 x 只在真值上取值，都和這一頁相反。",
+      "tags": ["pl-vs-fol"]
+    },
+    {
+      "id": "ch6-q21",
+      "stem_en": "A model is a combination of truth values of the variables in a sentence. In propositional logic those variables are only True or False. What does the lecture add for a first-order model?",
+      "stem_zh": "模型是句子裡那些變數的一組真值組合。在命題邏輯裡，那些變數只有 True 或 False。講義為一階模型多加了什麼？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Only a larger truth table. Objects are not part of the model, and father(X, Y) ⇒ male(X) is checked with no domain",
+          "text_zh": "只是一張更大的真值表。對象不是模型的一部分，father(X, Y) ⇒ male(X) 在沒有論域的情況下被檢查"
+        },
+        {
+          "key": "b",
+          "text_en": "Objects as well as truth values. For father(X, Y) ⇒ male(X), candidate objects such as X = peter and Y = john are sought in the knowledge base, the facts available to Prolog. The domain is the set of possible objects, the domain elements, in that knowledge base",
+          "text_zh": "除了真值，還有對象。對 father(X, Y) ⇒ male(X)，像 X = peter、Y = john 這樣的候選對象，要到知識庫裡找，也就是 Prolog 可用的事實。論域是那個知識庫裡可能對象，即論域元素，的集合"
+        },
+        {
+          "key": "c",
+          "text_en": "The domain is the set {True, False} and nothing else. The 4×4 grid is not a source of objects",
+          "text_zh": "論域是集合 {True, False}，除此之外什麼都沒有。4×4 的格子不是對象的來源"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "b",
+      "explain_en": "The model slide defines a model as a combination of truth values, and says that in propositional logic the variables are only True or False. The next slide says an FOL model contains more: objects as well. The worked sentence is father(X, Y) ⇒ male(X). The candidates, peter and john are the examples, are searched for in the knowledge base, described as the facts available to Prolog. The domain is defined there as the set of possible objects, the domain elements, in the KB. Restricting that domain to {True, False} is the propositional case. The Wumpus squares become objects only in the later encoding, under names such as S([x, y]).",
+      "explain_zh": "模型那一頁把模型定義成一組真值組合，並說在命題邏輯裡變數只有 True 或 False。下一頁說一階模型含有更多：還有對象。演練的句子是 father(X, Y) ⇒ male(X)。候選者，例子是 peter 和 john，要到知識庫裡找，知識庫被說成 Prolog 可用的事實。論域在那裡被定義成知識庫裡可能對象，也就是論域元素，的集合。把論域限制成 {True, False} 是命題邏輯的情況。Wumpus 的格子要到後面的編碼裡才變成對象，名稱像 S([x, y])。",
+      "tags": ["model", "domain"]
+    },
+    {
+      "id": "ch6-q22",
+      "stem_en": "The lecture shows a small domain and then defines terms and atomic sentences. Which inventory matches those slides?",
+      "stem_zh": "講義展示一個小論域，然後定義項和原子句。哪一份清單符合那些頁？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The figure has five objects, one binary relation (left-leg), and three functions (brother, person, crown). A term is a sentence that is already true or false",
+          "text_zh": "圖有五個對象、一個二元關係（left-leg），以及三個函數（brother、person、crown）。項是一個已經為真或為假的句子"
+        },
+        {
+          "key": "b",
+          "text_en": "An atomic sentence may not contain a function. married(father(richard), mother(john)) is therefore not an atomic sentence",
+          "text_zh": "原子句不可以含有函數。因此 married(father(richard), mother(john)) 不是原子句"
+        },
+        {
+          "key": "c",
+          "text_en": "The figure has five objects, two binary relations (brother, onhead), three unary relations (person, king, crown), and one unary function (left-leg). A term is a constant (1, a, b, peter), a variable (X, Y, Human), or a function (fatherof(peter), plus(1, 2)). An atomic sentence is a predicate plus terms, for example brother(richard, john). A complex sentence joins atomic sentences with connectives",
+          "text_zh": "圖有五個對象、兩個二元關係（brother、onhead）、三個一元關係（person、king、crown），以及一個一元函數（left-leg）。項是常數（1、a、b、peter）、變數（X、Y、Human），或函數（fatherof(peter)、plus(1, 2)）。原子句是謂詞加上項，例如 brother(richard, john)。複雜句用連接詞把原子句接起來"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "c",
+      "explain_en": "The figure slide counts five domain elements, then two binary relations, brother and onhead, three unary relations, person, king, and crown, and one unary function, left-leg. A term expresses an object: constant, variable, or function. The examples include peter, X, fatherof(peter), and plus(1, 2). An atomic sentence is a predicate applied to terms, which is what the slide calls a Prolog fact. brother(richard, john) and married(father(richard), mother(john)) are both examples, so a function may sit inside an atomic sentence. A complex sentence combines atomic sentences with connectives. A term itself is not true or false. left-leg is the function, not a binary relation.",
+      "explain_zh": "圖那一頁數出五個論域元素，然後是兩個二元關係 brother 和 onhead，三個一元關係 person、king、crown，以及一個一元函數 left-leg。項表達一個對象：常數、變數或函數。例子包括 peter、X、fatherof(peter) 和 plus(1, 2)。原子句是把謂詞用在項上，投影片稱之為 Prolog 的事實。brother(richard, john) 和 married(father(richard), mother(john)) 都是例子，所以函數可以出現在原子句裡面。複雜句用連接詞把原子句組合起來。項本身不為真也不為假。left-leg 是函數，不是二元關係。",
+      "tags": ["fol", "syntax", "term"]
+    },
+    {
+      "id": "ch6-q23",
+      "stem_en": "The quantifier slides state several rules that are easy to swap. Which of the following does the lecture actually say?",
+      "stem_zh": "量詞那幾頁說了幾條很容易被對調的規則。講義實際上說了下列哪些？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "∀x King(x) ⇒ Person(x) says that if x is a king then x is a person, for every domain element. The extended interpretation includes Richard the Lionheart, King John, both left legs, and the crown. A variable is lowercase. A constant is a ground term. The universal quantifier produces the list of similar sentences that propositional logic would have to write by hand",
+          "text_zh": "∀x King(x) ⇒ Person(x) 是說，若 x 是國王則 x 是人，而且這對每一個論域元素都成立。擴充解釋包括 Richard the Lionheart、King John、兩條左腿，以及皇冠。變數用小寫。常數是 ground term。全稱量詞產生那一串相似的句子，而那些句子在命題邏輯裡必須用手寫"
+        },
+        {
+          "key": "b",
+          "text_en": "∃x Crown(x) ∧ OnHead(x, John) is true when some domain element satisfies it. Pairing ∧ with ∀ is too strong, and pairing ⇒ with ∃ is too weak. The natural pairs are ⇒ with ∀, and ∧ with ∃",
+          "text_zh": "∃x Crown(x) ∧ OnHead(x, John) 在某個論域元素滿足它時為真。把 ∧ 和 ∀ 配在一起太強，把 ⇒ 和 ∃ 配在一起太弱。自然的搭配是 ⇒ 配 ∀，以及 ∧ 配 ∃"
+        },
+        {
+          "key": "c",
+          "text_en": "∀x ∃y Loves(x, y) means everybody loves somebody. ∃y ∀x Loves(x, y) means somebody is loved by everybody. Quantifiers are not commutative, and parentheses set the scope. ∀ is a conjunction over the domain and ∃ is a disjunction, so De Morgan’s equivalences relate them and only one is required. Prolog uses only ∀",
+          "text_zh": "∀x ∃y Loves(x, y) 的意思是每個人都愛某個人。∃y ∀x Loves(x, y) 的意思是有一個人被每個人愛。量詞不可交換，括號標出範圍。∀ 是論域上的合取，∃ 是析取，所以 De Morgan 的等價式把它們連起來，兩者只需要一個。Prolog 只用 ∀"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "d",
+      "explain_en": "Each choice is on the quantifier slides, so the answer is All Above. The king sentence is ∀x King(x) ⇒ Person(x), true for every domain element. The extended interpretation lists Richard the Lionheart, King John, Richard’s left leg, John’s left leg, and the crown. The variable is lowercase. A constant is a ground term. The universal sentence produces the list that propositional logic writes out. The crown sentence is ∃x Crown(x) ∧ OnHead(x, John). ∧ with ∀ is too strong. ⇒ with ∃ is too weak. The natural pairs are ⇒ with ∀ and ∧ with ∃. ∀x ∃y Loves(x, y) is not ∃y ∀x Loves(x, y). The order is not commutative, and parentheses mark scope, as in ∃y (∀x Loves(x, y)). ∀ is a conjunction over the domain. ∃ is a disjunction. The four De Morgan forms are ∀x ¬P ≡ ¬∃x P, ∀x P ≡ ¬∃x ¬P, ¬∀x P ≡ ∃x ¬P, and ∃x P ≡ ¬∀x ¬P. Only one quantifier is necessary, and Prolog uses ∀. Same-kind quantifiers may be written ∀x, y. That abbreviation is not a license to swap ∀ with ∃.",
+      "explain_zh": "每一個選項都在量詞那些頁上，所以答案是以上皆是。國王那句是 ∀x King(x) ⇒ Person(x)，對每一個論域元素為真。擴充解釋列出 Richard the Lionheart、King John、Richard 的左腿、John 的左腿，以及皇冠。變數用小寫。常數是 ground term。全稱句產生命題邏輯會逐條寫出的那一串。皇冠那句是 ∃x Crown(x) ∧ OnHead(x, John)。∧ 配 ∀ 太強。⇒ 配 ∃ 太弱。自然的搭配是 ⇒ 配 ∀、∧ 配 ∃。∀x ∃y Loves(x, y) 不是 ∃y ∀x Loves(x, y)。順序不可交換，括號標出範圍，例如 ∃y (∀x Loves(x, y))。∀ 是論域上的合取。∃ 是析取。四個 De Morgan 形式是 ∀x ¬P ≡ ¬∃x P、∀x P ≡ ¬∃x ¬P、¬∀x P ≡ ∃x ¬P、∃x P ≡ ¬∀x ¬P。量詞只需要一個，Prolog 用的是 ∀。同一類的量詞可以寫成 ∀x, y。這個簡寫並不是把 ∀ 和 ∃ 交換的許可。",
+      "tags": ["quantifier", "de-morgan"]
+    },
+    {
+      "id": "ch6-q24",
+      "stem_en": "The last slides rewrite the Wumpus world in first-order logic. Which encoding matches them?",
+      "stem_zh": "最後幾頁用一階邏輯改寫 Wumpus 世界。哪一種編碼符合它們？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Time is omitted. A percept is the bare list [S, B, G, None, None], and every square gets its own propositional symbol B1,1 with no quantifier",
+          "text_zh": "時間被省略。感知是不帶參數的清單 [S, B, G, None, None]，每一格有自己的命題符號 B1,1，沒有量詞"
+        },
+        {
+          "key": "b",
+          "text_en": "Time is an extra argument: percept([S, B, G, None, None], 5), and S, B, G are constant symbols. Squares are objects S([x, y]). One wumpus can be Home(wumpus) = S([1,3]). The agent’s place is At(agent, s, t), kept as a history because location changes. A square’s breeze does not change: ∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s). Stench and Smelly use the same shape",
+          "text_zh": "時間是額外的參數：percept([S, B, G, None, None], 5)，S、B、G 是常數符號。格子是對象 S([x, y])。一隻 wumpus 可以是 Home(wumpus) = S([1,3])。代理人的位置是 At(agent, s, t)，因為位置會變，所以保留成一段歷史。某一格有沒有微風不會變：∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s)。臭味和 Smelly 用同一個形狀"
+        },
+        {
+          "key": "c",
+          "text_en": "Home(wumpus) is a proposition that is true of every square at once. The lecture does not allow a predicate such as Pit(...), so each pit is a separate propositional symbol and nothing else",
+          "text_zh": "Home(wumpus) 是一個同時對每一格都為真的命題。講義不允許像 Pit(...) 這樣的謂詞，所以每個深坑只是一個各自的命題符號"
+        },
+        { "key": "d", "text_en": "All Above", "text_zh": "以上皆是" },
+        { "key": "e", "text_en": "None Above", "text_zh": "以上皆非" }
+      ],
+      "answer": "b",
+      "explain_en": "The percept is time-critical, so the slide adds an integer: percept([S, B, G, None, None], 5), with S, B, and G as constant symbols. Actions named there include Turn(Right), Turn(Left), Forward, and Grab, and the objective is the best action at any time. Squares are objects S([x, y]). Adjacent squares are defined by a rule whose text is a figure, so no adjacency formula is printed. Pits share a unary predicate. The printed form is Pit([S([3,1]), S([3,3]), S([4,4])]). One wumpus lives in exactly one square, so Home(wumpus) = S([1,3]) is a function. Several wumpuses would be a predicate, wumpus([W([1,3]), W([3,4])]). Location changes, so At(agent, s, t) keeps a history. Environment properties stay constant. The breeze sentence is ∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s), and stench uses Smelly in the same shape. This time argument is not the temporal logic the earlier slide said FOL lacks. Dropping time, or refusing the Pit predicate, contradicts these slides.",
+      "explain_zh": "感知和時間有關，所以這一頁加上一個整數：percept([S, B, G, None, None], 5)，S、B、G 是常數符號。那裡點名的動作包括 Turn(Right)、Turn(Left)、Forward、Grab，目標是在任何時刻選出最好的動作。格子是對象 S([x, y])。相鄰格子用一條規則定義，規則的文字是圖，所以沒有印出相鄰公式。深坑共用一個一元謂詞。印出來的形式是 Pit([S([3,1]), S([3,3]), S([4,4])])。一隻 wumpus 正好住在一格，所以 Home(wumpus) = S([1,3]) 是函數。若有好幾隻，則是謂詞 wumpus([W([1,3]), W([3,4])])。位置會變，所以 At(agent, s, t) 保留歷史。環境的性質保持不變。微風的句子是 ∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s)，臭味用同樣的形狀寫成 Smelly。這個時間參數並不是前面那一頁說 FOL 所缺少的時態邏輯。拿掉時間，或拒絕 Pit 謂詞，都和這幾頁相反。",
+      "tags": ["fol", "wumpus"]
+    }
+  ]
+}
