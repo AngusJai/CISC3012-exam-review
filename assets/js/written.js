@@ -47,6 +47,14 @@ window.mountWritten = async function mountWritten(containerEl, dataUrl) {
   }
   if (data.timing_tip_en) head.appendChild(el("p", "en", data.timing_tip_en));
   if (data.timing_tip_zh) head.appendChild(el("p", "zh", data.timing_tip_zh));
+  if (data.mnemonic_en || data.mnemonic_zh) {
+    const tip = el("p", "tip");
+    tip.appendChild(el("strong", null, "Memory cue／記憶口訣："));
+    tip.appendChild(document.createTextNode(" "));
+    if (data.mnemonic_en) tip.appendChild(el("span", "en", data.mnemonic_en));
+    if (data.mnemonic_zh) tip.appendChild(el("span", "zh", data.mnemonic_zh));
+    head.appendChild(tip);
+  }
   containerEl.appendChild(head);
 
   parts.forEach((part) => {

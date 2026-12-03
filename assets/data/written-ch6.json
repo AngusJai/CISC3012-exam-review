@@ -2,8 +2,8 @@
   "title_en": "Logical Agent (Total 40%)",
   "title_zh": "邏輯代理人（共 40%）",
   "time_minutes": 15,
-  "timing_tip_en": "Spend ~7 min on (a), ~7 min on (b), 1 min checklist.",
-  "timing_tip_zh": "a 約 7 分鐘，b 約 7 分鐘，留 1 分鐘自查。",
+  "timing_tip_en": "Spend ~7 min on (a), ~7 min on (b), 1 min checklist. Concept answers in plain words are enough — no complex formulas or exact counts needed.",
+  "timing_tip_zh": "a 約 7 分鐘，b 約 7 分鐘，留 1 分鐘自查。純文字講清概念即可拿分，唔使背複雜公式同精準數字。",
   "parts": [
     {
       "id": "a",
@@ -12,24 +12,24 @@
       "prompt_zh": "解釋命題邏輯與一階邏輯的分別。",
       "points": [
         {
-          "en": "PL uses propositions (T/F); FOL uses objects, relations/predicates, functions.",
-          "zh": "命題邏輯用命題，每個命題不是真就是假。一階邏輯用對象、關係／謂詞，以及函數。"
+          "en": "What they represent: PL = simple True/False facts; FOL = objects, properties/relations, and functions (variables range over objects).",
+          "zh": "表達內容：PL 只表達真／假事實；FOL 用物件、屬性／關係、函數描述世界（變數可指任何物件）。"
         },
         {
-          "en": "FOL has quantifiers ∀/∃; PL does not.",
-          "zh": "一階邏輯有全稱量詞 ∀ 和存在量詞 ∃。命題邏輯沒有量詞。"
+          "en": "Syntax / components: PL has symbols + connectives; FOL adds variables, constants, functions, predicates, and quantifiers (∀ / ∃).",
+          "zh": "組成元素：PL 只有符號與連接詞；FOL 多了變數、常數、函數、謂詞，以及量詞（對所有／存在）。"
         },
         {
-          "en": "FOL models include a domain of objects; PL models are truth assignments.",
-          "zh": "一階邏輯的模型包含一個由對象組成的論域。命題邏輯的模型是替符號指派真值。"
+          "en": "Model / domain: PL models assign T/F to symbols; FOL models also include a domain (set of possible objects).",
+          "zh": "模型與領域：PL 模型只看符號真假；FOL 模型還有領域（domain）——可能物件的集合。"
         },
         {
-          "en": "Expressiveness: FOL states general rules compactly; PL needs many similar sentences.",
-          "zh": "表達力：一階邏輯用一句通則寫完。命題邏輯必須把許多相似的句子逐條列出。"
+          "en": "Expressiveness: PL is weak (list every similar object); FOL is strong (one general rule with relations + quantifiers).",
+          "zh": "表達力：PL 弱（相似物件要逐一列出）；FOL 強（關係＋量詞一句通則概括一整群）。"
         }
       ],
-      "model_en": "Propositional logic and first-order logic can both be the language of a knowledge base, and both come with a semantics that decides whether a sentence is true or false. They do not describe the world in the same way.\n\nIn propositional logic a proposition is a Boolean variable. A symbol such as P, or a literal such as ¬Q, is simply true or false. The semantics assigns True or False to each symbol, and the compact summary of those assignments is a truth table. There is no object inside a proposition. Saying something about every square of the Wumpus world means a fresh symbol for each square, such as P1,1 and B2,1. The sample knowledge base already has five rules, R1 to R5, and seven symbols, so the truth table has 2^7 = 128 rows. A 4×4 agent is described as about 120 sentences and at least 64 distinct symbols, and a later slide puts the same small world past a thousand rules once every similar fact, including the four facings, has been written out. The lecture calls this a lack of expressiveness: every similar variable has to be listed.\n\nFirst-order logic, also called predicate logic, talks about objects and about relations, also called predicates, and about functions. A function is a relation that returns one object for a given object, such as left-leg, or Home(wumpus). An atomic sentence applies a predicate to terms, for example brother(richard, john). The truth value belongs to the relation. brother(x, y) is true or false, while x and y range over objects rather than over {True, False}. A model is therefore richer than a row of truth values. In propositional logic a model is a combination of truth values for the variables in the sentence. In first-order logic a model also has a domain, the set of objects in the knowledge base. The lecture’s picture has five domain elements. The objects that make father(X, Y) ⇒ male(X) true are looked up in that knowledge base, the store of facts Prolog uses.\n\nQuantifiers are what let one sentence stand for a whole collection. ∀ means “for all” domain elements, as in ∀x King(x) ⇒ Person(x). ∃ means “there exists”, as in ∃x Crown(x) ∧ OnHead(x, John). Propositional logic has neither. The universal sentence does the work that propositional logic leaves to the writer: a similar sentence for Richard, for John, for each left leg, and for the crown. That is the expressiveness difference. First-order logic states the general rule once. Propositional logic copies every similar case. The same contrast is the arithmetic on the slide, the long list of sums against the single rule +(x, x) = 2x.",
-      "model_zh": "命題邏輯和一階邏輯都可以當知識庫的語言，兩者都有語意，用來判斷一個句子為真還是為假。它們描述世界的方式並不相同。\n\n在命題邏輯裡，命題是一個布林變數。像 P 這樣的符號，或像 ¬Q 這樣的 literal，只是真或假。語意替每個符號指派 True 或 False，這些指派最緊湊的整理方式是真值表。命題裡面沒有對象。若要談論 Wumpus 世界的每一格，就要為每一格另造一個符號，例如 P1,1 和 B2,1。講義的小型知識庫已經有 R1 到 R5 五條規則、七個符號，真值表就有 2^7 = 128 列。一個 4×4 的代理人被寫成大約 120 個句子、至少 64 個不同的符號。後面有一頁把同一個小世界寫成超過一千條規則，因為每一件相似的事實，包括四個朝向，都要逐條寫出。講義把這稱為缺乏表達力：每一個相似的變數都必須列出來。\n\n一階邏輯又叫謂詞邏輯。它談的是對象，以及關係（也叫謂詞）和函數。函數也是一種關係，給定一個對象就傳回唯一的一個對象，例如 left-leg，或 Home(wumpus)。原子句是把謂詞用在項上，例如 brother(richard, john)。真值屬於那個關係。brother(x, y) 為真或為假，而 x 和 y 取的是對象，不是在 {True, False} 裡取值。因此模型比真值表的一列更豐富。命題邏輯的模型，是句子裡那些變數的一組真值組合。一階邏輯的模型另外還有一個論域，也就是知識庫裡的那一組對象。講義的圖有五個論域元素。哪些對象能使 father(X, Y) ⇒ male(X) 為真，要到那個知識庫裡找，也就是 Prolog 使用的那些事實。\n\n量詞讓一個句子代表一整群對象。∀ 的意思是「對論域中的每一個」，例如 ∀x King(x) ⇒ Person(x)。∃ 的意思是「存在」，例如 ∃x Crown(x) ∧ OnHead(x, John)。命題邏輯兩者都沒有。全稱句做的事，在命題邏輯裡要由寫的人自己做：替 Richard、John、每條左腿、皇冠各寫一句相似的句子。這就是表達力的分別。一階邏輯把通則寫一次。命題邏輯把每一個相似的情況抄一遍。投影片上的算術是同一個對照：一長串加法，對上單一規則 +(x, x) = 2x。"
+      "model_en": "1. What they represent: Propositional Logic (PL) only represents simple facts as True or False. First-Order Logic (FOL) represents the world using objects, properties/relations, and functions (for example, brother(x, y)), where variables can be any object, not just True or False.\n\n2. Components / Syntax: PL only uses simple symbols (like P and Q) and logical connectives (like AND, OR, NOT, IF-THEN). FOL adds variables, constants, functions, predicates, and quantifiers (\"for all\" and \"there exists\").\n\n3. Domain / Model: A model in PL only checks whether symbols are True or False. A model in FOL also includes a domain, which is a set of possible objects in the knowledge base.\n\n4. Expressiveness: PL has weak expressiveness because it cannot handle groups of similar objects—every single object must be listed one by one. FOL has strong expressiveness because it can use relations and quantifiers to describe a whole group of objects in one general rule (for example, \"All kings are persons\").",
+      "model_zh": "1. 表達內容不同：命題邏輯（PL）只表達單純的事實（只有真或假）。一階邏輯（FOL）則用物件、屬性／關係和函數來描述世界（例如 brother(x, y)），裡面的變數可以是任何物件，不只是真或假。\n\n2. 組成元素不同：PL 只用簡單的符號（如 P、Q）和邏輯連接詞（如 AND、OR、NOT、IF-THEN）。FOL 則多了變數、常數、函數、謂詞，以及量詞（「對所有」和「存在」）。\n\n3. 模型與領域不同：PL 的模型只看符號是真還是假；FOL 的模型除了真假值外，還包含一個領域（domain），也就是知識庫中所有可能物件的集合。\n\n4. 表達能力不同：PL 表達能力弱，無法一次處理一群相似的物件，每個物件都要逐一寫出來。FOL 表達能力強，可以用關係和量詞，用一句通用規則描述一整群物件（例如「所有國王都是人」）。"
     },
     {
       "id": "b",
@@ -38,34 +38,40 @@
       "prompt_zh": "為什麼一階邏輯更適合建構智能邏輯代理人？",
       "points": [
         {
-          "en": "Agents face large/partially observable worlds; PL rule count explodes (Wumpus).",
-          "zh": "代理人面對的世界又大、又只是部分可觀察。命題邏輯的規則數會爆掉，Wumpus 世界就是例子。"
+          "en": "Avoids rule explosion: PL needs a separate rule for every object/location/direction (even Wumpus blows up); large worlds make PL too slow.",
+          "zh": "避免規則爆炸：PL 每個物件／位置／方向都要單獨規則（細小 Wumpus 已極多）；大型真實環境會太慢、不切實際。"
         },
         {
-          "en": "FOL captures general knowledge once (e.g., ∀x …) usable across situations.",
-          "zh": "一階邏輯把一般知識寫一次，例如 ∀x …，各種情況都可以再用。"
+          "en": "General rules: with objects, relations, and ∀, a few short rules cover the whole environment.",
+          "zh": "可寫通用規則：有物件、關係與「對所有」，幾條短規則就能描述整個環境。"
         },
         {
-          "en": "Closer mapping to programmable/Prolog-like knowledge for TELL/ASK agents.",
-          "zh": "它更接近可以寫成程式、像 Prolog 那樣的知識，正好給使用 TELL／ASK 的代理人。"
+          "en": "Expresses almost any knowledge: helps agents in partially observable worlds remember the past and reason about unseen facts for safe actions.",
+          "zh": "能表達幾乎所有知識：在部分可觀測環境中記住過去、推理看不見的資訊，從而做出安全正確行動。"
+        },
+        {
+          "en": "Easy to program: FOL maps cleanly to Prolog for real reasoning systems.",
+          "zh": "容易寫成程式：FOL 規則可直接轉成 Prolog，方便實作自動推理系統。"
         }
       ],
-      "model_en": "A logical agent is used where search stops being enough. In the earlier chapters the current percept becomes the initial state, and the operators grow a tree. A percept does not itself supply every important attribute, and search does not reuse past knowledge, so anything unobserved is simply missing. That is ordinary in a partially observable world. The Wumpus world is the lecture’s case: the agent senses only its own square, as the five-element vector [Stench, Breeze, Glitter, Bump, Scream], and moving forward may be safe or fatal. The knowledge base stores sentences. TELL adds percepts. ASK asks what follows. The inference engine answers from what has been told, and the agent can take an action that has been proved.\n\nPropositional logic can encode a small Wumpus world, and the lecture says it still works on 4×4. It does so by naming every square separately. There is a pit symbol and a breeze symbol per square, a long disjunction for “at least one wumpus”, a family of sentences for “at most one”, and a further factor of four once facing up, down, left, or right is part of moving forward. One slide counts about 120 sentences and at least 64 symbols. The comparison slide says more than a thousand rules, because similar objects cannot be handled as a group. The truth table has 2^n rows, which the lecture calls prohibitive in memory and in time. A 10×10 or 100×100 cave is the same theory with the list written out again. The rule count explodes because the world is large and only partly observed.\n\nFirst-order logic is more suitable because the general knowledge is written once and then reused. “All kings are persons” is ∀x King(x) ⇒ Person(x), not one sentence per object, and the universal quantifier is what produces that list. In the Wumpus world the squares are objects, named S([x, y]). One wumpus is a function, Home(wumpus) = S([1, 3]), rather than a proposition on every cell. A percept carries the time it was sensed, percept([S, B, G, None, None], 5). The breeze rule is one quantified sentence, ∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s), and the stench rule has the same shape. Location changes, so At keeps a history. Whether a square is breezy stays constant. Those sentences are what TELL adds and what ASK queries, in a world the agent never sees whole.\n\nThe lecture also ties the language to the program. Almost any concept we want in the knowledge base can be said in first-order logic, and anything that can be programmed translates directly and easily into Prolog, which is the inference engine the slides keep pointing at. Propositional logic has no such compact mapping, because every similar variable is another sentence. First-order logic is still not a complete theory of the world. The same slide says it has no built-in account of categories, of time as temporal logic, or of events. The Wumpus encoding records time by an extra argument rather than by temporal logic. For the logical agent in this course, objects, relations, and a single quantified rule are what stop the knowledge base from growing with every square and every heading.",
-      "model_zh": "搜尋不夠用的時候，才需要邏輯代理人。前幾章把當下的感知變成初始狀態，再用算子長出一棵樹。感知本身並沒有把每一個重要屬性都給出來，搜尋也不重用過去的知識，所以沒觀察到的東西就是缺的。在部分可觀察的世界裡，這是常態。講義的例子是 Wumpus 世界：代理人只感知自己所在的那一格，感知是五元向量 [Stench, Breeze, Glitter, Bump, Scream]，向前走可能安全，也可能喪命。知識庫存放句子。TELL 加入感知。ASK 詢問由此可以得出什麼。推論引擎根據已經告訴它的句子來回答，代理人就可以採取一個已經被證明的動作。\n\n命題邏輯可以編碼一個小型的 Wumpus 世界，講義也說它在 4×4 上仍然做得到。做法是把每一格分別命名。每一格有一個深坑符號和一個微風符號，「至少有一隻 wumpus」是一條很長的析取，「最多一隻」是一整族句子，而朝向一旦分成上、下、左、右，向前走的規則再乘上四。有一頁數出來大約 120 個句子、至少 64 個符號。對照的那一頁說規則超過一千條，因為相似的對象不能當成一組來處理。真值表有 2^n 列，講義說這在記憶體和時間上都不可行。10×10 或 100×100 的洞穴只是把同一套理論的清單再寫一遍。規則數爆掉，是因為世界又大、又只被觀察到一部分。\n\n一階邏輯更合適，是因為一般知識寫一次，之後可以再用。「所有國王都是人」是 ∀x King(x) ⇒ Person(x)，不是每個對象一句，而那一串相似的句子是由全稱量詞產生的。在 Wumpus 世界裡，格子是對象，名叫 S([x, y])。只有一隻 wumpus 時，用的是函數 Home(wumpus) = S([1, 3])，而不是每一格一個命題。感知帶著被感知到的時刻，percept([S, B, G, None, None], 5)。微風的規則是一個帶量詞的句子，∀s, t At(agent, s, t) ∧ Breeze(t) ⇒ Breezy(s)，臭味的規則形狀相同。位置會變，所以 At 保留一段歷史。某一格有沒有微風則保持不變。這些句子就是 TELL 加進去、ASK 拿來查的東西，而代理人從未一次看見整個世界。\n\n講義也把這個語言接到程式上。我們想放進知識庫的概念，幾乎都可以用一階邏輯說出來，而任何可以寫成程式的東西，都可以直接、容易地翻譯成 Prolog。投影片一再指向的推論引擎就是它。命題邏輯沒有這麼緊湊的對應，因為每一個相似的變數都是另一個句子。一階邏輯仍然不是一套完整的世界理論。同一頁說它沒有內建的分類機制，沒有作為時態邏輯的時間，也沒有事件。Wumpus 的寫法是用一個額外的參數記下時間，而不是用時態邏輯。對這門課的邏輯代理人來說，對象、關係，以及一條帶量詞的規則，就是讓知識庫不必隨著每一格、每一個朝向一起變大的原因。"
+      "model_en": "1. Avoids too many rules: In PL, every object, location, and direction needs its own rule. Even in a small environment (like the Wumpus world), PL needs a huge number of rules. In large real-world environments, PL becomes too slow and impractical.\n\n2. Writes general rules easily: Because FOL has objects, relations, and quantifiers (\"for all\"), an agent only needs a few short, general rules to describe the entire environment instead of writing separate rules for every single case.\n\n3. Expresses almost any knowledge: Almost any human concept or knowledge can be written in FOL. This helps logical agents in partially observable environments store past knowledge and reason about things they cannot directly see, so they can choose safe and correct actions.\n\n4. Easy to program: FOL can express anything that can be programmed, and FOL rules can be directly and easily translated into Prolog programs to build real reasoning systems.",
+      "model_zh": "1. 避免規則過多：在 PL 中，每個物件、位置和方向都要單獨寫規則，即使在很小的環境（如 Wumpus 世界）就需要極大量規則；在大型真實環境中會變得太慢且不切實際。\n\n2. 輕鬆撰寫通用規則：因為 FOL 有物件、關係和量詞（「對所有」），代理人只需要幾條簡短的通用規則就能描述整個環境，不需要為每個情況逐一列舉。\n\n3. 能表達幾乎所有知識：人類幾乎所有的概念和知識都能用 FOL 表達。這讓邏輯代理人在部分可觀測的環境中，能記住過去的知識並推理出看不見的資訊，進而做出安全且正確的行動。\n\n4. 容易寫成程式：凡是能寫成程式的邏輯都能用 FOL 表達，而且 FOL 規則可以直接、輕鬆地轉換成 Prolog 程式，方便實作真正的自動推理系統。"
     }
   ],
+  "mnemonic_en": "a (4 contrasts): what they say (T/F vs objects+relations) → components (+quantifiers/predicates) → domain (+object set) → power (list each vs one general rule). b (4 reasons): no rule explosion (Wumpus) → general rules → almost any knowledge (reason about unseen) → maps to Prolog.",
+  "mnemonic_zh": "a 題四點：表達內容（真假 vs 物件關係）→ 組成元素（多量詞／謂詞）→ 領域（多物件集合）→ 表達力（逐一列舉 vs 一句概括）。b 題四點：不會規則爆炸（舉 Wumpus）→ 可寫通用規則 → 表達幾乎所有知識（推理看不見的資訊）→ 可直接轉 Prolog。",
   "common_misses_en": [
     "Only saying FOL is more advanced, with no Wumpus example and no quantifier",
     "Forgetting quantifiers, or swapping ∀ with ∃",
     "Treating an FOL model as truth values only, or a PL model as a domain of objects",
-    "Pairing ∧ with ∀, or ⇒ with ∃",
-    "Quoting 21% as the pit probability, or 0.2 as the share of unwinnable worlds"
+    "Writing only 2–3 differences for (a) when four clear contrasts are expected",
+    "Skipping the Prolog / programmable point in (b)"
   ],
   "common_misses_zh": [
-    "只說一階邏輯更高階，沒有 Wumpus 的例子，也沒有量詞",
+    "只說一階邏輯更高階，沒有 Wumpus 例子，也沒有量詞",
     "漏寫量詞，或把 ∀ 和 ∃ 對調",
-    "把一階邏輯的模型說成只有真值，或把命題邏輯的模型說成一組對象",
-    "把 ∧ 和 ∀ 配在一起，或把 ⇒ 和 ∃ 配在一起",
-    "把 21% 當成深坑機率，或把 0.2 當成無解世界的比例"
+    "把 FOL 模型說成只有真值，或把 PL 模型說成一組物件",
+    "a 題只寫兩三点，未寫齊四個對比",
+    "b 題漏寫可轉成 Prolog／容易寫程式"
   ]
 }
