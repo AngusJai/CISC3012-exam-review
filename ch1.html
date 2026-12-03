@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ch1 — What is Artificial Intelligence? · CISC3012 Review</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="index.html">CISC3012 Review</a>
+        <nav>
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="ch1.html">Ch1</a>
+          <a data-nav href="ch2.html">Ch2</a>
+          <a data-nav href="ch3.html">Ch3</a>
+          <a data-nav href="ch4.html">Ch4</a>
+          <a data-nav href="ch5.html">Ch5</a>
+          <a data-nav href="ch6.html">Ch6</a>
+          <a data-nav href="practice.html">Wrong Book</a>
+        </nav>
+      </header>
+
+      <nav class="subnav" aria-label="Chapter sections">
+        <a href="#glance">Glance</a>
+        <a href="#keywords">Keywords</a>
+        <a href="#ppt">PPT对照</a>
+        <a href="#examples">Examples</a>
+        <a href="#mcq">MCQ</a>
+        <a href="#written">Written</a>
+        <a href="#check">Self-check</a>
+      </nav>
+
+      <main>
+        <h1>Chapter 1 — What is Artificial Intelligence?</h1>
+        <p class="en">
+          The course opens with four questions: What is AI? What can it do? How do we implement it? What can we imagine for it?
+          This page answers those questions from the lecture, then gives you the contrasts the exam actually asks.
+        </p>
+        <p class="zh">
+          課堂用四個問題開場：AI 是什麼？能做什麼？怎樣實現？我們還能想像它做什麼？本頁按講義回答，並標出考試真正會考的對比。
+        </p>
+
+        <section id="glance" aria-labelledby="glance-heading">
+          <h2 id="glance-heading">Chapter at a Glance</h2>
+          <p class="en">
+            Read this section even if you skip nothing else. The walkthrough cards below repeat the same argument with the slide details filled in.
+            Later chapters do not restart the definition: Chapter 2 takes the <strong>rational agent</strong> cell and makes it precise.
+          </p>
+          <p class="zh">後面各章不會重寫定義。Ch2 會把 rational agent 這一格寫精確。先把本章的地圖記住。</p>
+
+          <h3>What you must be able to explain</h3>
+          <div class="en">
+            <ol>
+              <li>
+                <strong>Two implementation families, and the limit pair.</strong>
+                AI is implemented model-based or data-based (statistics). Current practice puts Big Data, machine learning, and a model between an input and an output.
+                There is no limit on <em>where</em> AI can be applied, and a real limit on <em>how capable</em> it is.
+              </li>
+              <li>
+                <strong>Humanly versus rational, and the two Turing tests.</strong>
+                Acting humanly is judged by the Turing Test and needs human-level performance on every cognitive task.
+                A robot also needs the Total Turing Test (computer vision and robotics). Copying humans is unreliable, and the slides say it is impossible for now because we have no precise theory of mind.
+                A rational system ignores the method and keeps the outcome correct for a goal.
+              </li>
+              <li>
+                <strong>The labour claim, the risk names, and programs that learn.</strong>
+                Prompt engineering turns natural language plus constraints into a draft that humans refine.
+                AI is meant to replace or lighten labour-intensive work, not to replace humans completely, and not to beat humans on knowledge-intensive work.
+                A traditional algorithm exists only if a human can design it. An AI program can be built from data without that understanding.
+              </li>
+            </ol>
+          </div>
+          <p class="zh">
+            三條主線：實現方式（model / data）加上「應用無限制、能力有限制」；humanly 對 rational，以及 Turing Test 與 Total Turing Test；最後是提示工程、勞動與風險，以及「從數據學習」對「人手設計演算法」。
+          </p>
+
+          <h3>The definition grid</h3>
+          <p class="en">
+            The lecture draws one figure and says there is no agreed definition, only viewpoints.
+            The axes on the slide are <strong>Thought / Behavior</strong> and <strong>Human / Ideal</strong>.
+            Ideal means rational: the next slides say “rationally (合理地)”.
+            Read the grid in the usual textbook alignment, which matches “thinks or acts” crossed with “humanly or rationally”.
+          </p>
+          <p class="zh">投影片的兩軸是 Thought／Behavior 與 Human／Ideal。Ideal 就是後面說的 rational（合理地）。下表用「想或做 × 像人或合理」來對齊這張圖。</p>
+          <div class="scope-map">
+            <article class="card">
+              <h3>Thinking humanly</h3>
+              <p class="en">Thought + Human. The machine would have to think by human methods. We often do not know those methods.</p>
+              <p class="zh">思考 × 人類。要使用人類的思考方法，但我們常常不知道那些方法是什麼。</p>
+            </article>
+            <article class="card">
+              <h3>Thinking rationally</h3>
+              <p class="en">Thought + Ideal. Think with maths and logic so the conclusion is the correct one. The method need not be a human method.</p>
+              <p class="zh">思考 × 理想（理性）。用數學與邏輯得到正確結論，不要求模仿人的想法。</p>
+            </article>
+            <article class="card">
+              <h3>Acting humanly</h3>
+              <p class="en">Behavior + Human. Judged by the Turing Test: a person cannot tell the replies apart. This is behaviour, not an opened-up theory of mind.</p>
+              <p class="zh">行為 × 人類。用 Turing Test 判斷：人分不出回覆來自電腦還是人。考的是行為，不是打開腦的理論。</p>
+            </article>
+            <article class="card">
+              <h3>Acting rationally</h3>
+              <p class="en">Behavior + Ideal. The rational agent: given facts, act so the goal is achieved. Chapter 2 studies this cell.</p>
+              <p class="zh">行為 × 理想（理性）。Rational agent：給定事實，做出能達成目標的行動。Ch2 就學這一格。</p>
+            </article>
+          </div>
+
+          <h3>How the exam uses this chapter</h3>
+          <div class="en">
+            <ul>
+              <li>Stems often ask which item is <strong>NOT</strong> a course claim. Cross out the two real implementation ways, or the two real Total Turing additions, before you look at All Above / None Above.</li>
+              <li>“No limitation” modifies <strong>application</strong>. “Only a certain level, not better in general” modifies <strong>capability</strong>. DeepMind beating a Go champion is one state-of-the-art case, not a cancellation of the capability limit.</li>
+              <li>Keep the slide’s own pairs: English ↔ data structure is natural language processing; data ↔ knowledge is knowledge representation; English ↔ Chinese ↔ Portuguese is machine translation.</li>
+              <li>On the jobs slide, <strong>Programmer</strong> is the labour-intensive example and <strong>System analyst</strong> is the knowledge-intensive example. Answer the slide, not a different industry opinion.</li>
+            </ul>
+          </div>
+          <p class="zh">
+            選擇題愛考 NOT，也愛把 All Above／None Above 放在最後。先刪掉講義裡真正出現的項，再決定是不是「以上皆是／皆非」。程式員在本課被標成勞動密集，系統分析師才是知識密集。
+          </p>
+        </section>
+
+        <section id="keywords" aria-labelledby="keywords-heading">
+          <h2 id="keywords-heading">Must-know Keywords</h2>
+          <p class="en">Learn the English term. The Chinese line is only so the slide’s own wording still looks familiar.</p>
+          <p class="zh">考試關鍵詞用英文。中文用來對上投影片裡出現過的說法。</p>
+          <ul>
+            <li>
+              <strong>Model-based</strong> — implement AI from a model that maps input to output.
+              <span class="zh">以模型為本：用一個模型把輸入變成輸出。</span>
+            </li>
+            <li>
+              <strong>Data-based</strong> — implement AI from data, by statistics. Current practice also names Big Data and machine learning.
+              <span class="zh">以數據為本（統計）。課堂說的現行做法還加上 Big Data 與 machine learning。</span>
+            </li>
+            <li>
+              <strong>Application vs capability</strong> — no limit on application domains; a limit on how much human intelligence is reached.
+              <span class="zh">應用幾乎沒有領域限制；能力只達到某一程度的人類智能，並非全面、亦非普遍更好。</span>
+            </li>
+            <li>
+              <strong>State of the art</strong> — what AI can already do (the slide’s Chinese heading is 尖端水平): monitor, play, drive, plan, see, translate, generate.
+              <span class="zh">尖端水平：現時做得到的例子，從監察、下棋、駕駛、規劃到視覺、翻譯與生成。</span>
+            </li>
+            <li>
+              <strong>Humanly</strong> — thinks or acts by human methods. The slide calls this unreliable, because humans are sometimes irrational.
+              <span class="zh">像人一樣想或做。投影片說這不可靠，因為人本身會不理性。</span>
+            </li>
+            <li>
+              <strong>Rational / Ideal</strong> — do not copy the method; demand a correct outcome. Usually maths and logic. The slide’s gloss is 合理地.
+              <span class="zh">不理會方法是否像人，只要求結果正確。通常用數學與邏輯。投影片中文是「合理地」。</span>
+            </li>
+            <li>
+              <strong>Turing Test</strong> — a human questioner, over teletype or chat, cannot tell computer from human. That is acting humanly.
+              <span class="zh">人類提問者透過電傳或聊天分不出對方是電腦還是人。這就是 acting humanly。</span>
+            </li>
+            <li>
+              <strong>Cognitive tasks</strong> — NLP, knowledge representation, automated reasoning, machine learning. The slide glosses cognitive as 感知.
+              <span class="zh">四項認知任務：自然語言處理、知識表示、自動推理、機器學習。投影片把 cognitive 註成「感知」。</span>
+            </li>
+            <li>
+              <strong>Total Turing Test</strong> — the Turing Test plus computer vision (seeing) and robotics (moving: arms, legs, voice).
+              <span class="zh">在 Turing Test 之上加上 computer vision（看）與 robotics（移動：臂、腿、聲音）。</span>
+            </li>
+            <li>
+              <strong>Rational agent</strong> — perceives the environment (感應) and, given facts, acts to achieve a given goal. Studied in Chapter 2.
+              <span class="zh">從環境感應，並按既定目標把事實變成正確行動。Ch2 才正式學。</span>
+            </li>
+            <li>
+              <strong>Prompt engineering</strong> — tell an LLM, in natural language and with constraints, what to generate; humans refine the draft.
+              <span class="zh">用自然語言加約束告訴 LLM 要生成什麼，人再修改草稿。這是新工作，不是「不用再懂軟件」。</span>
+            </li>
+            <li>
+              <strong>Labour-intensive vs knowledge-intensive</strong> — slide examples: Programmer versus System analyst.
+              <span class="zh">勞動密集的例子是 Programmer；知識／智能密集的例子是 System analyst。</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="ppt" aria-labelledby="ppt-heading">
+          <h2 id="ppt-heading">PPT对照 Walkthrough</h2>
+          <p class="en">
+            Twelve topic groups, in lecture order. Each card is a clean restatement of the slides, not a screenshot and not a file to download.
+            Read the English bullets as the exam wording. Use the Chinese line to check you understood the point.
+          </p>
+          <p class="zh">十二張主題卡，按講義順序。英文是考試用語，中文用來確認你真的看懂。本頁不提供 PPT 下載。</p>
+
+          <article class="ppt-card">
+            <h3>What AI can and cannot do <span class="zh">開場問題與能力上限</span></h3>
+            <div class="en">
+              <ul>
+                <li>The deck starts from questions, not from a single definition: What is AI? What can AI do? What are the ways to implement it? What can we imagine?</li>
+                <li><strong>No limitation in application.</strong> AI can be pointed at many kinds of work, and it can replace many labour-intensive jobs.</li>
+                <li><strong>Limitation in capability.</strong> It only reaches a certain level of human intelligence — not all of human intelligence, and not better in general.</li>
+                <li>On intelligence-intensive jobs, the human is still doing better than the machine.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              「沒有限制」只修飾應用範圍；「有限制」修飾能力。AI 可以取代不少勞動密集的工作，但並沒有達到全部人類智能，也不是普遍比人好。知識密集的工作，投影片仍認為人做得更好。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> A choice that says “AI has already surpassed humans on every intelligence-intensive job” contradicts this slide. So does “AI can only be used in games.”</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Two ways to implement AI <span class="zh">Model-based 與 Data-based</span></h3>
+            <div class="en">
+              <ul>
+                <li><strong>Model-based.</strong> You implement AI with a model. The picture underneath is still INPUT → OUTPUT.</li>
+                <li><strong>Data-based (statistics).</strong> You implement AI from data, using statistics rather than only a hand-built model.</li>
+                <li><strong>Current practice</strong> on the same slide is three labels on that input–output path: Big Data, Machine Learning (the slide calls this AI), and Model.</li>
+                <li>So current practice is not a mysterious third definition. It is large data plus learning, often still with a model, between the input and the output.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              實現方式就兩類：Model-based（模型）與 Data-based（統計）。同一頁把現行做法寫成 Big Data、Machine Learning（投影片直接標成 AI）和 Model，兩端仍是輸入與輸出。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> If the stem says “which is NOT a way to implement AI”, model-based and data-based (statistics, Big Data, machine learning) are the ways that <em>are</em> in the course. A giant lookup table of old answers is not.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>State of the art: roles that act <span class="zh">技工、棋手、司機、規劃、手術</span></h3>
+            <div class="en">
+              <ul>
+                <li><strong>As a mechanic (技工): monitoring and recovering.</strong> Example: a Mars spacecraft. The system watches for problems, then detects, diagnoses, and recovers. The slide’s Chinese for those three steps is 偵測、診斷、修復. 尖端水平 is the heading “state of the art”.</li>
+                <li><strong>As a player: game playing.</strong> Google DeepMind plays Go, even better than a human champion.</li>
+                <li><strong>As a driver: autonomous control.</strong> A computer drives a car — the slide also calls it a robot — across the United States for 2,850 miles (Volkswagen).</li>
+                <li><strong>As a planner: logistics.</strong> Automated planning and scheduling for transportation, involving up to 50,000 vehicles, cargo, and people at a time. Planning time falls from weeks to hours.</li>
+                <li><strong>As a surgical doctor: robotics.</strong> Computer vision helps the analysis. Used in surgery (手術) and in other areas.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              這組是「AI 今天已能擔任的角色」。火星探測講的是監察與修復（偵測、診斷、修復）。DeepMind 在本課是下圍棋，而且比人類冠軍更好。駕車例子是橫越美國 2,850 英里。物流是約 50,000 輛車、貨物與人員，規劃時間由數週降到數小時。手術例子靠 computer vision 做分析。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Do not merge the stories. DeepMind is Go, not the car. The car is the long autonomous drive. “Better than a human champion” is claimed for Go, which does not erase the earlier general capability limit.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>State of the art: seeing and language <span class="zh">視覺、填字、翻譯</span></h3>
+            <div class="en">
+              <ul>
+                <li>Vision examples named as their own slides: image classification, classroom attention monitoring, video surveillance, and 3D modelling.</li>
+                <li><strong>As a human: language understanding and problem solving.</strong> The system solves crossword puzzles even better than humans, using a large database of past puzzles and a variety of other information sources.</li>
+                <li>Another language area is machine translation among English, Chinese, and Portuguese (English ↔ Chinese ↔ Portuguese).</li>
+              </ul>
+            </div>
+            <p class="zh">
+              視覺應用在投影片上是標題級例子：影像分類、課堂注意力監察、視像監控、三維建模。語言方面，填字遊戲可以比人更好，靠的是大量舊題庫和其他資訊來源；機器翻譯的語言是英、中、葡。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Crossword skill is credited to stored puzzles and extra sources, not to “the machine has become a human mind.” Translation languages are English, Chinese, and Portuguese — do not invent a different trio.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Generative AI and prompt engineering <span class="zh">生成與新工作</span></h3>
+            <div class="en">
+              <ul>
+                <li>Generative AI on the slide covers painting, understanding, and chat.</li>
+                <li>The lecture’s concrete example is a site (websim.ai) described as simply generated by prompts to an LLM agent.</li>
+                <li>That introduces a new job, <strong>AI prompt engineering</strong>:</li>
+                <li>You no longer start from programming. You use natural language, English or Chinese.</li>
+                <li>You tell the LLM what to generate, and you add constraints.</li>
+                <li>You get a draft or prototype. Humans refine the product. The slide says refinement is what humans are good at.</li>
+                <li>Programming effort is saved and redirected into imagination.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              生成式 AI 在本課涵蓋繪畫、理解與對話。例子是用提示讓 LLM agent 直接生成。新工作叫 prompt engineering：用英文或中文加上約束來說明要生成什麼，拿到草稿後由人修改。投影片認為「修改成品」正是人擅長的事，程式工作量被省下來，轉成想像。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Prompt engineering replaces the <em>first draft of programming</em> with natural language plus constraints. It is not the slide that says “never learn programming.” That later answer is still “yes, but not intensively.”</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>No single definition <span class="zh">Thought／Behavior × Human／Ideal</span></h3>
+            <div class="en">
+              <ul>
+                <li>There are many definitions and no universal agreement. Each definition follows a viewpoint. The lecture summarises them in one figure rather than picking a winner on that slide.</li>
+                <li>The figure’s labels are <strong>Thought</strong> against <strong>Behavior</strong>, and <strong>Human</strong> against <strong>Ideal</strong>.</li>
+                <li>Ideal is the rational column. The four combinations are thinking humanly, acting humanly, thinking rationally, and acting rationally.</li>
+                <li>Everything after this figure argues about those combinations. It does not add a fifth definition.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              定義很多，沒有全民公認的一個。投影片用一張圖總結觀點：思考對行為，人類對理想。理想那一欄就是理性。之後的頁都在這四格裡打轉，沒有第五種定義。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> If a question shows the grid, Turing Test belongs to acting humanly (Behavior + Human). Rational agent belongs to acting rationally (Behavior + Ideal). Do not swap the columns.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Humanly systems versus rational systems <span class="zh">不可靠對可靠</span></h3>
+            <div class="en">
+              <ul>
+                <li><strong>Thinks or acts humanly.</strong> You would need the methods humans actually use. Sometimes we do not know how humans do it.</li>
+                <li>The slide’s equation: unreliable = the human also acts irrationally. Copying a person copies the mistakes.</li>
+                <li><strong>Thinks or acts rationally (合理地).</strong> You do not care which method was used. You care that the outcome is correct.</li>
+                <li>The usual tools are mathematical and logical models.</li>
+                <li>The matching equation: reliable = mostly correct and rational.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              像人：必須沿用人類的方法，但那些方法我們有時根本不知道，而且人會做不理性的事，所以不可靠。合理：不追究方法像不像人，只追究結果對不對，通常用數學和邏輯模型，因此可靠（大多正確且理性）。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Rational” in this course is not a compliment about personality. It means the outcome is right. “Humanly” is not automatically the better goal; the slide treats it as the unreliable goal.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Turing Test and four cognitive tasks <span class="zh">怎樣才算 acting humanly</span></h3>
+            <div class="en">
+              <ul>
+                <li>The standard for <strong>acting humanly</strong> is the Turing Test.</li>
+                <li>The channel is a teletype, or any remote conversation such as WhatsApp or WeChat. The questioner does not see a body.</li>
+                <li>Pass mark: the human questioner cannot tell whether a computer or a human is answering. Then the computer has behaved intelligently.</li>
+                <li>Intelligently means intelligent behaviour: human-level performance on <strong>all</strong> cognitive tasks. The slide glosses cognitive as 感知.</li>
+                <li><strong>Natural language processing.</strong> English ↔ data structure, so the machine can communicate with a person.</li>
+                <li><strong>Knowledge representation.</strong> Data ↔ knowledge, so information can be stored and retrieved effectively and efficiently.</li>
+                <li><strong>Automated reasoning (自動推理).</strong> Conclude an answer from knowledge the system already has.</li>
+                <li><strong>Machine learning.</strong> A lot of the needed information sits inside the questions. After the conversation, the system can answer questions it has not seen.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Turing Test 是判斷「行為像人」的標準。管道是電傳或遠端聊天（投影片舉 WhatsApp、WeChat）。人分不出回答者是誰，才算有智能行為，而且要在全部 cognitive tasks 上都達到人的水平。四項任務：NLP 是英文 ↔ 資料結構；知識表示是資料 ↔ 知識；自動推理是用已有知識推出答案；機器學習是對話之後能回答沒見過的問題。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> English ↔ data structure is NLP. English ↔ Chinese is machine translation, from the state-of-the-art slides. Mixing those two arrows is a standard trap. The test judges behaviour through conversation, not whether we can inspect a humanlike inner process.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Total Turing Test <span class="zh">只有大腦還不夠</span></h3>
+            <div class="en">
+              <ul>
+                <li>The Turing Test is not yet a complete test of a robot. Conversation tests the brain only.</li>
+                <li>The <strong>Total Turing Test</strong> adds two problems, both about action:</li>
+                <li><strong>Computer vision</strong> — perceive objects (seeing).</li>
+                <li><strong>Robotics</strong> — move objects (acting), including arms, legs, and voice.</li>
+                <li>The harder question underneath: how do we model human thinking and human action? What are the logics and algorithms in the brain? The slide’s answer is that we do not know.</li>
+                <li>A computer that works like a human would need a precise theory of mind. We only know ourselves a little.</li>
+                <li>Conclusion on the slide: building AI systems <strong>humanly</strong> is impossible, at least at the current moment.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              普通 Turing Test 只考「腦」，用來做機器人還不完整。Total Turing Test 多兩件與行動有關的事：computer vision（看見物件）和 robotics（移動物件，包括臂、腿、聲音）。真正的難點是我們沒有精確的心智理論，也不知道腦裡的邏輯與演算法。所以投影片的結論是：至少現在，要「像人一樣」建造 AI 是不可能的。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Asked what the Total Turing Test adds, the pair is computer vision and robotics. Machine learning is already one of the four cognitive tasks; it is not the extra. The impossibility sentence is about humanly AI, not about rational AI.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>The rational agent <span class="zh">正確結果，留到 Ch2</span></h3>
+            <div class="en">
+              <ul>
+                <li>If building a system humanly is too difficult, try mathematics or logic instead. Rational means the system produces correct results.</li>
+                <li>The other name for this idea is <strong>rational agent</strong>.</li>
+                <li>An agent is anything, usually a computer, that perceives (感應) the environment and outputs actions back onto that environment. For this slide, those actions should be the correct ones.</li>
+                <li>It is rational when, given the facts (inputs), it acts (outputs) in order to achieve its given goals.</li>
+                <li>The shape is the same as a program: input in, output out. A human designer supplies the reasoning in between, by any method that works, usually maths and logic.</li>
+                <li>The lecture stops there and points forward: study AI as a rational agent in Chapter 2. The picture is Facts → Actions.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              像人太難，就改走數學或邏輯，目標是正確結果。另一個名字是 rational agent。Agent 通常是一部電腦：從環境感應，再對環境輸出行動。理性的意思是：給定事實（輸入），為了既定目標而行動（輸出）。中間的推理由人設計，方法不限，通常是數學與邏輯。正式內容在 Ch2。圖就是 Facts → Actions。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> A rational agent is not “a system with no goals.” The goal is given; rationality is choosing actions that achieve it from the facts. Do not define it here as “a neural network.” Learning from data was a separate implementation point.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Risks, why we use AI, and which jobs move <span class="zh">假新聞、勞動、兩種工作</span></h3>
+            <div class="en">
+              <ul>
+                <li>The risk slides are headings, and they should stay headings: AI is writing fake news; reliability and misuse of AI; challenges to humans. The lecture names the risks. It does not give a longer theory or a statistic.</li>
+                <li><strong>Why use AI?</strong> For labour. The reasons listed are human aging, cost, safety and danger, and professionalism.</li>
+                <li><strong>Where is it needed?</strong> Wherever there are humans. Also wherever there is a huge amount of repetitive work, and big data is the example.</li>
+                <li><strong>Purpose:</strong> replace or alleviate human labour.</li>
+                <li><strong>Are humans completely replaced?</strong> No, but largely — and that “largely” is about labour-intensive jobs.</li>
+                <li>The jobs figure labels <strong>Programmer</strong> as labour-intensive, and <strong>System analyst</strong> as intelligence-intensive or knowledge-intensive.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              風險頁主要是標題：AI 在寫假新聞、可靠性與誤用、對人類的挑戰。為什麼用 AI：為了勞動力，原因包括人口老化、成本、危險、以及專業性。哪裡需要：有人的地方就有需要，尤其是大數據這類大量重複工作。目的是取代或減輕人的勞動。人會不會被完全取代？不會，但很大程度上會，而且主要是勞動密集的工作。圖上的例子：程式員是勞動密集，系統分析師是知識／智能密集。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Completely replaced” is false on this slide; “largely, for labour-intensive work” is true. Memorise the slide’s job pair even if you disagree with it: Programmer is the labour example, System analyst is the knowledge example.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>AI programs versus traditional algorithms <span class="zh">由組合語言到自然語言</span></h3>
+            <div class="en">
+              <ul>
+                <li>A traditional computer program is an algorithm, and an algorithm is logic, designed by a human.</li>
+                <li>If humans do not understand the problem, or cannot solve it, there is no way to write that algorithm either.</li>
+                <li>An AI program is learned or created from data directly. It might be a set of logical rules (a tree) or a neural network.</li>
+                <li>If the data is available, the problem can be solved even though the human does not understand the solution.</li>
+                <li>AIGC then changes the programming stack, because a lot of human effort such as programming is saved:</li>
+                <li>Assembler: assembly language → machine code.</li>
+                <li>Compiler: a high-level language → machine code.</li>
+                <li>AI LLM agent: natural language → machine code.</li>
+                <li>Do we still need to learn programming? Yes. Not intensively. The focus moves to ideas, creativity, and the properties of software development.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              傳統程式就是演算法，就是邏輯，由人設計。人如果不懂、解不出，演算法也寫不出來。AI 程式直接從數據學習或產生，可以是一組邏輯規則（樹）或神經網絡；只要有數據，即使人不理解解法也能解。AIGC 把這條鏈再推一步：組譯器是組合語言到機器碼，編譯器是高階語言到機器碼，LLM agent 是自然語言到機器碼。還要不要學程式？要，但不用學得那麼密，重心改到想法、創意和軟件的性質。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “The human must understand the solution before the computer can” describes the traditional algorithm only. The AI claim is the opposite, and it depends on data being available. The stack still ends in machine code; only the language humans write gets closer to natural language.</p>
+          </article>
+        </section>
+
+        <section id="examples" aria-labelledby="examples-heading">
+          <h2 id="examples-heading">Worked Mini-Examples</h2>
+          <p class="en">Three short classifications in the lecture’s own terms. The label matters more than a clever outside description.</p>
+          <p class="zh">三個小例子都用講義的分類來做。先對上課堂用語，再考慮課外的講法。</p>
+
+          <article class="card">
+            <h3>1. Humanly or rational?</h3>
+            <div class="en">
+              <p>Classify each system. Say which cell of the grid you used.</p>
+              <ul>
+                <li><strong>A chat partner that copies a friend’s typos, slang, and mood swings</strong>, accepted only if friends cannot tell the account is a program. This is <strong>acting humanly</strong>. The judge is a Turing-style test over chat (the slide’s WhatsApp / WeChat channel). It is the unreliable side: a person who is sometimes irrational will be copied, irrationality included.</li>
+                <li><strong>A scheduler that, given cargo, vehicles, and the goal “on time at lower cost,” returns a plan from an optimisation model.</strong> This is a <strong>rational agent</strong> (acting rationally). Nobody asks whether the solver “thinks like a dispatcher.” Facts go in, goal-directed actions come out, and the method is maths. That is also the logistics state-of-the-art story, in miniature.</li>
+                <li><strong>A diagnosis model that labels an image because similar labelled images said so</strong>, scored by whether the label is medically right. Judge it <strong>rationally</strong> (correct outcome), and implement it <strong>data-based</strong>. It is not a Turing Test. We never asked it to imitate a particular doctor’s habits.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              A 是行為像人：朋友分不出來才算通過，屬於聊天版 Turing Test，連人的不理性也會一併學走。B 是理性代理人：事實與目標進來，數學模型給出行動，不要求它「想得像調度員」。C 用數據學出標籤，並以結果是否正確來評分，所以是 data-based 加 rational，不是 Turing Test。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Uses a neural network” does not decide humanly versus rational. The decision is: are we copying human behaviour, or checking the outcome against a goal?</p>
+          </article>
+
+          <article class="card">
+            <h3>2. Map a course chatbot onto the cognitive tasks</h3>
+            <div class="en">
+              <p>A text chatbot answers lecture questions in English and Chinese, over a chat window.</p>
+              <ul>
+                <li><strong>Natural language processing.</strong> The English or Chinese sentence has to become an internal data structure, and the reply has to come back as language. That is the slide’s arrow English ↔ data structure, used so the machine can communicate with a human.</li>
+                <li><strong>Knowledge representation.</strong> Lecture facts are stored so they can be fetched efficiently. Data ↔ knowledge.</li>
+                <li><strong>Automated reasoning.</strong> “Office hours are on Tuesday; today is Tuesday; therefore the office is open” is a conclusion from knowledge already stored, not a new web search.</li>
+                <li><strong>Machine learning.</strong> After several turns, it answers a question whose wording never appeared in the chat. The slide’s point is exactly that: information arrived inside the conversation, and an unseen question is still answerable.</li>
+              </ul>
+              <p>
+                This chatbot can at most sit a Turing Test: the questioner might fail to tell it from a tutor, and only the “brain” was tested.
+                It is not a Total Turing Test. Add a camera that perceives people in the room (computer vision) and an arm or a voice that moves things in the room (robotics), and those are the two extras.
+                Even then, the lecture’s objection remains: we still have no precise theory of mind, so building that robot <em>humanly</em> is the part called impossible for now.
+              </p>
+            </div>
+            <p class="zh">
+              純文字助教：聽懂問題是 NLP（語言 ↔ 資料結構），記住講義是知識表示（資料 ↔ 知識），用已有事實推出結論是自動推理，對話之後能答沒見過的問法是機器學習。這最多對應 Turing Test（只有腦）。加上「看見」與「移動物件」才是 Total Turing Test 的兩項新要求。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Listing NLP, knowledge representation, reasoning, and learning answers “what must acting humanly include?” Listing vision and robotics answers “what does Total Turing add?” They are different questions.</p>
+          </article>
+
+          <article class="card">
+            <h3>3. Same logistics problem, two implementations, two jobs</h3>
+            <div class="en">
+              <p>A carrier wants a weekly plan for thousands of vehicles.</p>
+              <ul>
+                <li><strong>Traditional algorithm.</strong> A person who understands routing writes the logic. Program = algorithm = logic. If no one can solve the problem, this route stops: there is nothing to code.</li>
+                <li><strong>AI program.</strong> Historical trips are available, so a model is learned from that data — a rule tree or a neural network. The slide allows this even when the human never understood the solution. That is data-based implementation. The goal (deliver, at acceptable cost) is what makes the resulting agent rational, if the actions actually meet the goal.</li>
+                <li><strong>Who still works?</strong> Producing the first version of the planner code is the labour the jobs slide assigns to the programmer, and the labour AIGC is meant to lighten: natural language and constraints in, a draft out. Deciding what the software must guarantee, and rejecting a bad draft, is the knowledge-intensive part the slide assigns to the system analyst. Humans are not completely replaced. Programming is still studied, with the effort shifted onto ideas, creativity, and properties of the software.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              同一題物流：人若寫得出規則，就是傳統演算法；人寫不出但有歷史數據，就可以直接從數據學習（規則樹或神經網絡）。第一版程式屬於投影片說的勞動密集，可用自然語言加約束生成草稿；判斷草稿是否滿足軟件應有的性質，仍是系統分析師那種知識密集工作。人沒有被完全取代。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Data is available” is the condition that lets AI jump the “humans cannot solve it, so the algorithm cannot exist” barrier. No data, and that sentence no longer applies.</p>
+          </article>
+        </section>
+
+        <section id="mcq" aria-labelledby="mcq-heading">
+          <h2 id="mcq-heading">MCQ Drill</h2>
+          <p class="en">
+            Options are a–e, often with All Above and None Above. Check a question to record it.
+            A miss is stored in the <a href="practice.html">Wrong-Question Book</a>.
+          </p>
+          <p class="zh">選項是 a–e，常見 All Above／None Above。按 Check 會計入成績；答錯會進入錯題本。</p>
+          <div id="mcq-root" data-mcq="assets/data/ch1-mcq.json"></div>
+        </section>
+
+        <section id="written" aria-labelledby="written-heading">
+          <h2 id="written-heading">Written</h2>
+          <p class="en">No written question on this chapter page — see Ch6.</p>
+          <p class="zh">本章沒有申論題。書面題在 Ch6 Logical Agents（命題邏輯與一階邏輯的分別，以及為什麼一階邏輯更適合做邏輯代理人）。</p>
+          <p><a href="ch6.html">Open Ch6</a></p>
+        </section>
+
+        <section id="check" aria-labelledby="check-heading">
+          <h2 id="check-heading">Quick Self-Check</h2>
+          <p class="en">Cover the answers and say them aloud. If you hesitate, go back to the card named in the answer, not to a general AI article.</p>
+          <p class="zh">先自己講答案，再展開。猶豫的話回到對應的對照卡，不要改看課外文章。</p>
+
+          <details class="card">
+            <summary>1. Name the two ways to implement AI. What does “current practice” add between input and output?</summary>
+            <p class="en">Model-based and data-based (statistics). Current practice places Big Data, machine learning, and a model on the input → output path. A lookup table of past answers is not one of the ways.</p>
+            <p class="zh">Model-based 與 data-based（統計）。現行做法是在輸入和輸出之間放上 Big Data、machine learning 和 model。</p>
+          </details>
+
+          <details class="card">
+            <summary>2. Finish the limit pair. Who is still better at intelligence-intensive work?</summary>
+            <p class="en">No limitation in application. Limitation in capability: only a certain level of human intelligence, not all of it and not better in general. Humans are still better on intelligence-intensive jobs. Go beating a champion is a separate state-of-the-art example, not a rewrite of this pair.</p>
+            <p class="zh">應用沒有限制；能力有限制。知識密集的工作仍然是人更好。圍棋贏冠軍是另一個尖端例子，不能拿來取消這句。</p>
+          </details>
+
+          <details class="card">
+            <summary>3. Match the example: DeepMind; 2,850 miles; 50,000 vehicles; 偵測、診斷、修復.</summary>
+            <p class="en">DeepMind plays Go, better than a human champion. 2,850 miles is the Volkswagen autonomous drive across the US. 50,000 vehicles, cargo, and people is logistics planning, weeks reduced to hours. 偵測、診斷、修復 is the Mars spacecraft mechanic: detect, diagnose, recover.</p>
+            <p class="zh">DeepMind 是圍棋。2,850 英里是自動駕駛。50,000 是物流規劃。偵測、診斷、修復是火星探測器的監察與修復。</p>
+          </details>
+
+          <details class="card">
+            <summary>4. Where do the Turing Test and the rational agent sit on Thought/Behavior × Human/Ideal?</summary>
+            <p class="en">Turing Test: Behavior + Human (acting humanly). Rational agent: Behavior + Ideal (acting rationally). Ideal means rational. Humanly is the unreliable column because humans act irrationally; rational cares about a correct outcome, usually via maths and logic, and ignores whether the method is human.</p>
+            <p class="zh">Turing Test 在「行為 × 人類」。Rational agent 在「行為 × 理想」。理想就是理性。像人不可靠；理性只求結果正確。</p>
+          </details>
+
+          <details class="card">
+            <summary>5. List the four cognitive tasks and the two arrows that belong to them.</summary>
+            <p class="en">Natural language processing (English ↔ data structure, for talking to a human), knowledge representation (data ↔ knowledge, stored and retrieved effectively), automated reasoning (conclude from knowledge already held), machine learning (after the conversation, answer an unseen question). English ↔ Chinese ↔ Portuguese is machine translation, not the NLP arrow.</p>
+            <p class="zh">NLP：英文 ↔ 資料結構。知識表示：資料 ↔ 知識。自動推理：由已有知識推出答案。機器學習：對話後能答沒見過的問題。英 ↔ 中 ↔ 葡是機器翻譯，不是 NLP 那支箭。</p>
+          </details>
+
+          <details class="card">
+            <summary>6. What does the Total Turing Test add, and what does the slide conclude about humanly AI?</summary>
+            <p class="en">It adds computer vision (perceive objects) and robotics (move objects: arms, legs, voice), because the ordinary test only covers the brain. Building AI humanly is impossible for now: there is no precise theory of mind, and we do not know the logics and algorithms in the brain. That conclusion does not say rational AI is impossible.</p>
+            <p class="zh">加上 computer vision 與 robotics。普通測試只有腦。像人一樣建造 AI，至少現在不可能，因為沒有精確的心智理論。這句沒有說理性 AI 不可能。</p>
+          </details>
+
+          <details class="card">
+            <summary>7. Define a rational agent in one sentence. Which chapter studies it? Which job labels does this chapter assign?</summary>
+            <p class="en">An agent perceives the environment and, given the facts, acts to achieve its given goals; the reasoning in between is designed by a human, usually with maths and logic. Chapter 2 studies it. On the jobs slide, Programmer is labour-intensive and System analyst is knowledge-intensive. Humans are not completely replaced. We still learn programming, but the focus shifts to ideas, creativity, and properties of software. Traditional algorithms require human understanding; AI programs can be created from data without it, as rules (a tree) or a neural network.</p>
+            <p class="zh">Agent 感應環境，按目標把事實變成行動，中間推理通常由人用數學與邏輯設計。Ch2 才展開。程式員是勞動密集，系統分析師是知識密集。人不會被完全取代。傳統演算法要人先懂；AI 程式可以在有數據時直接從數據產生。</p>
+          </details>
+        </section>
+      </main>
+    </div>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/mcq.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const root = document.getElementById("mcq-root");
+        if (root) mountMcq(root, root.dataset.mcq);
+      });
+    </script>
+  </body>
+</html>
