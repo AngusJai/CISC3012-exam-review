@@ -1,0 +1,46 @@
+# CISC3012 Exam Review
+
+Static bilingual study site for UM **CISC3012 Artificial Intelligence** (2026-1). English is primary; Chinese sits under each block as support. There is no build step.
+
+## Local preview
+
+JSON MCQ banks are loaded with `fetch`, so open the site through a local server (not `file://`):
+
+```bash
+cd CISC3012-exam-review
+python3 -m http.server 8080
+```
+
+Then visit [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+
+Validate MCQ / written JSON:
+
+```bash
+node scripts/validate-data.mjs
+```
+
+## Chapters
+
+| Page | Topic |
+|---|---|
+| `index.html` | Home: how to revise, midterm vs final map |
+| `ch1.html` | What is Artificial Intelligence? |
+| `ch2.html` | Intelligent Agents |
+| `ch3.html` | Solving Problems by Searching (uninformed) |
+| `ch4.html` | Informed Search & Local Search |
+| `ch5.html` | Constraint Satisfaction Problems |
+| `ch6.html` | Logical Agents (+ the only written question) |
+| `practice.html` | Wrong-question book (localStorage) |
+
+Progress and missed MCQs stay in the browser (`cisc3012.progress`, `cisc3012.wrong`).
+
+## Deploy
+
+Push this repo to GitHub, then connect it in **Cloudflare Pages**:
+
+- Framework preset: None
+- Build command: empty
+- Output directory: `/`
+- Production branch: `main`
+
+No Node build is required. Keep the repo private if course materials should not be public.

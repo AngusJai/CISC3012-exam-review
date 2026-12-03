@@ -1,0 +1,77 @@
+{
+  "chapter": 1,
+  "questions": [
+    {
+      "id": "ch1-q01",
+      "stem_en": "Which of the following is NOT a way to implement AI as discussed in the course?",
+      "stem_zh": "根據課堂內容，下列哪一項不是實現 AI 的方式？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Model-based approaches",
+          "text_zh": "以模型為本（Model-based）"
+        },
+        {
+          "key": "b",
+          "text_en": "Data-based approaches, including statistics, Big Data, and machine learning",
+          "text_zh": "以數據為本（統計、大數據、機器學習）"
+        },
+        {
+          "key": "c",
+          "text_en": "Replacing every traditional algorithm with a larger lookup table of past exam answers",
+          "text_zh": "用更大的「考古題對照表」取代所有傳統演算法"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The course names two implementation families: model-based and data-based (statistics / Big Data / machine learning). A giant lookup table of past answers is not an AI implementation method taught here.",
+      "explain_zh": "課堂講的實現方式是 Model-based 與 Data-based（統計、大數據、機器學習）。把考古題做成對照表並不是這裡說的 AI 實現方法。",
+      "tags": ["implementation"]
+    },
+    {
+      "id": "ch1-q02",
+      "stem_en": "Which statement best matches the course view of AI’s limitations?",
+      "stem_zh": "下列哪一句最符合課堂對 AI 限制的說法？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "AI has no limitation in application domains, but it has limitation in capability",
+          "text_zh": "應用範圍幾乎沒有限制，但能力仍有上限"
+        },
+        {
+          "key": "b",
+          "text_en": "AI already exceeds humans on every intelligence-intensive job",
+          "text_zh": "AI 已在所有知識密集型工作上超越人類"
+        },
+        {
+          "key": "c",
+          "text_en": "AI can only be used in games such as Go",
+          "text_zh": "AI 只能用在圍棋等遊戲"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "Slides contrast “no limitation in application” (AI can appear in many jobs) with “limitation in capability”: it only reaches a certain level of human intelligence, and humans still do better on many intelligence-intensive jobs.",
+      "explain_zh": "投影片對比兩點：應用上幾乎無處不可用，但能力有限——只達到某種程度的人類智能；在許多知識密集型工作上，人仍然做得更好。",
+      "tags": ["limitation"]
+    }
+  ]
+}
