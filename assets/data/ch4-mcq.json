@@ -1,0 +1,869 @@
+{
+  "chapter": 4,
+  "questions": [
+    {
+      "id": "ch4-q01",
+      "stem_en": "Uninformed search is easy to implement. The lecture’s account of why it is still inefficient, and of what informed search changes, is:",
+      "stem_zh": "Uninformed search 容易實現。講義對「它為什麼仍然沒有效率」以及「informed search 改變了什麼」的說法是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The tree is huge in time and in space. Informed search uses problem-specific information to reduce that tree. Completeness and optimality remain the results both kinds of search are judged by",
+          "text_zh": "樹在時間和空間上都很大。Informed search 用問題本身的資訊把樹縮小。完整性與最優性仍是兩種搜尋共同接受評判的結果"
+        },
+        {
+          "key": "b",
+          "text_en": "Informed search drops completeness and optimality, because a smaller tree cannot be complete",
+          "text_zh": "Informed search 放棄完整性與最優性，因為較小的樹不可能完整"
+        },
+        {
+          "key": "c",
+          "text_en": "Informed search lists every node of a billion-node tree by hand before the program runs",
+          "text_zh": "Informed search 在程式執行前，把十億個節點的樹逐一手寫列出"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The opening slide says uninformed search is easy to implement and very inefficient in many situations, because the tree is huge in time and space. Informed search uses problem-specific information to make a smaller tree and so to deal with that cost. Both kinds of search are said to give similar results on completeness and optimality. That sentence sets the criteria. It does not say that using a heuristic abandons them, and it does not say that the tree is written out by hand. A later slide shows that one informed method, greedy search, is still incomplete and not optimal.",
+      "explain_zh": "開頭那一頁說，uninformed search 容易實現，但在很多情況下非常沒有效率，因為樹在時間和空間上都很大。Informed search 用問題本身的資訊把樹縮小，以此處理這個負擔。兩種搜尋在完整性與最優性上被說成給出類似的結果。這句話定的是評判標準。它沒有說用了 heuristic 就放棄這兩項，也沒有說樹要用手寫出來。後面有一頁會說明，有一種 informed 方法，也就是 greedy search，仍然不完整、也不最優。",
+      "tags": ["informed-search", "completeness", "optimality"]
+    },
+    {
+      "id": "ch4-q02",
+      "stem_en": "Best-first search arranges the queue by goodness, using an evaluation f(n). The lecture’s warning about that order is:",
+      "stem_zh": "Best-first search 用評估函數 f(n) 按好壞排列 queue。講義對這個順序的提醒是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The node with the best f(n) is guaranteed to be the best node to expand, because f is omniscient (全能)",
+          "text_zh": "f(n) 最好的節點保證就是該擴展的最好節點，因為 f 是全能的"
+        },
+        {
+          "key": "b",
+          "text_en": "The order does not guarantee that the node is really the best. It only appears best, because f(n) is not omniscient (全能). The order still matters: it decides the size of the tree",
+          "text_zh": "這個順序不保證節點真的最好。它只是看起來最好，因為 f(n) 不是全能的。順序仍然重要：它決定樹的大小"
+        },
+        {
+          "key": "c",
+          "text_en": "Best-first search ignores the queue and expands nodes in the order they were generated, as breadth-first search does",
+          "text_zh": "Best-first search 不理 queue，按節點生成的先後擴展，和 breadth-first search 一樣"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The lecture says this part of informed search uses only best-first search. Nodes in the queue are ordered by goodness, and goodness is f(n). That order is essential to the size of the tree: less space, and faster. The next slide withdraws any guarantee. The node only appears to be the best, because f(n) is not omniscient (全能). The sketch with f(H) = 20 and the queues {H, I, E, C} then {I, H, …} is an illustration of reordering, not a proof that the first node is truly best. Breadth-first order is Chapter 3.",
+      "explain_zh": "講義說這一段的 informed search 只用 best-first search。Queue 裡的節點按好壞排列，好壞就是 f(n)。這個順序對樹的大小是要緊的：空間較少、速度較快。下一頁收回任何保證。節點只是看起來最好，因為 f(n) 不是全能的。f(H) = 20 以及 queue 從 {H, I, E, C} 變成 {I, H, …} 的草圖，只是在示範重新排序，不是在證明第一個節點真的最好。Breadth-first 的順序是 Ch3 的內容。",
+      "tags": ["best-first", "evaluation-function"]
+    },
+    {
+      "id": "ch4-q03",
+      "stem_en": "The lecture says: when f(n) = g(n), the search becomes which algorithm, and with what limitation?",
+      "stem_zh": "講義說：當 f(n) = g(n) 時，搜尋變成哪一種演算法，又有什麼限制？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Greedy search, because g(n) is the estimated cost from n to the goal",
+          "text_zh": "Greedy search，因為 g(n) 是從 n 到目標的估計代價"
+        },
+        {
+          "key": "b",
+          "text_en": "A*, because g(n) already includes the estimated future cost",
+          "text_zh": "A*，因為 g(n) 已經包含未來的估計代價"
+        },
+        {
+          "key": "c",
+          "text_en": "Uniform-cost search. It minimizes the path cost so far, and it does not direct the search toward the goal",
+          "text_zh": "Uniform-cost search。它把至今的路徑代價壓到最低，而且它不把搜尋引向目標"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The slide answers its own question, “what is f(n)?”, by saying that path cost is one example. When f(n) = g(n), the search becomes uniform-cost search, and that choice does not direct the search toward the goal. The estimate from n to a goal is h(n), not g(n). A* is the later formula f(n) = g(n) + h(n). This chapter also calls uniform-cost search optimal, complete, and very inefficient. Chapter 3’s conditions remain in force: the path cost must not decrease with depth, and a negative step cost is unsuitable.",
+      "explain_zh": "投影片自問「f(n) 是什麼？」，然後說路徑代價是其中一個例子。f(n) = g(n) 時，搜尋變成 uniform-cost search，而這個選擇不把搜尋引向目標。從 n 到目標的估計是 h(n)，不是 g(n)。A* 是後面的公式 f(n) = g(n) + h(n)。本章也稱 uniform-cost search 最優、完整、而且非常沒有效率。Ch3 的條件仍然有效：路徑代價不能隨深度下降，負的步代價不適用。",
+      "tags": ["uniform-cost", "path-cost"]
+    },
+    {
+      "id": "ch4-q04",
+      "stem_en": "Which description of the heuristic h(n) matches the lecture?",
+      "stem_zh": "哪一段對 heuristic h(n) 的描述符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "h(n) is the exact cost of the cheapest path from the initial state to n, and a goal has h(n) = 1",
+          "text_zh": "h(n) 是從初始狀態到 n 的最便宜路徑的精確代價，而且目標的 h(n) = 1"
+        },
+        {
+          "key": "b",
+          "text_en": "h(n) is the estimated cost of the cheapest path from n to a goal. Expand the node with the least estimated cost, the one that looks closest to the goal. If n is a goal, h(n) = 0",
+          "text_zh": "h(n) 是從 n 到一個目標的最便宜路徑的估計代價。擴展估計代價最小的節點，也就是看起來最靠近目標的那個。若 n 是目標，h(n) = 0"
+        },
+        {
+          "key": "c",
+          "text_en": "h(n) is the depth of n. Informed search has no use for an estimate",
+          "text_zh": "h(n) 是 n 的深度。Informed search 用不到估計"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "h(n) is defined as the estimated cost of the cheapest path from node n to a goal state. Expanding the node closest to the goal means expanding the least estimated cost. The slide adds: if n is a goal state, h(n) = 0. The exact cost from the initial state to n is g(n), a field the node already had in Chapter 3. Depth is also a Chapter 3 field, and it equals g only when every step costs 1. Setting f(n) = h(n) is what the lecture then names greedy search.",
+      "explain_zh": "h(n) 的定義是：從節點 n 到一個目標狀態的最便宜路徑的估計代價。擴展最靠近目標的節點，就是擴展估計代價最小的節點。投影片補了一句：若 n 是目標狀態，h(n) = 0。從初始狀態到 n 的精確代價是 g(n)，那是 Ch3 的節點就已經有的欄位。深度也是 Ch3 的欄位，只有每步代價都是 1 時才等於 g。講義接著把 f(n) = h(n) 命名為 greedy search。",
+      "tags": ["heuristic"]
+    },
+    {
+      "id": "ch4-q05",
+      "stem_en": "Greedy search sets f(n) = h(n). The lecture’s practical verdict on that choice is:",
+      "stem_zh": "Greedy search 設 f(n) = h(n)。講義對這個選擇的實務評價是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "It is good ideally, because it expands the node expected to be closest to the goal, but poor practically, because nobody can be sure the estimate is correct. Depending on h(n) alone is dangerous",
+          "text_zh": "它理想上好，因為它擴展預期最靠近目標的節點；實務上差，因為沒有人能確定估計是對的。只依賴 h(n) 是危險的"
+        },
+        {
+          "key": "b",
+          "text_en": "It is optimal, because the node that looks closest is always the node that is closest",
+          "text_zh": "它是最優的，因為看起來最近的節點永遠就是最近的節點"
+        },
+        {
+          "key": "c",
+          "text_en": "It keeps both g(n) and h(n), and is therefore the definition of A*",
+          "text_zh": "它同時保留 g(n) 和 h(n)，所以這就是 A* 的定義"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "When f(n) = h(n), the search tries to expand the node expected to be closest to the goal, because that node is likely to lead to a solution quickly. The next slide says this is good ideally and poor practically: a heuristic may not be a correct estimate, and depending on h(n) alone is dangerous. The analysis then says the search is not optimal. A* is the formula that adds g(n) back in. “Looks closest” is exactly the phrase the omniscient-f slide refuses to treat as a guarantee.",
+      "explain_zh": "f(n) = h(n) 時，搜尋試著擴展預期最靠近目標的節點，因為那個節點很可能很快導向一個解。下一頁說這理想上好、實務上差：heuristic 不一定是正確的估計，只依賴 h(n) 是危險的。分析接著說這種搜尋不最優。把 g(n) 加回去的公式才是 A*。「看起來最近」正是「f 不是全能」那一頁拒絕當成保證的說法。",
+      "tags": ["greedy"]
+    },
+    {
+      "id": "ch4-q06",
+      "stem_en": "The analysis of greedy search compares it with depth-first search and ends in one word. Which summary matches?",
+      "stem_zh": "Greedy search 的分析把它和 depth-first search 比較，並以一個詞作結。哪一段摘要符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Complete and optimal, with time and space independent of h",
+          "text_zh": "完整且最優，時間和空間與 h 無關"
+        },
+        {
+          "key": "b",
+          "text_en": "The same algorithm as uniform-cost search, because both minimize g(n)",
+          "text_zh": "和 uniform-cost search 是同一個演算法，因為兩者都最小化 g(n)"
+        },
+        {
+          "key": "c",
+          "text_en": "Similar to depth-first search. Not optimal: only the closest goal is found. Incomplete: repeated states may mean the solution is never found. Time and space depend on the quality of h. The conclusion is POOR",
+          "text_zh": "類似 depth-first search。不最優：找到的只是最近的目標。不完整：重複狀態可能讓解永遠找不到。時間和空間取決於 h 的品質。結論是 POOR"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The analysis slide lists four points and a conclusion. Greedy search is similar to depth-first search. It is not optimal, because just the closest goal is found. It is incomplete, because repeated states may happen and the solution is then never found. Time and space depend on the quality of h. The conclusion is POOR. Uniform-cost search is the f(n) = g(n) case, and this chapter calls that one optimal and complete. Greedy search does not minimize g(n).",
+      "explain_zh": "分析那一頁列了四點和一個結論。Greedy search 類似 depth-first search。它不最優，因為找到的只是最近的目標。它不完整，因為可能出現重複狀態，解就永遠找不到。時間和空間取決於 h 的品質。結論是 POOR。Uniform-cost search 是 f(n) = g(n) 的情況，本章稱那一種最優且完整。Greedy search 並不最小化 g(n)。",
+      "tags": ["greedy", "depth-first"]
+    },
+    {
+      "id": "ch4-q07",
+      "stem_en": "Which claim about greedy search matches the lecture?",
+      "stem_zh": "哪一句關於 greedy search 的說法符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "It is optimal, because the closest goal is defined as the goal with the lowest path cost",
+          "text_zh": "它是最優的，因為最近的目標被定義為路徑代價最低的目標"
+        },
+        {
+          "key": "b",
+          "text_en": "It is complete, because an estimate cannot produce a repeated state",
+          "text_zh": "它是完整的，因為估計不可能造成重複狀態"
+        },
+        {
+          "key": "c",
+          "text_en": "Its time and space are fixed constants, and they do not depend on h",
+          "text_zh": "它的時間和空間是固定常數，不取決於 h"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "e",
+      "explain_en": "None of the three claims is the lecture’s. Greedy search is not optimal: “just the closest goal is found,” and closest here is what h claims, not the lowest g. It is incomplete, and the reason named on the slide is that repeated states may happen, so the solution is never found. Time and space are not constants: they depend on the quality of h. The printed conclusion is POOR. The constant-memory sentence belongs to local search, later in the chapter, and even there it is not a claim that the method is optimal.",
+      "explain_zh": "三句都不是講義的說法。Greedy search 不最優：「找到的只是最近的目標」，而這裡的最近是 h 所聲稱的，不是最低的 g。它不完整，投影片點名的理由是可能出現重複狀態，於是解永遠找不到。時間和空間不是常數：它們取決於 h 的品質。印出來的結論是 POOR。常數記憶體那一句屬於本章後面的 local search，而且即使在那裡，也不是在說這個方法最優。",
+      "tags": ["greedy"]
+    },
+    {
+      "id": "ch4-q08",
+      "stem_en": "A* is described as the most well-known best-first search. Its evaluation of a node is:",
+      "stem_zh": "A* 被描述為最著名的 best-first search。它對一個節點的評估是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "f(n) = h(n) only, so the cost of the path already taken is ignored",
+          "text_zh": "只有 f(n) = h(n)，所以已經走過的路徑代價被忽略"
+        },
+        {
+          "key": "b",
+          "text_en": "f(n) = g(n) + h(n). g is the cheapest known path so far, h is the cheapest estimated path still to go, and f is the estimated cost of the cheapest solution through n. The slide writes this as evaluated-so-far plus estimated future, combining uniform-cost search and greedy search",
+          "text_zh": "f(n) = g(n) + h(n)。g 是至今已知最便宜的路徑，h 是剩下那段最便宜的估計，f 是經過 n 的最便宜解的估計代價。投影片把它寫成「至今已評估的 + 未來的估計」，也就是把 uniform-cost search 和 greedy search 合在一起"
+        },
+        {
+          "key": "c",
+          "text_en": "f(n) = g(n) − h(n), so a large heuristic makes the node look cheaper",
+          "text_zh": "f(n) = g(n) − h(n)，所以較大的 heuristic 會讓節點看起來更便宜"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "A* evaluates nodes by combining g(n) and h(n): f(n) = g(n) + h(n). The slide glosses g as the cheapest known path and h as the cheapest estimated path. The following slide’s bracket is [evaluated so far + estimated future], and it calls f(n) the estimated cost of the cheapest solution through n. The combination named is uniform-cost search plus greedy search. f(n) = h(n) alone is greedy search. Subtraction is not a formula on these slides.",
+      "explain_zh": "A* 用 g(n) 和 h(n) 一起評估節點：f(n) = g(n) + h(n)。投影片把 g 註成已知最便宜的路徑，把 h 註成最便宜的估計路徑。下一頁的括號是［至今已評估的 + 未來的估計］，並稱 f(n) 為經過 n 的最便宜解的估計代價。被點名的組合是 uniform-cost search 加上 greedy search。只有 f(n) = h(n) 是 greedy search。這些頁面上沒有相減的公式。",
+      "tags": ["a-star"]
+    },
+    {
+      "id": "ch4-q09",
+      "stem_en": "The lecture assures the optimality of A* only in which case?",
+      "stem_zh": "講義只在哪一種情況下保證 A* 的最優性？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "h(n) is admissible: it never overestimates the cost from n to the goal (永不高估由 n 到目標的成本). Underestimating is allowed. hSLD does not overestimate, because straight-line distance is the shortest distance between two places",
+          "text_zh": "h(n) 是 admissible：它永不高估由 n 到目標的成本。低估是允許的。hSLD 不會高估，因為直線距離是兩地之間的最短距離"
+        },
+        {
+          "key": "b",
+          "text_en": "h(n) always overestimates, so the search is forced to finish sooner",
+          "text_zh": "h(n) 總是高估，所以搜尋被迫更早結束"
+        },
+        {
+          "key": "c",
+          "text_en": "h(n) is omitted, which turns A* into depth-first search",
+          "text_zh": "把 h(n) 拿掉，A* 就變成 depth-first search"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The analysis says optimality can be assured only when h(n) is admissible, that is, when h never overestimates the cost of reaching the goal from n. The slide’s Chinese line is 永不高估由 n 到目標的成本. It then allows underestimates, and it answers the hSLD question by defining straight-line distance as the shortest distance between two places. The route on the slide starts at Arad and ends at Bucharest, and hSLD is problem-specific and supplied by the user. Omitting h leaves f(n) = g(n), which is uniform-cost search, not depth-first search. An overestimate is exactly what admissibility forbids.",
+      "explain_zh": "分析說，最優性只有在 h(n) 是 admissible 時才有保證，也就是 h 永不高估由 n 到達目標的成本。投影片的中文是「永不高估由 n 到目標的成本」。它接著允許低估，並用「直線距離是兩地之間的最短距離」來回答 hSLD 會不會高估。這一頁的路線以 Arad 為起點、Bucharest 為終點，而且 hSLD 依問題而定、由使用者提供。拿掉 h 之後剩下 f(n) = g(n)，那是 uniform-cost search，不是 depth-first search。高估正是 admissible 所禁止的。",
+      "tags": ["admissible", "hsld", "a-star"]
+    },
+    {
+      "id": "ch4-q10",
+      "stem_en": "Which statements match this chapter’s slides on uniform-cost search and on A*?",
+      "stem_zh": "哪些說法符合本章關於 uniform-cost search 和 A* 的投影片？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The analysis calls A* complete and optimal, and says its time and space are reasonable",
+          "text_zh": "分析稱 A* 完整且最優，並說它的時間和空間合理"
+        },
+        {
+          "key": "b",
+          "text_en": "Uniform-cost search, the piece A* combines with greedy search, is called optimal and complete, and also very inefficient, because it only minimizes the cost so far, g(n)",
+          "text_zh": "Uniform-cost search，也就是 A* 與 greedy search 組合時的那一塊，被稱為最優且完整，同時非常沒有效率，因為它只最小化至今的代價 g(n)"
+        },
+        {
+          "key": "c",
+          "text_en": "The optimality of A* is assured only when h never overestimates",
+          "text_zh": "A* 的最優性只有在 h 永不高估時才有保證"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three sentences are on the slides, and they are not the same sentence. The A* analysis says A* is complete and optimal, with reasonable time and space, and then restricts that optimality to an admissible h. The preceding slide says uniform-cost search is optimal and complete, minimizes g(n), and can be very inefficient, which is why it is combined with greedy search rather than used alone. Chapter 3 already added the conditions under which uniform-cost search has that guarantee: path cost non-decreasing with depth, and no negative step cost. This chapter’s shorter wording does not remove those conditions.",
+      "explain_zh": "三句都在投影片上，而且不是同一句。A* 的分析說 A* 完整且最優，時間和空間合理，然後把最優性限制在 admissible 的 h。前一頁說 uniform-cost search 最優且完整，最小化 g(n)，而且可以非常沒有效率，所以才要和 greedy search 組合，而不是單獨使用。Ch3 已經補上 uniform-cost search 得到這個保證的條件：路徑代價不隨深度下降，而且沒有負的步代價。本章較短的措辭並沒有取消那些條件。",
+      "tags": ["a-star", "uniform-cost", "admissible"]
+    },
+    {
+      "id": "ch4-q11",
+      "stem_en": "Why does the lecture introduce IDA*, and what does the cutoff use?",
+      "stem_zh": "講義為什麼引入 IDA*，截止用的是什麼？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Memory does not matter. IDA* cuts the search off by depth d, exactly as iterative deepening search does",
+          "text_zh": "記憶體不重要。IDA* 用深度 d 截止搜尋，和迭代加深搜尋完全一樣"
+        },
+        {
+          "key": "b",
+          "text_en": "IDA* cuts the search off by a path cost p, exactly as iterative lengthening does, and it is not a form of A*",
+          "text_zh": "IDA* 用路徑代價 p 截止搜尋，和 iterative lengthening 完全一樣，而且它不是 A* 的一種形式"
+        },
+        {
+          "key": "c",
+          "text_en": "Memory matters even more than time: without enough memory no solution is found, while a long run can still find one. IDA* is iterative deepening plus A*. It is complete and optimal because it is A*. The cutoff is the f-cost g+h, and the next cutoff is the smallest f-cost of any node that exceeded the previous cutoff",
+          "text_zh": "記憶體比時間更重要：記憶體不夠就找不到解，而一場很長的執行仍然可以找到解。IDA* 是迭代加深加上 A*。它完整且最優，因為它就是 A*。截止用的是 f 代價 g+h，下一輪的截止值是上一輪超過截止的任何節點裡最小的 f"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The memory slide says memory is even more important than time, because a solution cannot be found at all if memory is insufficient, whereas a long time can still produce a solution. IDA* is iterative deepening plus A*. The deepening is what reduces the memory constraint. The search is complete and optimal because it is indeed A*. The cutoff is the f-cost g+h, not depth d and not path cost p. Depth d is Chapter 3’s iterative deepening. Path cost p is iterative lengthening. The next cutoff value is the smallest f-cost of any node that exceeded the cutoff on the previous iteration. The slide writes Cost < f against Cost ≥ f.",
+      "explain_zh": "記憶體那一頁說，記憶體比時間更重要，因為記憶體不夠時解根本找不到，而時間很長仍然可以找到解。IDA* 是迭代加深加上 A*。減輕記憶體限制的是加深那一半。搜尋完整且最優，因為它確實就是 A*。截止是 f 代價 g+h，不是深度 d，也不是路徑代價 p。深度 d 是 Ch3 的迭代加深。路徑代價 p 是 iterative lengthening。下一輪的截止值是上一輪超過截止的任何節點裡最小的 f。投影片把 Cost < f 和 Cost ≥ f 對著寫。",
+      "tags": ["ida-star", "memory"]
+    },
+    {
+      "id": "ch4-q12",
+      "stem_en": "On the 8-puzzle, the lecture’s h1 is:",
+      "stem_zh": "在八碼問題上，講義的 h1 是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The sum of the Manhattan distances, and the lecture’s example value for it is 26",
+          "text_zh": "Manhattan 距離之和，講義給它的例子數值是 26"
+        },
+        {
+          "key": "b",
+          "text_en": "The number of misplaced tiles. In the example h1 = 8, called the (impossibly) least number of steps to the goal, and it is admissible because that number never overestimates",
+          "text_zh": "放錯位置的牌數。例子裡 h1 = 8，稱為到達目標的（不可能再少的）最少步數，而它是 admissible，因為這個數字永不高估"
+        },
+        {
+          "key": "c",
+          "text_en": "The true solution cost, which the slide sets at 18",
+          "text_zh": "真實的解代價，投影片把它定為 18"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "h1 is the number of misplaced, or incorrect, tiles. The lecture says h1 is admissible because h1 = 8 is the (impossibly) least number of steps to the goal, and that value never overestimates. The sum of city-block distances is h2, whose example is 18, not 26. The true cost on the next slide is 26. So 8, 18, and 26 are h1, h2, and the true cost, in that order. Swapping any two of them is the trap.",
+      "explain_zh": "h1 是放錯的、不正確的牌數。講義說 h1 是 admissible，因為 h1 = 8 是到達目標的（不可能再少的）最少步數，而這個值永不高估。城市街區距離之和是 h2，它的例子是 18，不是 26。下一頁的真實代價是 26。所以 8、18、26 依次是 h1、h2 和真實代價。任意對調兩個就是陷阱。",
+      "tags": ["h1", "8-puzzle", "admissible"]
+    },
+    {
+      "id": "ch4-q13",
+      "stem_en": "On the same 8-puzzle example, h2 is:",
+      "stem_zh": "在同一個八碼例子上，h2 是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The sum of the distances of the tiles from their goal positions, counted horizontally and vertically. That is city-block distance, or Manhattan distance. The slide’s sum is 3+1+2+2+2+3+3+2 = 18, and the true cost is 26, so 18 does not overestimate",
+          "text_zh": "各牌離目標位置的距離之和，水平與垂直分開數。這就是 city block distance，或 Manhattan distance。投影片的和是 3+1+2+2+2+3+3+2 = 18，真實代價是 26，所以 18 沒有高估"
+        },
+        {
+          "key": "b",
+          "text_en": "The number of misplaced tiles, which the slide sets equal to 26",
+          "text_zh": "放錯的牌數，投影片把它設成等於 26"
+        },
+        {
+          "key": "c",
+          "text_en": "An overestimate, because 18 is greater than 8",
+          "text_zh": "一個高估，因為 18 大於 8"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "h2 is the sum of the distances of the tiles from their goal positions. The distance counts horizontally and vertically, so the lecture calls it city-block distance or Manhattan distance. The arithmetic on the slide is 3+1+2+2+2+3+3+2 = 18, and the true cost is 26. Since 18 is below 26, this example does not overestimate, and the slide says h2 is admissible. Comparing 18 with 8 compares h2 with h1. That comparison is used later for domination. It is not the admissibility test. The misplaced-tile count is h1, and its example value is 8.",
+      "explain_zh": "h2 是各牌離目標位置的距離之和。距離分別數水平和垂直，所以講義稱它為 city block distance 或 Manhattan distance。投影片上的算式是 3+1+2+2+2+3+3+2 = 18，真實代價是 26。18 低於 26，所以這個例子沒有高估，投影片也說 h2 是 admissible。拿 18 和 8 比，是在拿 h2 和 h1 比。這個比較後面用來講 domination。它不是 admissible 的檢驗。放錯牌數是 h1，例子的值是 8。",
+      "tags": ["h2", "manhattan", "8-puzzle"]
+    },
+    {
+      "id": "ch4-q14",
+      "stem_en": "The lecture measures the quality of a heuristic by the effective branching factor b*. Which statement matches?",
+      "stem_zh": "講義用有效分支因子 b* 衡量一個 heuristic 的品質。哪一句符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "N is the solution depth, d is the number of nodes, and a larger b* makes a smaller tree",
+          "text_zh": "N 是解的深度，d 是節點數，較大的 b* 會造出較小的樹"
+        },
+        {
+          "key": "b",
+          "text_en": "The slide prints a full table of N for h1 and h2 at every depth, and that table shows h1 with the smaller b*",
+          "text_zh": "投影片印出一張完整的表，列出每個深度上 h1 和 h2 的 N，而且表中 h1 的 b* 較小"
+        },
+        {
+          "key": "c",
+          "text_en": "N is the total number of nodes A* expands and d is the solution depth, with N = 1 + b* + (b*)^2 + … + (b*)^d. If b* tends to 1, N tends to be smallest and the tree is minimized. The numeric table under that formula is a figure, so its cells are not copied",
+          "text_zh": "N 是 A* 擴展的節點總數，d 是解的深度，N = 1 + b* + (b*)^2 + … + (b*)^d。若 b* 趨近 1，N 趨近最小，樹就被縮到最小。公式下面的數字表是圖，所以那些格子沒有被抄下來"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The quality slide defines N as the total number of nodes expanded by A*, d as the solution depth, and b* as the average branching factor of that tree: N = 1 + b* + (b*)^2 + … + (b*)^d. If b* tends to 1, N tends to its smallest value and the tree is minimized. A larger b* is a worse heuristic, not a better one. The following slide draws tree sizes for h1 and h2. Those numbers did not survive as text, so they are not invented here. The prose verdict on the slide after that is b*(h2) < b*(h1), which says h2 has the smaller factor.",
+      "explain_zh": "品質那一頁把 N 定義為 A* 擴展的節點總數，把 d 定義為解的深度，把 b* 定義為那棵樹的平均分支因子：N = 1 + b* + (b*)^2 + … + (b*)^d。若 b* 趨近 1，N 趨近最小，樹就被縮到最小。較大的 b* 是較差的 heuristic，不是較好的。下一頁畫了 h1 和 h2 的樹大小。那些數字沒有以文字留下，所以這裡不編造。再下一頁的文字結論是 b*(h2) < b*(h1)，也就是 h2 的因子較小。",
+      "tags": ["branching-factor"]
+    },
+    {
+      "id": "ch4-q15",
+      "stem_en": "The lecture says h2 is better than h1, and that h2 dominates h1. Which claims are on that slide?",
+      "stem_zh": "講義說 h2 比 h1 好，而且 h2 dominates h1。哪些說法在那一頁上？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "b*(h2) < b*(h1)",
+          "text_zh": "b*(h2) < b*(h1)"
+        },
+        {
+          "key": "b",
+          "text_en": "Domination means that for any node n, h2(n) ≥ h1(n). The example is 18 ≥ 8, and h2 still does not overestimate",
+          "text_zh": "Domination 的意思是：對任何節點 n，h2(n) ≥ h1(n)。例子是 18 ≥ 8，而且 h2 仍然沒有高估"
+        },
+        {
+          "key": "c",
+          "text_en": "Always use a heuristic with higher values, as long as it does not overestimate",
+          "text_zh": "永遠使用數值較高的 heuristic，只要它不高估"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "The domination slide states all three. h2 is better than h1 because b*(h2) < b*(h1). h2 dominates h1 when, for any node n, h2(n) ≥ h1(n). The numeric example is 18 ≥ 8, followed by the reminder that h2 still does not overestimate. The conclusion is to use a heuristic with higher values, provided it does not overestimate. “Higher” compares admissible heuristics with each other. It is not permission to exceed the true cost. On the example, the true cost is 26, and both 8 and 18 are under it.",
+      "explain_zh": "Domination 那一頁三句都有。h2 比 h1 好，是因為 b*(h2) < b*(h1)。若對任何節點 n 都有 h2(n) ≥ h1(n)，則 h2 dominates h1。數字例子是 18 ≥ 8，緊接著提醒 h2 仍然沒有高估。結論是使用數值較高的 heuristic，前提是它不高估。「較高」是 admissible 的 heuristic 彼此相比。它不是允許超過真實代價的許可。在這個例子裡，真實代價是 26，8 和 18 都在它之下。",
+      "tags": ["domination", "h1", "h2"]
+    },
+    {
+      "id": "ch4-q16",
+      "stem_en": "In this lecture, a relaxed problem is:",
+      "stem_zh": "在這份講義裡，relaxed problem 是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The original 8-puzzle rule: a tile moves from A to B only if A is horizontally or vertically adjacent to B and B is blank",
+          "text_zh": "八碼的原規則：牌只有在 A 與 B 水平或垂直相鄰、而且 B 是空的時，才能從 A 走到 B"
+        },
+        {
+          "key": "b",
+          "text_en": "A problem with fewer restrictions on the operators. The cost of an exact solution of that problem is often a good heuristic for the original. The three easier rules are: move if A is adjacent to B; move if B is blank; move from A to B with neither restriction",
+          "text_zh": "算子限制較少的問題。這個問題的精確解代價，常常是原問題的好 heuristic。三條較易的規則是：A 與 B 相鄰就可以走；B 是空的就可以走；從 A 走到 B，兩條限制都不要"
+        },
+        {
+          "key": "c",
+          "text_en": "A problem with extra restrictions, chosen so that its solution cost overestimates the original",
+          "text_zh": "限制更多的問題，故意讓它的解代價高估原問題"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "A relaxed problem is defined as a problem with less restriction on the operators. The lecture says it is often the case that the cost of an exact solution of the relaxed problem is a good heuristic for the original. The original move needs both adjacency and a blank square. The three listed relaxations each drop something: adjacency alone remains, the blank condition alone remains, or neither remains. Option (a) is that original rule, not a relaxation. Adding restrictions is the opposite edit, and the chapter’s admissibility rule still forbids an overestimate. The slides print the h2 formula beside this discussion. They say there are three heuristics. They do not write the sentence “relaxation 3 equals h1.”",
+      "explain_zh": "Relaxed problem 的定義是算子限制較少的問題。講義說，放寬後的問題的精確解代價，常常是原問題的好 heuristic。原來的走步同時要求相鄰和空格。列出的三種放寬各自拿掉一些東西：只留相鄰、只留空格、或兩者都不留。選項 (a) 是那條原規則，不是放寬。增加限制是相反的改法，而本章的 admissible 規則仍然禁止高估。這幾頁在討論旁邊印著 h2 的公式。它們說有三個 heuristic。它們沒有寫下「第三種放寬等於 h1」這一句。",
+      "tags": ["relaxed-problem", "heuristic"]
+    },
+    {
+      "id": "ch4-q17",
+      "stem_en": "Several admissible heuristics are available. What does the lecture tell you to do?",
+      "stem_zh": "手上有好幾個 admissible heuristic。講義要你怎麼做？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Prefer the one that is easy to compute: do not waste too much time on h(n). If none of h1, …, hm is clearly best, set h(n) = max(h1(n), …, hm(n)) and let the program decide at run time. A subproblem is another source: the optimal cost of getting only 4 tiles into place is a lower bound, and that bound is a heuristic value",
+          "text_zh": "優先選容易計算的：不要在 h(n) 上花太多時間。若 h1 到 hm 沒有明顯最好的，就設 h(n) = max(h1(n), …, hm(n))，讓程式在執行時決定。子問題是另一個來源：只把 4 塊牌放回位置的最優代價是一個下界，而下界就是一個 heuristic 值"
+        },
+        {
+          "key": "b",
+          "text_en": "Add the heuristics together, even when the sum overestimates the true cost",
+          "text_zh": "把這些 heuristic 加起來，即使和已經高估真實代價"
+        },
+        {
+          "key": "c",
+          "text_en": "Always pick the smallest value, because a smaller h is a better guide",
+          "text_zh": "永遠取最小的值，因為較小的 h 是較好的指引"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "After listing three heuristics, the lecture says the easiest one should usually be chosen, so that computation is not wasted on h(n). If no member of h1, …, hm is clearly best, set h(n) to the max of them and decide at run time. The max rule agrees with the domination slide: prefer a higher value, and do not overestimate. Taking the smallest throws away the domination conclusion. A sum is not the rule on the slide, and a sum can cross the true cost. The following slide gives the other construction: the optimal cost of the subproblem “get only 4 tiles into their positions” is used as a lower bound, and that lower bound is a heuristic value.",
+      "explain_zh": "列出三個 heuristic 之後，講義說通常應該選最容易的，免得把計算浪費在 h(n) 上。若 h1 到 hm 沒有明顯最好的，就把 h(n) 設成它們的最大值，在執行時決定。取最大和 domination 那一頁一致：偏好較高的值，而且不要高估。取最小等於丟掉 domination 的結論。投影片上的規則不是求和，而且求和可能超過真實代價。下一頁給了另一種造法：「只把 4 塊牌放回位置」這個子問題的最優代價被用作下界，而下界就是一個 heuristic 值。",
+      "tags": ["heuristic-max", "subproblem"]
+    },
+    {
+      "id": "ch4-q18",
+      "stem_en": "Why does the lecture leave path-finding and introduce local search?",
+      "stem_zh": "講義為什麼離開找路徑，改介紹 local search？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Every solution is a path, so 8-queens must record the order in which the queens were added",
+          "text_zh": "每一個解都是一條路徑，所以八皇后必須記錄皇后被放入的順序"
+        },
+        {
+          "key": "b",
+          "text_en": "Local search stores every path it has tried, and therefore uses more memory than A*",
+          "text_zh": "Local search 儲存它試過的每一條路徑，所以記憶體比 A* 更多"
+        },
+        {
+          "key": "c",
+          "text_en": "In many problems the solution is not the path. For 8-queens the solution is the final configuration, not the order of additions or moves. Local search keeps a single current state, moves only to neighbors, does not retain the path, and is therefore not systematic",
+          "text_zh": "很多問題的解不是那條路徑。對八皇后來說，解是最終配置，不是放入或移動的順序。Local search 只留一個當前狀態，只走到鄰居，不保留路徑，因此不是系統性的"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "Up to this point the solution was a path from the initial state to a goal. The lecture then says that in many problems the solution is not related to that path. The example is 8-queens: what matters is the final configuration, not the order in which queens were added or modified. Local search therefore keeps one current state rather than a tree of paths, generally moves only to neighbors, and does not retain the path. The lecture calls the method not systematic for that reason. The landscape drawing has two axes: location, a state written as a vector, and elevation, the objective function, also called height or fitness. The memory claim on the next slides is the opposite of option (b): a constant amount, for the current state and some information.",
+      "explain_zh": "到這裡為止，解都是從初始狀態到目標的一條路徑。講義接著說，很多問題的解和那條路徑無關。例子是八皇后：要緊的是最終配置，不是皇后被放入或被修改的順序。因此 local search 只留一個當前狀態，而不是一棵路徑的樹，通常只走到鄰居，而且不保留路徑。講義因此稱這個方法不是系統性的。地形圖有兩軸：位置，寫成向量的狀態；高度，目標函數，也叫 height 或 fitness。後面幾頁的記憶體說法與選項 (b) 相反：常數大小，只放當前狀態和一些資訊。",
+      "tags": ["local-search", "8-queens"]
+    },
+    {
+      "id": "ch4-q19",
+      "stem_en": "Which verdict on local search matches the lecture?",
+      "stem_zh": "哪一句對 local search 的評價符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Every local search method is complete, and every one of them is optimal",
+          "text_zh": "每一種 local search 都完整，而且每一種都最優"
+        },
+        {
+          "key": "b",
+          "text_en": "“Optimal” here means “stops at a local maximum,” and the lecture says every local search finds the global optimum",
+          "text_zh": "這裡的「最優」意思是「停在 local maximum」，而且講義說每一種 local search 都會找到全域最優"
+        },
+        {
+          "key": "c",
+          "text_en": "Theoretically they are excellent, and in practice they fail on every optimization problem",
+          "text_zh": "理論上它們非常好，實務上它們在每一個最佳化問題上都失敗"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "e",
+      "explain_en": "None of the three matches. The definitions come first. A complete local search would always find a goal if one exists, and most local search methods are incomplete. An optimal algorithm always finds a global maximum or minimum, and no local search method is optimal. The verdict pair is: theoretically POOR, practically they work well or at least reasonably. Option (b) swaps the definition: a local maximum is a failure mode of hill-climbing, not the meaning of “optimal.” The practical sentence is the friendly half of the pair, not a claim of failure on every problem. Two advantages sit beside this harsh theory: constant memory, and reasonable solutions in large or infinite, including continuous, state spaces, including optimization problems in operations research.",
+      "explain_zh": "三句都不符合。定義要先看。一個完整的 local search 會在目標存在時一定找到它，而大多數 local search 不完整。一個最優演算法一定找到全域最大或最小，而沒有一種 local search 是最優的。評價是成對的：理論上 POOR，實務上它們表現好，或至少合理。選項 (b) 把定義對調了：local maximum 是 hill-climbing 的一種失敗，不是「最優」的意思。實務那一句是這一對裡較友善的一半，不是說每個問題都會失敗。這段嚴苛的理論旁邊有兩個優點：常數記憶體，以及在很大或無限（包括連續）的狀態空間裡找到還算合理的解，包括作業研究裡的最佳化問題。",
+      "tags": ["local-search", "completeness", "optimality"]
+    },
+    {
+      "id": "ch4-q20",
+      "stem_en": "Hill-climbing, as the lecture describes the loop, is:",
+      "stem_zh": "依講義對這個迴圈的描述，hill-climbing 是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A best-first search that stores the whole tree and expands the node of lowest f(n)",
+          "text_zh": "一種 best-first search，儲存整棵樹，並擴展 f(n) 最低的節點"
+        },
+        {
+          "key": "b",
+          "text_en": "A loop: generate the neighbors of the current state, evaluate each, and move to the best neighbor, uphill. No tree is kept. A node stores only the state and its evaluation, a real number. If several neighbors tie for best, choose among them at random",
+          "text_zh": "一個迴圈：生成當前狀態的鄰居，逐一評估，走到最好的鄰居，也就是上坡。不留樹。一個節點只存狀態和它的評估值，一個實數。若好幾個鄰居並列最好，就在其中隨機選"
+        },
+        {
+          "key": "c",
+          "text_en": "A search that moves to the worst neighbor, so that it is guaranteed to escape every local maximum",
+          "text_zh": "一種走到最差鄰居的搜尋，因此保證能逃出每一個 local maximum"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "Hill-climbing is a loop. The current state generates successors, the neighbors. Each is evaluated. The current state is replaced by the best neighbor. The search continually moves toward increasing value, which the slide calls uphill. No search tree is maintained. The node needs only the state and its evaluation, an objective value and a real number. The slide asks how many neighbors there are and does not answer, so no count is part of the definition. A separate slide says that several best neighbors are broken by a random choice. Moving to the worst neighbor is not the rule, and the next slides are exactly about the failures this rule does not escape. The queue ordered by f(n) was best-first search, earlier in the chapter.",
+      "explain_zh": "Hill-climbing 是一個迴圈。當前狀態生成後繼，也就是鄰居。每個都要評估。當前狀態被最好的鄰居換掉。搜尋一直朝評估值增加的方向走，投影片稱之為上坡。不維護搜尋樹。節點只需要狀態和它的評估值，一個目標函數的實數。投影片問鄰居有多少個，但沒有回答，所以個數不是定義的一部分。另一頁說，好幾個並列最好的鄰居用隨機選擇來打破平手。走到最差的鄰居不是規則，而後面幾頁講的正是這條規則逃不掉的失敗。用 f(n) 排列的 queue 是本章前面的 best-first search。",
+      "tags": ["hill-climbing"]
+    },
+    {
+      "id": "ch4-q21",
+      "stem_en": "The lecture also calls hill-climbing greedy local search. A local maximum is:",
+      "stem_zh": "講義也把 hill-climbing 叫做 greedy local search。Local maximum 是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A peak lower than the highest peak in the state space. The algorithm stops there even though the solution is far from satisfactory. It grabbed a good neighbor without thinking about where to go next",
+          "text_zh": "比狀態空間裡最高峰更低的一座峰。演算法會在那裡停下來，即使這個解遠不能滿意。它抓住一個好鄰居，而沒有想下一步要去哪"
+        },
+        {
+          "key": "b",
+          "text_en": "The global optimum. Stopping there is what the lecture means by an optimal local search",
+          "text_zh": "全域最優。停在那裡就是講義所說的最優 local search"
+        },
+        {
+          "key": "c",
+          "text_en": "A flat region. The lecture’s name for that region is a ridge (山脊)",
+          "text_zh": "一塊平坦的區域。講義給那塊區域的名字是 ridge（山脊）"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The drawbacks slide says hill-climbing is also called greedy local search, because it grabs a good neighbor without thinking about where to go next. A local maximum is a peak lower than the highest peak in the state space. The algorithm stops even though the solution is far from satisfactory. That is not the global optimum, and the analysis has already said that no local search method is optimal. A flat region is a plateau (平原) or a shoulder, not a ridge. A ridge (山脊) is the case where the grid sits on a rising ridge and the search oscillates from side to side.",
+      "explain_zh": "缺點那一頁說，hill-climbing 也叫 greedy local search，因為它抓住一個好鄰居，而不想下一步要去哪。Local maximum 是比狀態空間裡最高峰更低的峰。演算法會停下來，即使解遠不能滿意。那不是全域最優，而分析已經說過沒有一種 local search 是最優的。平坦的區域是 plateau（平原）或 shoulder，不是 ridge。Ridge（山脊）是格子疊在一條升高的山脊上、搜尋左右來回的那種情況。",
+      "tags": ["local-maxima", "hill-climbing"]
+    },
+    {
+      "id": "ch4-q22",
+      "stem_en": "Which pair matches the lecture’s names for the other two hill-climbing failures?",
+      "stem_zh": "哪一組對得上講義給 hill-climbing 另外兩種失敗所起的名字？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A ridge is a flat plateau. A plateau is a side-to-side oscillation along a rising grid",
+          "text_zh": "Ridge 是一塊平坦的平原。Plateau 是沿著升高的格子左右來回"
+        },
+        {
+          "key": "b",
+          "text_en": "Both names mean the highest peak, and hill-climbing is guaranteed to cross them",
+          "text_zh": "兩個名字都是指最高峰，而且 hill-climbing 保證能越過它們"
+        },
+        {
+          "key": "c",
+          "text_en": "A ridge (山脊): the grid lies on a ridge rising from left to right, and unless an operator moves along the top the search oscillates from side to side and makes little progress. A plateau (平原) or shoulder: the evaluation is flat, progress is impossible, and hill-climbing may never find the way off",
+          "text_zh": "Ridge（山脊）：格子疊在一條由左向右升高的山脊上，除非有算子沿著脊頂走，否則搜尋左右來回、幾乎沒有進展。Plateau（平原）或 shoulder：評估值是平的，不可能有進展，hill-climbing 可能永遠找不到離開的路"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The two slides use two pictures. On a ridge (山脊), the grid of states lies on a ridge rising from left to right. Unless an operator happens to move directly along the top, the search oscillates from side to side and makes little progress. A plateau (平原), or a shoulder, is a region where the evaluation function is flat, so progress is impossible, and hill-climbing may be unable to find a way off. Neither picture is the highest peak. That peak is the global optimum the local-maximum slide says the algorithm has not reached. The names are not interchangeable.",
+      "explain_zh": "這兩頁用的是兩幅圖。在 ridge（山脊）上，狀態的格子疊在一條由左向右升高的山脊上。除非剛好有算子直接沿著脊頂走，否則搜尋會左右來回，幾乎沒有進展。Plateau（平原）或 shoulder 是評估函數平坦的區域，所以不可能有進展，hill-climbing 可能找不到離開的路。兩幅圖都不是最高峰。最高峰是 local maximum 那一頁說演算法還沒到達的全域最優。這兩個名字不能互換。",
+      "tags": ["ridge", "plateau", "hill-climbing"]
+    },
+    {
+      "id": "ch4-q23",
+      "stem_en": "Random-restart hill-climbing is introduced because the failures come from a poor initial state. Which claims match the slide?",
+      "stem_zh": "Random-restart hill-climbing 被引入，是因為那些失敗來自不好的初始狀態。哪些說法符合那一頁？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "It runs a series of hill-climbing searches from randomly generated initial states and saves the best result",
+          "text_zh": "它從隨機生成的初始狀態做一連串 hill-climbing，並把最好的結果存下來"
+        },
+        {
+          "key": "b",
+          "text_en": "A fixed number of restarts can be used, or the search can continue until the saved best has not improved for a certain number of iterations",
+          "text_zh": "可以用固定的重啟次數，也可以一直搜，直到存下來的最佳結果連續若干輪都沒有再變好"
+        },
+        {
+          "key": "c",
+          "text_en": "Optimality cannot be ensured. What is offered is a reasonably good solution",
+          "text_zh": "最優性不能保證。它提供的是一個還算好的解"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three are on the random-restart slide, and the motivation sentence comes first: the earlier problems happen because of poor initial states. The method conducts a series of hill-climbing searches from randomly generated initial states and saves the best result. A fixed number of restarts can be used, or the process continues until the saved best has not improved for a certain number of iterations. The last line refuses a guarantee: optimality cannot be ensured, but a reasonably good solution can. Restarting does not change the uphill rule inside one climb. It changes the start.",
+      "explain_zh": "三句都在隨機重啟那一頁上，而且動機句在最前面：前面的問題發生，是因為初始狀態不好。這個方法從隨機生成的初始狀態做一連串 hill-climbing，並把最好的結果存下來。可以用固定的次數，也可以一直做，直到存下來的最佳結果連續若干輪沒有再變好。最後一行拒絕保證：最優性不能保證，但可以得到一個還算好的解。重啟並不改變單次爬山裡面的上坡規則。它改變的是起點。",
+      "tags": ["rrhc", "hill-climbing"]
+    },
+    {
+      "id": "ch4-q24",
+      "stem_en": "How do local beam search and a genetic algorithm differ from random-restart hill-climbing?",
+      "stem_zh": "Local beam search 和 genetic algorithm 與 random-restart hill-climbing 有什麼不同？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Beam search runs k independent hill-climbs and never compares their successors. A genetic algorithm is A* with f(n) = g(n) + h(n)",
+          "text_zh": "Beam search 做 k 次各自獨立的 hill-climbing，從不比較它們的後繼。Genetic algorithm 就是 f(n) = g(n) + h(n) 的 A*"
+        },
+        {
+          "key": "b",
+          "text_en": "Beam search keeps k states at once. Each produces m successors, giving m·k. If any successor is a goal it stops; otherwise it keeps the k best of that combined list. The k searches collaborate, unlike k independent restarts. Stochastic beam search picks k successors at random. A genetic algorithm is a variant of stochastic beam search: an offspring is made by combining two parents, not by modifying one state. Individuals are strings, a parent may be drawn more than once, cross-over cuts at a random position, and mutation edits with a small independent probability. From the k parents plus k offspring (2k), the next population of k is chosen by probabilities over fitness",
+          "text_zh": "Beam search 同時留 k 個狀態。每個生出 m 個後繼，共 m·k 個。任何一個後繼是目標就停；否則留下這份合併清單裡最好的 k 個。這 k 條搜尋是合作的，不像 k 次各自獨立的重啟。Stochastic beam search 隨機挑 k 個後繼。Genetic algorithm 是 stochastic beam search 的變體：一個 offspring 由兩個 parent 組合而成，不是修改單一狀態。個體是字串，同一個 parent 可以被抽到超過一次，cross-over 在隨機位置切開，mutation 以一個很小的獨立機率修改。從 k 個 parent 加上 k 個 offspring（共 2k）之中，依 fitness 的機率選出下一輪的 k 個"
+        },
+        {
+          "key": "c",
+          "text_en": "Beam search keeps one state. A genetic algorithm keeps the path from the initial state, so it is systematic",
+          "text_zh": "Beam search 只留一個狀態。Genetic algorithm 保留從初始狀態出發的路徑，所以它是系統性的"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "Local beam search starts with k randomly generated states. Each step generates all successors of those k states, m per state, so m·k in the combined list. If any successor is a goal, the search halts. Otherwise the k best of that list are kept. The lecture contrasts this with random-restart hill-climbing, which runs k independent searches: beam search collaborates, because the k best are chosen from successors generated together. Stochastic beam search chooses k successors at random instead of the k best. A genetic algorithm is named as a variant of stochastic beam search. Successors come from combining two parents, and a successor is an offspring (後代). The population is k individuals (個體), each a string over a finite alphabet such as binary or 1 to 8. k parents are drawn at random and a parent may occur more than once. Those parents produce k offspring. From the 2k states, k are chosen for the next population by probabilities over fitness. Cross-over joins two strings at a randomly chosen position. Mutation (突變) changes the state with a small independent probability. Efficiency depends on the representation and on the operator algorithms. Keeping one state, storing the path, and setting f(n) = g(n) + h(n) are earlier, different methods.",
+      "explain_zh": "Local beam search 一開始有 k 個隨機生成的狀態。每一步生成這 k 個狀態的全部後繼，每個狀態 m 個，合併清單裡是 m·k 個。任何一個後繼是目標，搜尋就停。否則留下清單裡最好的 k 個。講義把這和 random-restart hill-climbing 對比：RRHC 是 k 次各自獨立的搜尋；beam search 是合作，因為最好的 k 個是從一起生出的後繼裡選的。Stochastic beam search 隨機選 k 個後繼，而不是最好的 k 個。Genetic algorithm 被稱為 stochastic beam search 的變體。後繼來自兩個 parent 的組合，一個後繼是 offspring（後代）。Population 是 k 個個體，每個是有限字母表上的字串，例如二進位或 1 到 8。隨機抽取 k 個 parent，同一個 parent 可以出現超過一次。這些 parent 生出 k 個 offspring。從這 2k 個狀態裡，依 fitness 的機率選出 k 個作為下一個 population。Cross-over 在隨機選的位置把兩條字串接起來。Mutation（突變）以一個很小的獨立機率修改狀態。效率取決於狀態怎麼表示，也取決於算子用哪一種演算法。只留一個狀態、保存路徑、以及設 f(n) = g(n) + h(n)，都是前面幾種不同的方法。",
+      "tags": ["beam-search", "genetic-algorithm", "stochastic-beam"]
+    }
+  ]
+}

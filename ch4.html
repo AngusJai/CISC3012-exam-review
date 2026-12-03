@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ch4 — Informed Search &amp; Local Search · CISC3012 Review</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="index.html">CISC3012 Review</a>
+        <nav>
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="ch1.html">Ch1</a>
+          <a data-nav href="ch2.html">Ch2</a>
+          <a data-nav href="ch3.html">Ch3</a>
+          <a data-nav href="ch4.html">Ch4</a>
+          <a data-nav href="ch5.html">Ch5</a>
+          <a data-nav href="ch6.html">Ch6</a>
+          <a data-nav href="practice.html">Wrong Book／錯題本</a>
+        </nav>
+      </header>
+
+      <nav class="subnav" aria-label="Chapter sections">
+        <a href="#glance">Glance</a>
+        <a href="#keywords">Keywords</a>
+        <a href="#ppt">PPT對照</a>
+        <a href="#examples">Examples</a>
+        <a href="#mcq">MCQ</a>
+        <a href="#written">Written</a>
+        <a href="#check">Self-check</a>
+      </nav>
+
+      <main>
+        <h1>Chapter 4 — Informed Search and Local Search</h1>
+        <p class="en">
+          Chapter 3 searched with no estimate of the remaining cost. That search is easy to implement and, in many situations, very inefficient, because the tree is huge in time and in space.
+          This chapter uses problem-specific information to cut the tree down. The two families are still judged by the same two results: completeness and optimality.
+          A heuristic does not, by itself, make a search complete or optimal. The second half of the lecture drops the path entirely and searches for a state.
+        </p>
+        <p class="zh">
+          Ch3 搜尋時不知道剩下的代價。那種搜尋容易實現，但在很多情況下非常沒有效率，因為搜尋樹在時間和空間上都很大。本章用問題本身的資訊把樹縮小。兩類搜尋仍用同一對結果來衡量：完整性與最優性。有 heuristic 並不會自動讓搜尋完整或最優。講義的後半段連路徑都不再保留，改為尋找一個狀態。
+        </p>
+
+        <section id="glance" aria-labelledby="glance-heading">
+          <h2 id="glance-heading">Chapter at a Glance</h2>
+          <p class="en">
+            Read this section even if you also read every card. The walkthrough repeats the same argument with the slide’s lists and the 8-puzzle numbers filled in.
+            The written question for the course is still Chapter 6. This chapter’s exam work is the evaluation function, when A* is optimal, the two 8-puzzle heuristics, and why hill-climbing stops.
+          </p>
+          <p class="zh">先記住這張地圖。書面題仍在 Ch6。本章要考的是評估函數、A* 在什麼條件下最優、八碼的兩個 heuristic，以及 hill-climbing 為什麼會停下來。</p>
+
+          <h3>What you must be able to explain</h3>
+          <div class="en">
+            <ol>
+              <li>
+                <strong>Best-first search orders the queue by f(n), and the three settings of f are three algorithms.</strong>
+                f(n) = g(n) is uniform-cost search. It does not aim at the goal.
+                f(n) = h(n) is greedy search: expand the node that looks closest. It is good ideally and poor in practice, like depth-first search.
+                f(n) = g(n) + h(n) is A*, the estimated cost of the cheapest solution through n.
+                A* is complete and optimal only when h never overestimates. Straight-line distance does not overestimate, because a straight line is the shortest distance between two places.
+              </li>
+              <li>
+                <strong>On the 8-puzzle, a higher admissible heuristic is the better one.</strong>
+                h1 counts misplaced tiles. The example is h1 = 8.
+                h2 is city-block (Manhattan) distance: 3+1+2+2+2+3+3+2 = 18. The true cost is 26.
+                h2 dominates h1 when h2(n) ≥ h1(n) for every n, and 18 ≥ 8, without going over 26.
+                Quality is the effective branching factor b*. If no heuristic is clearly best, take the max at run time.
+                A relaxed problem, and a subproblem of only 4 tiles, are how the lecture invents an admissible h.
+              </li>
+              <li>
+                <strong>When the answer is a configuration, local search keeps one state, not a path.</strong>
+                8-queens is the example: the final board matters, not the order of moves.
+                Memory is a constant. Most local search methods are incomplete, and none is optimal. In practice they are reasonable.
+                Hill-climbing walks uphill to the best neighbor and fails at a local maximum, a ridge, or a plateau.
+                Random-restart hill-climbing tries new starts. Local beam search keeps k states and chooses together. A genetic algorithm builds offspring from two parents.
+              </li>
+            </ol>
+          </div>
+          <p class="zh">
+            三條主線：best-first 用 f(n) 排列 queue。f = g 是 UCS，不朝目標走。f = h 是 greedy，擴展看起來最近的節點，理想上好、實務上差，類似 DFS。f = g + h 是 A*，估計「經過 n 的最便宜解」。只有 h 永不高估時，A* 才完整且最優。直線距離不會高估，因為兩地之間直線最短。八碼上，h1 是放錯的牌數，例子是 8。h2 是城市街區距離，3+1+2+2+2+3+3+2 = 18，真實代價是 26。對每個節點都有 h2(n) ≥ h1(n) 時，h2 dominates h1，而且 18 仍小於 26。品質看有效分支因子 b*。分不出最好的 heuristic 時，執行時取最大值。放寬算子限制，或只把 4 塊牌歸位，都是講義用來造出 admissible h 的方法。解若是一個配置，local search 只留一個狀態。八皇后看的是最終棋盤。記憶體是常數。大多數 local search 不完整，沒有一種最優，實務上仍算合理。Hill-climbing 往上走向最好的鄰居，會停在 local maximum、ridge 或 plateau。RRHC 換起點。Local beam 同時留 k 個狀態一起選。GA 用兩個 parent 生出 offspring。
+          </p>
+
+          <h3>Three settings of f(n)</h3>
+          <p class="en">
+            The lecture’s informed path-finding “uses only best-first search.” Nodes in the queue are ordered by goodness. That order decides how large the tree becomes. f(n) is not omniscient (全能): the node only appears to be the best.
+          </p>
+          <p class="zh">講義說這一段的 informed search「只用 best-first search」。Queue 裡的節點按好壞排列。這個順序決定樹有多大。f(n) 不是全能的：那個節點只是看起來最好。</p>
+          <div class="scope-map">
+            <article class="card">
+              <h3>f(n) = g(n)</h3>
+              <p class="en">Uniform-cost search. It minimizes the cost of the path so far. The lecture calls it optimal and complete, and very inefficient, because it does not direct the search toward the goal. Chapter 3 already stated the conditions: non-decreasing path cost, and no negative step cost.</p>
+              <p class="zh">Uniform-cost search。它把至今的路徑代價壓到最低。講義稱它最優且完整，同時非常沒有效率，因為它不把搜尋引向目標。Ch3 已經寫了條件：路徑代價不隨深度下降，而且步代價不能是負的。</p>
+            </article>
+            <article class="card">
+              <h3>f(n) = h(n)</h3>
+              <p class="en">Greedy search. h(n) estimates the cheapest path from n to a goal. Expand the least estimate. A goal has h = 0. Ideally this reaches a solution quickly. Practically the estimate can be wrong, so depending on h alone is dangerous. The verdict is POOR: not optimal, incomplete, like DFS.</p>
+              <p class="zh">Greedy search。h(n) 估計從 n 到目標的最便宜路徑。擴展估計值最小的節點。目標的 h 是 0。理想上很快找到解。實務上估計可能是錯的，只靠 h 很危險。結論是 POOR：不最優、不完整，類似 DFS。</p>
+            </article>
+            <article class="card">
+              <h3>f(n) = g(n) + h(n)</h3>
+              <p class="en">A*, the best-known best-first search. g is the cheapest known path so far. h is the cheapest estimated path still to go. f is the estimated cost of the cheapest solution through n. It joins uniform-cost search to greedy search. Complete and optimal only when h is admissible.</p>
+              <p class="zh">A*，最著名的 best-first search。g 是至今已知最便宜的路徑。h 是剩下那段的最便宜估計。f 是「經過 n 的最便宜解」的估計代價。它把 UCS 和 greedy 接在一起。只有 h 是 admissible 時才完整且最優。</p>
+            </article>
+          </div>
+
+          <h3>How the exam uses this chapter</h3>
+          <div class="en">
+            <ul>
+              <li>“Both searches give similar results on completeness and optimality” means the criteria are the same. It does not mean every informed algorithm is optimal. Greedy is the counterexample, and the lecture’s word for it is POOR.</li>
+              <li>h(n) is an estimate from n to a goal, not the path cost from the start. g(n) is that past cost. Swapping them swaps UCS and greedy.</li>
+              <li>Admissible means never overestimate. Underestimating is allowed. hSLD does not overestimate, because straight-line distance is the shortest distance between two places. The route example names Arad as the start and Bucharest as the goal, and says hSLD comes from the user and is problem-specific. The city-by-city trace is a figure.</li>
+              <li>On the 8-puzzle, 8 is h1, 18 is h2, and 26 is the true cost. 18 ≥ 8 is domination, not an overestimate. An overestimate would be a value above 26.</li>
+              <li>Prefer the higher heuristic only while it still does not overestimate. If you cannot tell which of h1, …, hm is best, h(n) = max of them, chosen at run time. Do not spend too much computation on h itself.</li>
+              <li>IDA* cuts off on f-cost, g+h, not on depth d and not on path cost p. The next cutoff is the smallest f-cost that exceeded the previous cutoff. It is complete and optimal because it is A*. The reason it exists is memory: without memory, no solution is found, however long you are willing to wait.</li>
+              <li>Local search is not “A* with the path deleted from the printout.” The path is not the answer. 8-queens asks for the final configuration. No tree is kept, so the method is not systematic.</li>
+              <li>The lecture’s completeness line and its optimality line are both negative: most local methods are incomplete, and no local method is optimal. “Theoretically POOR, practically reasonable” is the pair of sentences, as with greedy’s “ideally good, practically poor.”</li>
+              <li>Local maximum, ridge (山脊), and plateau (平原) or shoulder are three different failures. Random-restart answers “bad initial state.” Beam search is k states collaborating, not k independent restarts. A genetic algorithm is a variant of stochastic beam search: two parents, not one modified state.</li>
+            </ul>
+          </div>
+          <p class="zh">
+            「兩種搜尋在完整性與最優性上給出類似的結果」指的是評判標準相同，不是每一種 informed 演算法都最優。Greedy 就是反例，講義的用詞是 POOR。h(n) 是從 n 到目標的估計，不是從起點累積的路徑代價。兩者對調，UCS 和 greedy 就對調了。Admissible 是永不高估，低估是允許的。hSLD 不會高估，因為直線是兩地之間的最短距離。路線例子只點名起點 Arad、目標 Bucharest，並說 hSLD 由使用者提供、依問題而定。逐城的走法是圖。八碼上，8 是 h1，18 是 h2，26 是真實代價。18 ≥ 8 是 domination，不是高估。高估是超過 26。在仍不高估的前提下，取較高的 heuristic。分不出 h1 到 hm 哪個最好時，執行時取最大值。不要在計算 h 本身上花太多時間。IDA* 用 f 代價 g+h 做截止，不是深度 d，也不是路徑代價 p。下一個截止值是上一輪超過截止的那些節點裡最小的 f。它完整且最優，因為它就是 A*。它存在是因為記憶體：記憶體不夠就找不到解，等多久也沒用。Local search 不是「把 A* 的路徑從輸出裡刪掉」。路徑本身不是答案。八皇后要的是最終配置。不留樹，所以這個方法不是系統性的。完整性與最優性兩句都是否定的：大多數不完整，沒有一種最優。「理論上 POOR，實務上合理」要成對記住。Local maximum、ridge（山脊）、plateau（平原）或 shoulder 是三種不同的失敗。RRHC 回答的是「起點不好」。Beam 是 k 個狀態一起合作，不是 k 次各自獨立的重啟。GA 是 stochastic beam search 的變體：兩個 parent，不是修改單一狀態。
+          </p>
+        </section>
+
+        <section id="keywords" aria-labelledby="keywords-heading">
+          <h2 id="keywords-heading">Must-know Keywords</h2>
+          <p class="en">Learn the English term. The Chinese line is the lecture’s point in plain words.</p>
+          <p class="zh">關鍵詞用英文。中文用來對上投影片的意思。</p>
+          <ul>
+            <li>
+              <strong>Heuristic h(n)</strong> — estimated cost of the cheapest path from n to a goal. Expand the smallest estimate. If n is a goal, h(n) = 0.
+              <span class="zh">從 n 到一個目標狀態的最便宜路徑的估計代價。擴展估計值最小的節點。若 n 已是目標，h(n) = 0。</span>
+            </li>
+            <li>
+              <strong>Best-first search</strong> — the only informed method in the first half. The queue is ordered by goodness, an evaluation f(n). The order changes the size of the tree. f is not omniscient.
+              <span class="zh">前半段唯一的 informed 方法。Queue 按好壞排列，好壞由評估函數 f(n) 計算。擴展順序會改變樹的大小。f 不是全能的。</span>
+            </li>
+            <li>
+              <strong>Greedy search</strong> — f(n) = h(n). Expand the node expected to be closest to the goal. Ideally good, practically poor. Like DFS: not optimal, incomplete. The lecture’s conclusion is POOR.
+              <span class="zh">f(n) = h(n)。擴展預期最靠近目標的節點。理想上好，實務上差。類似 DFS：不最優、不完整。講義的結論是 POOR。</span>
+            </li>
+            <li>
+              <strong>A*</strong> — f(n) = g(n) + h(n), the estimated cost of the cheapest solution through n. It combines uniform-cost search and greedy search. The best-known best-first search.
+              <span class="zh">f(n) = g(n) + h(n)，即經過 n 的最便宜解的估計代價。它結合 UCS 與 greedy。最著名的 best-first search。</span>
+            </li>
+            <li>
+              <strong>Admissible</strong> — h(n) never overestimates the cost from n to the goal (永不高估由 n 到目標的成本). Underestimating is allowed. A* optimality is assured only then.
+              <span class="zh">h(n) 永不高估由 n 到目標的成本。低估可以。只有這時，A* 的最優性才有保證。</span>
+            </li>
+            <li>
+              <strong>hSLD</strong> — straight-line distance, the example of h(n). Initial state Arad, goal Bucharest. Problem-specific, and supplied by the user. A straight line is the shortest distance between two places, so this h does not overestimate.
+              <span class="zh">直線距離，h(n) 的例子。初始狀態是 Arad，目標是 Bucharest。依問題而定，而且只由使用者提供。直線是兩地之間的最短距離，所以這個 h 不會高估。</span>
+            </li>
+            <li>
+              <strong>Manhattan distance</strong> — h2, also called city-block distance. Sum of horizontal and vertical distances of the tiles from their goal squares. The example sums to 18. The true cost is 26.
+              <span class="zh">h2，也叫 city block distance。各牌到目標格的水平距離與垂直距離之和。例子加總是 18。真實代價是 26。</span>
+            </li>
+            <li>
+              <strong>Domination</strong> — h2 dominates h1 if, for every node n, h2(n) ≥ h1(n). The example is 18 ≥ 8. It must still not overestimate. Then b*(h2) &lt; b*(h1), so h2 is better.
+              <span class="zh">若對每個節點 n 都有 h2(n) ≥ h1(n)，則 h2 dominates h1。例子是 18 ≥ 8。它仍然不能高估。此時 b*(h2) &lt; b*(h1)，所以 h2 較好。</span>
+            </li>
+            <li>
+              <strong>Effective branching factor b*</strong> — the quality of a heuristic. N is the number of nodes A* expands, d is the solution depth, and N = 1 + b* + (b*)<sup>2</sup> + … + (b*)<sup>d</sup>. As b* tends to 1, the tree tends to its smallest size.
+              <span class="zh">一個 heuristic 的品質。N 是 A* 擴展的節點總數，d 是解的深度，N = 1 + b* + (b*)<sup>2</sup> + … + (b*)<sup>d</sup>。b* 趨近 1 時，樹趨近最小。</span>
+            </li>
+            <li>
+              <strong>IDA*</strong> — iterative deepening plus A*. The cutoff is the f-cost g+h, not depth d and not path cost p. The next cutoff is the smallest f-cost of any node that exceeded the previous cutoff. Complete and optimal because it is A*. It exists to reduce memory.
+              <span class="zh">迭代加深加上 A*。截止用的是 f 代價 g+h，不是深度 d，也不是路徑代價 p。下一輪的截止值是上一輪超過截止的節點裡最小的 f。完整且最優，因為它就是 A*。它用來減輕記憶體壓力。</span>
+            </li>
+            <li>
+              <strong>Relaxed problem</strong> — fewer restrictions on the operators. The cost of an exact solution of that easier problem is often a good heuristic for the original problem.
+              <span class="zh">算子上的限制較少。這個較易問題的精確解代價，常常是原問題的一個好 heuristic。</span>
+            </li>
+            <li>
+              <strong>Hill-climbing</strong> — a loop. Generate the neighbors, score them, move to the best, uphill. No tree. A node stores the state and its evaluation only. Ties are broken at random. Also called greedy local search.
+              <span class="zh">一個迴圈。生成鄰居、給它們評分、走到最好的那個、往上坡。不留樹。一個節點只存狀態和它的評估值。平手就隨機選。也叫 greedy local search。</span>
+            </li>
+            <li>
+              <strong>Local maximum / ridge / plateau</strong> — a lower peak, where the search stops short of a satisfactory solution; a ridge (山脊), where the search oscillates from side to side; a plateau (平原) or shoulder, where the evaluation is flat and no progress is possible.
+              <span class="zh">較低的峰，搜尋停在一個遠不能滿意的解；山脊，搜尋左右來回、幾乎沒有進展；平原或 shoulder，評估值是平的，無法前進。</span>
+            </li>
+            <li>
+              <strong>RRHC</strong> — random-restart hill-climbing. A series of hill-climbs from random initial states. The best result is saved. Optimality is not ensured. The aim is a reasonably good solution. The failures above are blamed on a poor initial state.
+              <span class="zh">隨機重啟的 hill-climbing。從隨機初始狀態做一連串 hill-climbing，留下最好的結果。不保證最優。目標是一個還算好的解。上面那些失敗被歸咎於不好的初始狀態。</span>
+            </li>
+            <li>
+              <strong>Local beam search</strong> — k states at once, each with m successors, so m·k candidates. Stop if any is a goal; otherwise keep the k best of the combined list. The k searches collaborate. Stochastic beam search picks k of them at random.
+              <span class="zh">同時有 k 個狀態，每個生出 m 個後繼，共 m·k 個候選。任何一個是目標就停；否則從合併後的清單留下最好的 k 個。這 k 條搜尋是合作的。Stochastic beam search 則隨機挑 k 個。</span>
+            </li>
+            <li>
+              <strong>Genetic algorithm</strong> — a variant of stochastic beam search. An offspring (後代) is made by combining two parents, not by editing one state. A population is k individuals (個體), each a string. Operators are cross-over and mutation (突變).
+              <span class="zh">Stochastic beam search 的變體。一個後代由兩個 parent 組合而成，不是修改單一狀態。一個 population 是 k 個個體，每個是一條字串。算子是 cross-over 和突變。</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="ppt" aria-labelledby="ppt-heading">
+          <h2 id="ppt-heading">PPT對照 Walkthrough</h2>
+          <p class="en">
+            Fifteen topic groups, in lecture order. Each card restates the slides. Read the English bullets as the exam wording. Use the Chinese line to check the point.
+          </p>
+          <p class="zh">十五張主題卡，按講義順序。英文是考試用語，中文用來確認你看懂。本頁不提供 PPT 下載。</p>
+
+          <article class="ppt-card">
+            <h3>Why informed search <span class="zh">樹太大，所以用問題本身的資訊</span></h3>
+            <div class="en">
+              <ul>
+                <li>Uninformed searches are easy to implement. They are very inefficient in many situations, because the search tree is huge in time and in space.</li>
+                <li>Informed search uses problem-specific information to reduce that tree to a smaller one, and so to deal with the time and space cost.</li>
+                <li>Both kinds of search give similar results on the two properties that matter here: completeness and optimality.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Uninformed search 容易實現。在很多情況下非常沒有效率，因為搜尋樹在時間和空間上都很大。Informed search 用問題本身的資訊把樹縮小，以此處理時間和空間的負擔。兩種搜尋在這裡要的兩項結果上是類似的：完整性與最優性。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Similar results” means the same two criteria, not “every informed search is optimal.” Greedy search is informed and the lecture calls it POOR.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Best-first search and f(n) <span class="zh">看起來最好，不一定真的最好</span></h3>
+            <div class="en">
+              <ul>
+                <li>The lecture says informed search, in this part, uses only best-first search.</li>
+                <li>Inside the queue, nodes are arranged by their goodness. Goodness is an evaluation function f(n). The order of expansion decides the size of the tree: a better order means less space and a faster search.</li>
+                <li>The slide’s sketch sets f(H) = 20 and shows the queue {H, I, E, C} becoming {I, H, …}. The other f values are not printed as text, so this page does not invent them.</li>
+                <li>That order does not guarantee that the node expanded next is really the best. It only appears to be the best, because f(n) is not omniscient (全能).</li>
+                <li>One example of f is the path cost. When f(n) = g(n), the search is uniform-cost search. It does not direct the search toward the goal.</li>
+                <li>A heuristic h(n) is required: the estimated cost of the cheapest path from n to a goal. Expanding the node closest to the goal means expanding the least estimated cost. If n is a goal, h(n) = 0.</li>
+                <li>When f(n) = h(n), the search is greedy (貪心). It tries to expand the node expected to be closest to the goal, because that node is likely to lead to a solution quickly.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              講義說，這一段的 informed search 只用 best-first search。Queue 裡的節點按好壞排列。好壞由評估函數 f(n) 計算。擴展的順序決定樹的大小：順序好，空間就少、搜尋就快。投影片的草圖把 f(H) 設為 20，queue 從 {H, I, E, C} 變成 {I, H, …}。其他的 f 值沒有以文字印出，所以這裡不編造。這個順序不保證下一個擴展的節點真的最好。它只是看起來最好，因為 f(n) 不是全能的。f 的一個例子是路徑代價。f(n) = g(n) 時，搜尋變成 uniform-cost search，而且它不把搜尋引向目標。還需要 heuristic h(n)：從 n 到目標的最便宜路徑的估計代價。擴展最靠近目標的節點，就是擴展估計代價最小的節點。若 n 是目標，h(n) = 0。f(n) = h(n) 時叫做 greedy（貪心）search。它試著擴展預期最靠近目標的節點，因為那個節點很可能很快導向一個解。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Appears best” is the lecture’s correction to “the smallest f is guaranteed best.” f = g is UCS. f = h is greedy. Neither formula is A* yet.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>hSLD, Arad to Bucharest <span class="zh">直線距離由使用者提供</span></h3>
+            <div class="en">
+              <ul>
+                <li>The example of h(n) is hSLD, straight-line distance.</li>
+                <li>The initial state is Arad. The goal is Bucharest.</li>
+                <li>hSLD is problem-specific, and it comes from the user only.</li>
+                <li>The map and the per-city distances are a figure. The text extract does not list the cities in between, so this page does not invent a route.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              h(n) 的例子是 hSLD，直線距離。初始狀態是 Arad。目標是 Bucharest。hSLD 依問題而定，而且只由使用者提供。地圖和各城的距離是圖。文字稿沒有列出中間的城市，所以這裡不編造一條路線。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> A choice that names Sibiu, Rimnicu Vilcea, or Fagaras is using a textbook trace this extract does not contain. The lecture’s written points are Arad, Bucharest, and “from the user only.”</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Greedy search is poor in practice <span class="zh">像 DFS，結論是 POOR</span></h3>
+            <div class="en">
+              <ul>
+                <li>When f(n) = h(n), greedy search is good ideally and poor practically. We cannot be sure the heuristic is a correct estimate. Depending on h(n) alone is dangerous.</li>
+                <li>The analysis says it is similar to depth-first search.</li>
+                <li>It is not optimal. Just the closest goal is found.</li>
+                <li>It is incomplete. Repeated states may happen, and then the solution is never found.</li>
+                <li>Time and space depend on the quality of h.</li>
+                <li>The conclusion is one word: POOR.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              f(n) = h(n) 時，greedy search 理想上好、實務上差。我們無法確定 heuristic 的估計是對的。只依賴 h(n) 是危險的。分析說它類似 depth-first search。它不最優：找到的只是看起來最近的目標。它不完整：可能出現重複狀態，於是解永遠找不到。時間和空間取決於 h 的品質。結論是一個詞：POOR。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “The closest goal” on this slide is not “the cheapest path.” Closest is what h claims. Cheapest is g. Repeated states are the lecture’s reason greedy search can fail to find any solution.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>A* combines the two <span class="zh">已經走過的加上還要走的</span></h3>
+            <div class="en">
+              <ul>
+                <li>A* is the most well-known best-first search. It evaluates a node by combining the path cost g(n) and the heuristic h(n): f(n) = g(n) + h(n).</li>
+                <li>g(n) is the cheapest known path. h(n) is the cheapest estimated path. The slide’s bracket is [evaluated so far + estimated future].</li>
+                <li>f(n) is the estimated cost of the cheapest solution through n.</li>
+                <li>A* minimizes that total by combining uniform-cost search and greedy search.</li>
+                <li>The uniform-cost piece is called optimal and complete. It minimizes the cost so far, g(n), and it can be very inefficient.</li>
+                <li>The analysis says A* is complete and optimal, and that its time and space are reasonable.</li>
+                <li>Optimality can be assured only when h(n) is admissible.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              A* 是最著名的 best-first search。它用路徑代價 g(n) 和 heuristic h(n) 一起評估節點：f(n) = g(n) + h(n)。g(n) 是已知最便宜的路徑。h(n) 是最便宜的估計路徑。投影片的括號是［至今已評估的 + 未來的估計］。f(n) 是經過 n 的最便宜解的估計代價。A* 把 uniform-cost search 和 greedy search 合在一起，來把這個總代價壓低。其中 UCS 那一塊被稱為最優且完整。它最小化至今的代價 g(n)，而且可以非常沒有效率。分析說 A* 完整且最優，時間和空間也合理。最優性只有在 h(n) 是 admissible 時才有保證。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Do not collapse the two sentences. “A* is complete and optimal” and “only when h is admissible” are both on the analysis slide. Chapter 3’s extra conditions on uniform-cost search (path cost does not decrease with depth; negative costs are unsuitable) are not cancelled by this chapter’s shorter wording.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Admissible means never overestimate <span class="zh">可以低估，直線不會高估</span></h3>
+            <div class="en">
+              <ul>
+                <li>h(n) is admissible when it never overestimates the cost of reaching the goal from n. The slide’s own gloss is 永不高估由 n 到目標的成本.</li>
+                <li>Underestimating is allowed. The slide asks why, and then asks whether hSLD overestimates.</li>
+                <li>The answer it writes next is the definition it wants: straight-line distance is the shortest distance between two places. A real road cannot be shorter than that line, so hSLD does not overestimate.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              h(n) 在永不高估「由 n 到目標的成本」時是 admissible。投影片自己的註解就是這句。低估是允許的。投影片先問為什麼可以低估，再問 hSLD 會不會高估。它接著寫下要的定義：直線距離是兩地之間的最短距離。真正的路不可能比那條線更短，所以 hSLD 不會高估。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “A larger number is a better heuristic” is a later slide, and it still carries “as long as it does not overestimate.” An h that is above the true cost is not admissible, even if it looks informative.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Memory, then IDA* <span class="zh">用 f 做截止，不是用深度</span></h3>
+            <div class="en">
+              <ul>
+                <li>Memory is a second issue, beside time, and it is even more important. If there is not enough memory, a solution cannot be found. A solution can still be found when all that is needed is a long time.</li>
+                <li>IDA* is iterative deepening plus A*. Iterative deepening is what reduces the memory constraint.</li>
+                <li>IDA* is complete and optimal because it is indeed A*.</li>
+                <li>The cutoff is the f-cost, g+h, rather than a depth d or a path cost p.</li>
+                <li>The cutoff value for the next iteration is the smallest f-cost of any node that exceeded the cutoff on the previous iteration. The slide contrasts Cost &lt; f with Cost ≥ f.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              記憶體是時間之外的另一個問題，而且更重要。記憶體不夠，解就找不到。若只是需要很長的時間，解仍然找得到。IDA* 是迭代加深加上 A*。減輕記憶體限制的是迭代加深那一半。IDA* 完整且最優，因為它確實就是 A*。截止用的是 f 代價 g+h，而不是深度 d 或路徑代價 p。下一輪的截止值，是上一輪超過截止的任何節點裡最小的那個 f。投影片把 Cost &lt; f 和 Cost ≥ f 對著寫。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Depth d is IDS, from Chapter 3. Path cost p is iterative lengthening. f-cost is IDA*. Mixing the three cutoffs is the question.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>h1 and h2 on the 8-puzzle <span class="zh">8、18，真實代價 26</span></h3>
+            <div class="en">
+              <ul>
+                <li>Two heuristics are used on the 8-puzzle, both to cut the tree down.</li>
+                <li>h1 is the number of misplaced (incorrect) tiles. The lecture says h1 is admissible because, in the example, h1 = 8 is the (impossibly) least number of steps to the goal, and that number never overestimates.</li>
+                <li>h2 is the sum of the distances of the tiles from their goal positions. That distance is city-block distance, or Manhattan distance, because it counts horizontally and vertically.</li>
+                <li>h2 is also admissible. The example is h2 = 3+1+2+2+2+3+3+2 = 18. The true cost is 26.</li>
+                <li>The slide then asks which is better, h1 = 8 or h2 = 18, and says the answer needs a measure of quality.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              八碼用兩個 heuristic，都是為了把搜尋樹切小。h1 是放錯位置的牌數。講義說 h1 是 admissible，因為在這個例子裡 h1 = 8 是到達目標的（不可能再少的）最少步數，而這個數字永不高估。h2 是各牌離目標位置的距離之和。這個距離叫 city block distance 或 Manhattan distance，因為它分別數水平和垂直。h2 也是 admissible。例子是 h2 = 3+1+2+2+2+3+3+2 = 18。真實代價是 26。投影片接著問哪一個較好，h1 = 8 還是 h2 = 18，並說要先有一個品質的量度。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> 8, 18, and 26 are three different jobs. h1, h2, and the true cost. 18 is greater than 8 and still admissible, because admissibility compares h with 26, not with the other heuristic.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>b* and domination <span class="zh">較高，但仍然不高估</span></h3>
+            <div class="en">
+              <ul>
+                <li>Quality is the effective branching factor b*. Let N be the total number of nodes expanded by A*, and let d be the solution depth. b* is the average branching factor of that tree: N = 1 + b* + (b*)<sup>2</sup> + … + (b*)<sup>d</sup>.</li>
+                <li>If b* tends to 1, N tends to its smallest value, and the tree is minimized.</li>
+                <li>A later slide draws tree sizes for h1 and for h2. Those numbers are a figure, so they are not copied here.</li>
+                <li>h2 is better than h1 because b*(h2) &lt; b*(h1).</li>
+                <li>h2 dominates h1 if, for any node n, h2(n) ≥ h1(n). The example is 18 ≥ 8. h2 still does not overestimate.</li>
+                <li>Conclusion: always use a heuristic with higher values, as long as it does not overestimate.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              品質用有效分支因子 b* 表示。設 N 為 A* 擴展的節點總數，d 為解的深度。b* 是那棵樹的平均分支因子：N = 1 + b* + (b*)<sup>2</sup> + … + (b*)<sup>d</sup>。若 b* 趨近 1，N 趨近最小，樹就被縮到最小。後面有一頁畫了 h1 和 h2 的樹大小。那些數字是圖，所以這裡不抄。h2 比 h1 好，因為 b*(h2) &lt; b*(h1)。若對任何節點 n 都有 h2(n) ≥ h1(n)，就說 h2 dominates h1。例子是 18 ≥ 8。h2 仍然沒有高估。結論：永遠用數值較高的 heuristic，只要它不高估。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Domination is ≥ for every node, not “h2 is sometimes larger.” The permission to prefer the larger value stops at the true cost. A figure’s missing cells are not something to memorize as invented numbers.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Relaxed problems, the max, and a subproblem <span class="zh">限制變少，或只解一部分</span></h3>
+            <div class="en">
+              <ul>
+                <li>A relaxed problem has fewer restrictions on the operators. Often, the cost of an exact solution of the relaxed problem is a good heuristic for the original problem.</li>
+                <li>Original 8-puzzle rule: a tile can move from square A to square B if A is horizontally or vertically adjacent to B, and B is blank.</li>
+                <li>Three relaxations. (1) Move from A to B if A is adjacent to B, horizontally or vertically. (2) Move from A to B if B is blank. (3) Move from A to B, with neither restriction.</li>
+                <li>The lecture prints h2, the sum of distances, on these slides. It then says there are three heuristics. It does not write the sentence “relaxation 3 is h1.” What it does say is that the exact cost of a relaxed problem is a good heuristic, and that h1, already defined, counts misplaced tiles and never overestimates.</li>
+                <li>Usually the easiest heuristic should be chosen. Do not waste too much computation on h(n).</li>
+                <li>If none of h1, …, hm is clearly best, set h(n) = max(h1(n), …, hm(n)). Let the program decide at run time.</li>
+                <li>An admissible h can also come from a subproblem. Get only 4 tiles into their positions. The cost of the optimal solution of that subproblem is a lower bound, and that lower bound is a heuristic value.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Relaxed problem 是算子限制較少的問題。這個較易問題的精確解代價，常常是原問題的好 heuristic。八碼的原規則：牌可以從格 A 走到格 B，若 A 在水平或垂直方向與 B 相鄰，而且 B 是空的。三種放寬。(1) 只要 A 與 B 在水平或垂直方向相鄰，就可以從 A 走到 B。(2) 只要 B 是空的，就可以從 A 走到 B。(3) 可以從 A 走到 B，兩條限制都不要。講義在這幾頁重複印出 h2，也就是距離之和。它接著說先前有三個 heuristic。它沒有寫下「第三種放寬就是 h1」這一句。它確實說的是：放寬後的精確解代價是好的 heuristic，而已經定義過的 h1 是放錯的牌數，並且永不高估。通常應該選最容易算的那個。不要在 h(n) 上浪費太多計算。若 h1 到 hm 之中沒有明顯最好的，就設 h(n) = max(h1(n), …, hm(n))，讓程式在執行時決定。Admissible 的 h 也可以來自子問題：只把 4 塊牌放回位置。這個子問題的最優解代價是一個下界，而下界就是一個 heuristic 值。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The original rule has both restrictions. A relaxed problem removes at least one. Adding a restriction is the opposite move, and its cost can sit above the true cost. The combination rule on the slide is max, not sum. The subproblem size on the slide is 4 tiles, not “half the board” as a vague phrase.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Local search keeps a state, not a path <span class="zh">八皇后要的是最終配置</span></h3>
+            <div class="en">
+              <ul>
+                <li>So far the solution has been a path from the initial state to a goal state.</li>
+                <li>In many problems the solution is not that path. The example is 8-queens. The solution is the final configuration, not the order in which queens were added or moved.</li>
+                <li>The search space is drawn as a landscape with two axes. Location is the state, a vector. Elevation is the objective function: height, or fitness.</li>
+                <li>Local search operates on a single current state, rather than a tree of paths. It generally moves only to neighbors. The path is not retained. Only the current state is kept, so the method is not systematic.</li>
+                <li>Two advantages. Memory is small: a constant amount, for the current state and some information. It can find reasonable solutions in large or infinite, including continuous, state spaces, where a systematic algorithm is unsuitable.</li>
+                <li>It also suits optimization problems in operations research: find the best state according to an objective function.</li>
+                <li>A complete local search would always find a goal if one exists. Most local search methods are incomplete. An optimal algorithm would always find a global maximum or minimum. No local search method is optimal. Theoretically, POOR. Practically, they work well, or at least reasonably.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              到這裡為止，解都是從初始狀態到目標狀態的一條路徑。很多問題的解卻不是那條路徑。例子是八皇后。解是最終的配置，不是皇后被放入或被移動的順序。搜尋空間被畫成有兩軸的地形。位置是狀態，一個向量。高度是目標函數：height 或 fitness。Local search 只操作一個當前狀態，而不是一棵多條路徑的樹。它通常只走到鄰居。路徑不保留。只留下當前狀態，所以這個方法不是系統性的。兩個優點。記憶體很少：常數大小，只放當前狀態和一些資訊。它能在很大或無限（包括連續）的狀態空間裡找到還算合理的解，而系統性演算法在那裡不適用。它也適合作業研究裡的最佳化問題：依一個目標函數找出最好的狀態。一個完整的 local search 會在目標存在時一定找到它。大多數 local search 不完整。一個最優演算法會一定找到全域最大或最小。沒有一種 local search 是最優的。理論上 POOR。實務上它們表現好，或至少合理。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Chapter 3’s 8-queens path cost was 0, which already said the path was not being priced. This chapter says the stronger thing: the path is not the solution. “Not systematic” is a consequence of throwing the path away, not a synonym for “incomplete.” The completeness and optimality sentences are separate, and both are negative.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Hill-climbing and three failures <span class="zh">局部峰、山脊、平原</span></h3>
+            <div class="en">
+              <ul>
+                <li>Hill-climbing is a loop. From the current state, generate the successors, the neighbors. Evaluate each. Replace the current state by the best neighbor. Repeat, always in the direction of increasing value: uphill.</li>
+                <li>No search tree is maintained. The node needs only the state and its evaluation, an objective value, a real number.</li>
+                <li>The slide asks “how many neighbors?” and does not answer. This page does not invent a number.</li>
+                <li>If several neighbors tie for best, the algorithm selects among them at random.</li>
+                <li>It is also called greedy local search: it grabs a good neighbor without thinking about where to go next.</li>
+                <li>Local maxima are peaks lower than the highest peak in the state space. The algorithm stops even though the solution is far from satisfactory.</li>
+                <li>A ridge (山脊): the grid of states lies on a ridge that rises from left to right. Unless some operator moves directly along the top, the search oscillates from side to side and makes little progress.</li>
+                <li>A plateau (平原), or a shoulder: a region where the evaluation is flat. Progress is impossible. Hill-climbing may be unable to find a way off.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Hill-climbing 是一個迴圈。從當前狀態生成後繼，也就是鄰居。逐一評估。用最好的鄰居換掉當前狀態。一直往評估值增加的方向走，也就是上坡。不維護搜尋樹。節點只需要狀態和它的評估值，一個目標函數的實數。投影片問「有多少個鄰居？」但沒有回答。這裡不編造一個數字。若好幾個鄰居並列最好，演算法就在其中隨機選。它也叫 greedy local search：它抓住一個好的鄰居，而不想下一步要去哪。Local maxima 是比狀態空間裡最高峰更低的峰。演算法會停下來，即使這個解遠不能滿意。Ridge（山脊）：狀態的格子疊在一條由左向右升高的山脊上。除非有算子直接沿著脊頂走，否則搜尋會左右來回，幾乎沒有進展。Plateau（平原）或 shoulder：評估函數是平的一塊區域。不可能有進展。Hill-climbing 可能找不到離開的路。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Three names, three pictures. A lower peak is a local maximum. Side-to-side motion on a rising ridge is a ridge. A flat evaluation is a plateau or a shoulder. “Greedy” here is greedy local search, which is not the earlier greedy best-first search that sets f(n) = h(n) on a queue.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Random-restart hill-climbing <span class="zh">換一個隨機起點</span></h3>
+            <div class="en">
+              <ul>
+                <li>The lecture’s reason for the three failures is a poor initial state.</li>
+                <li>Random-restart hill-climbing runs a series of hill-climbing searches from randomly generated initial states, and saves the best result found.</li>
+                <li>A fixed number of restarts can be used. Alternatively, continue until the saved best has not improved for a certain number of iterations.</li>
+                <li>Optimality cannot be ensured. What is offered is a reasonably good solution.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              講義把那三種失敗歸咎於不好的初始狀態。Random-restart hill-climbing 從隨機生成的初始狀態做一連串 hill-climbing，並把找到的最好結果存下來。可以用固定的次數。也可以一直做，直到存下來的最佳結果連續若干輪都沒有再變好。最優性不能保證。它提供的是一個還算好的解。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> RRHC does not repair the move rule inside one climb. It changes the start, and it keeps the best. “Optimal because we restarted” contradicts the slide’s last line.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Local beam search <span class="zh">k 個狀態一起選，不是各搜各的</span></h3>
+            <div class="en">
+              <ul>
+                <li>Keeping one current state is not enough.</li>
+                <li>Local beam search keeps k current states at once. All k are generated at random at the start.</li>
+                <li>At each step, every one of the k states generates its successors. If each produces m successors, the combined list has m·k states.</li>
+                <li>If any one of them is a goal, stop. Otherwise select the k best successors from that complete list, and repeat.</li>
+                <li>This is different from random-restart hill-climbing, which runs k independent searches. Beam search collaborates: the k best are chosen from the successors generated together by all k states.</li>
+                <li>Stochastic beam search chooses k successors at random, rather than the k best.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              只留一個當前狀態是不夠的。Local beam search 同時留 k 個當前狀態。一開始 k 個都是隨機生成的。每一步，k 個狀態各自生成後繼。若每個生出 m 個，合併後的清單有 m·k 個狀態。其中任何一個是目標就停。否則從那份完整清單選出最好的 k 個後繼，再重複。這和 random-restart hill-climbing 不同。RRHC 是 k 次各自獨立的搜尋。Beam search 是合作：最好的 k 個，是從 k 個狀態一起生出的後繼裡選的。Stochastic beam search 隨機選 k 個後繼，而不是最好的 k 個。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The halt test is “any successor is a goal,” and it is checked before the selection of the k best. Stochastic beam search is the random selection. It is not a new name for random-restart.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Genetic algorithms <span class="zh">兩個 parent，一個 offspring</span></h3>
+            <div class="en">
+              <ul>
+                <li>A genetic algorithm is a variant of stochastic beam search. Successor states are generated by combining two parent states, rather than by modifying a single state. A successor is an offspring (後代).</li>
+                <li>It starts by making a population: k randomly generated states, called individuals (個體).</li>
+                <li>Each individual is a string over a finite alphabet, for example binary, or the digits 1 to 8.</li>
+                <li>The algorithm randomly chooses k parents. A parent may be chosen more than once. Those parents produce the next generation of k individuals.</li>
+                <li>Population k plus next generation k is 2k. The k individuals that become the next population are chosen from those 2k, by probabilities based on fitness (goodness).</li>
+                <li>Cross-over combines two parent strings at random. The cross-over point is a position chosen at random in the string. Mutation (突變) modifies the state at random, with a small independent probability.</li>
+                <li>Efficiency and effectiveness depend on the state representation, and on the particular algorithms used for the operators.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Genetic algorithm 是 stochastic beam search 的變體。後繼狀態由兩個 parent 狀態組合而成，不是修改單一狀態。一個後繼叫做 offspring（後代）。它先做一個 population：k 個隨機生成的狀態，稱為個體。每個個體是有限字母表上的一條字串，例如二進位，或數字 1 到 8。演算法隨機選 k 個 parent。同一個 parent 可以入選超過一次。這些 parent 生出下一代的 k 個個體。Population 的 k 加上下一代的 k 是 2k。成為下一個 population 的那 k 個，是依 fitness（好壞）的機率從這 2k 個裡選出的。Cross-over 隨機組合兩條 parent 字串。交叉點是字串上隨機選的一個位置。Mutation（突變）以一個很小的獨立機率隨機修改狀態。效率和效果取決於狀態怎麼表示，也取決於這些算子實際用哪一種演算法。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The lecture’s chain is specific: stochastic beam search, then two parents, then a string, then cross-over and mutation. “GA is A* on a population” is not this slide. Selection uses probabilities over fitness; the slide also calls the chosen ones the k best. Keep both phrases. A parent repeating is allowed.</p>
+          </article>
+        </section>
+
+        <section id="examples" aria-labelledby="examples-heading">
+          <h2 id="examples-heading">Worked Mini-Examples</h2>
+          <p class="en">Three short problems in the lecture’s terms. Use the slide’s numbers. Do not fill a route, or a table of N, that this extract does not contain.</p>
+          <p class="zh">三個小例子都用講義的數字。文字稿裡沒有的路線和 N 的表格，不要拿來填空。</p>
+
+          <article class="card">
+            <h3>1. Set f three ways, then say why hSLD is admissible</h3>
+            <div class="en">
+              <p>The start is Arad. The goal is Bucharest. hSLD is given by the user for this problem only. The cities along the way are not in the text.</p>
+              <ul>
+                <li><strong>f(n) = g(n).</strong> Uniform-cost search. The next node is the one with the cheapest path so far. Nothing in f points at Bucharest. This chapter calls that search optimal and complete, and very inefficient. Chapter 3 still requires a non-decreasing path cost and forbids a negative step cost.</li>
+                <li><strong>f(n) = h(n).</strong> Greedy search. The next node is the one whose straight-line estimate looks smallest. A goal would have h = 0. This is good only if the estimate is right. The lecture will not promise that, so the practical verdict is poor, and the later analysis says: like DFS, not optimal, incomplete when states repeat, time and space depend on h.</li>
+                <li><strong>f(n) = g(n) + h(n).</strong> A*. The number is “cost already paid, plus estimated cost still to pay,” the estimated cost of the cheapest solution that passes through n. Optimality is assured only when h never overestimates.</li>
+                <li><strong>Why hSLD may be used inside that sum.</strong> Straight-line distance is the shortest distance between two places. The road from the current city to Bucharest is at least that long. hSLD can be smaller than the true remaining cost. It is not larger. That is the lecture’s reason it does not overestimate.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              起點是 Arad，目標是 Bucharest。hSLD 由使用者依這個問題提供。沿途的城市不在文字稿裡。f(n) = g(n) 是 UCS。下一個節點是至今路徑最便宜的那個。f 裡沒有任何東西指向 Bucharest。本章稱這種搜尋最優且完整，而且非常沒有效率。Ch3 仍然要求路徑代價不下降，並禁止負的步代價。f(n) = h(n) 是 greedy。下一個節點是直線估計看起來最小的那個。目標的 h 會是 0。只有估計正確時這才好。講義不保證估計正確，所以實務評價是差的。後面的分析說：像 DFS、不最優、狀態重複時不完整、時間和空間看 h 的品質。f(n) = g(n) + h(n) 是 A*。這個數字是「已經付出的代價，加上估計還要付的代價」，也就是經過 n 的最便宜解的估計。只有 h 永不高估時，最優性才有保證。hSLD 可以用在這個和裡，是因為直線距離是兩地之間的最短距離。從當前城市到 Bucharest 的路至少有那麼長。hSLD 可以小於真實的剩餘代價，不會更大。這就是講義說它不高估的理由。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Name the algorithm from the formula the stem writes. A stem that says “the estimate may be wrong, and repeated states can hide the solution” is asking for greedy, not for A*.</p>
+          </article>
+
+          <article class="card">
+            <h3>2. The 8-puzzle numbers, then a heuristic you are allowed to invent</h3>
+            <div class="en">
+              <ul>
+                <li><strong>Read the three numbers first.</strong> h1 = 8 misplaced tiles, called the (impossibly) least number of steps, and admissible because it never overestimates. h2 = 18, from 3+1+2+2+2+3+3+2, counting each tile’s horizontal plus vertical distance. True cost = 26. Both 8 and 18 sit under 26, so both are admissible on this example. 18 ≥ 8 is the domination example, for this one node. The definition still requires the inequality at every node.</li>
+                <li><strong>Which is better.</strong> Not “the one closer to 8.” Better means a smaller effective branching factor. N = 1 + b* + (b*)<sup>2</sup> + … + (b*)<sup>d</sup>, and a b* nearer 1 means a smaller tree. The lecture’s comparison is b*(h2) &lt; b*(h1). The table of N at each depth is a figure.</li>
+                <li><strong>A legal way to get a new h.</strong> Drop a restriction. The original move needs adjacency and a blank destination. Three easier rules are on the slide: adjacent only, blank only, or neither. The exact cost of solving an easier rule is the heuristic the lecture wants. Prefer one that is cheap to compute. If several admissible heuristics are on the table and none is clearly best, take the max at run time, which is also how you keep the higher value without crossing into an overestimate. Separately, solve the subproblem of 4 tiles and use that optimal cost as a lower bound.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              先讀三個數字。h1 = 8，放錯的牌數，講義稱為（不可能再少的）最少步數，因為永不高估所以 admissible。h2 = 18，來自 3+1+2+2+2+3+3+2，每塊牌的水平距離加垂直距離。真實代價 = 26。8 和 18 都在 26 之下，所以在這個例子裡兩個都 admissible。18 ≥ 8 是這一頁的 domination 例子，針對這個節點。定義仍然要求每個節點都滿足這個不等式。哪一個較好，不是「比較接近 8 的那個」。較好是指有效分支因子較小。N = 1 + b* + (b*)<sup>2</sup> + … + (b*)<sup>d</sup>，b* 越接近 1，樹越小。講義的比較是 b*(h2) &lt; b*(h1)。每個深度的 N 表是圖。造一個新的 h 的合法做法是拿掉限制。原來的走法同時要求相鄰和目標格是空的。投影片上的三條較易規則是：只要求相鄰、只要求是空格、或兩者都不要。解出較易規則的精確代價，就是講義要的 heuristic。優先選計算便宜的。若桌上有好幾個 admissible heuristic，又沒有明顯最好的，就在執行時取最大，這同時保住較高的值，又不會跨進高估。另外，解「只放好 4 塊牌」這個子問題，用它的最優代價當下界。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> If a choice says h2 overestimates because 18 &gt; 8, it is comparing the two heuristics with each other. The admissibility comparison is with 26.</p>
+          </article>
+
+          <article class="card">
+            <h3>3. Name the failure, then name the method that answers it</h3>
+            <div class="en">
+              <ul>
+                <li><strong>“The value went up at every move, and now every neighbor is worse. The highest peak in the space is somewhere else.”</strong> Local maximum. Hill-climbing stops. The solution can be far from satisfactory. This is greedy local search: it took a good neighbor and did not look further.</li>
+                <li><strong>“The search steps left, then right, then left, along a ridge that is actually rising.”</strong> Ridge (山脊). Progress needs an operator that walks along the top. The lecture does not claim the usual grid moves are that operator.</li>
+                <li><strong>“Every neighbor has the same evaluation.”</strong> Plateau (平原) or shoulder. The function is flat, so the uphill rule has nowhere to go.</li>
+                <li><strong>“The start was unlucky. Run the same climb from new random states, keep the best, stop after a fixed number or after the best stops improving.”</strong> Random-restart hill-climbing. A reasonably good solution, not a guaranteed optimum.</li>
+                <li><strong>“Keep k states. Pool their m·k successors. Stop if any is the goal. Otherwise continue from the k best of that pool.”</strong> Local beam search. The k lines share one selection. That is the difference from k independent restarts.</li>
+                <li><strong>“From the same pool, pick k successors at random.”</strong> Stochastic beam search.</li>
+                <li><strong>“Represent a state as a string. Build the next state from two parents, at a random cut, and sometimes flip a symbol. From k + k = 2k strings, choose the next k by fitness.”</strong> A genetic algorithm. A parent may be drawn more than once. The lecture calls it a variant of stochastic beam search.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              「每一步評估值都在上升，現在每個鄰居都更差，而狀態空間裡的最高峰在別處。」這是 local maximum。Hill-climbing 會停。解可以遠不能滿意。這就是 greedy local search：它拿了一個好鄰居，沒有再看更遠。「搜尋向左、向右、再向左，而那條脊其實在升高。」這是 ridge（山脊）。要有進展，需要一個沿著脊頂走的算子。講義沒有說一般的格子走法就是那個算子。「每個鄰居的評估值都一樣。」這是 plateau（平原）或 shoulder。函數是平的，上坡規則沒有地方可去。「起點不好。從新的隨機狀態做同樣的爬山，留下最好的，做滿固定次數，或在最佳結果不再變好時停。」這是 RRHC。它給一個還算好的解，不保證最優。「留 k 個狀態。把它們的 m·k 個後繼放在一起。任何一個是目標就停。否則從這一池裡最好的 k 個繼續。」這是 local beam search。k 條線共用一次選擇。這就是它和 k 次獨立重啟的差別。「從同一池裡隨機挑 k 個後繼。」這是 stochastic beam search。「把狀態寫成字串。下一個狀態來自兩個 parent，在一個隨機位置切開，有時再改一個符號。從 k + k = 2k 條字串裡，依 fitness 選出下一輪的 k 個。」這是 genetic algorithm。同一個 parent 可以被抽到超過一次。講義稱它為 stochastic beam search 的變體。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Match the picture, not the word “local.” A flat region is not a local maximum. k independent climbs are not beam search. Two parents are the genetic algorithm, not a mutation of one string alone. Mutation is the extra, small-probability edit.</p>
+          </article>
+        </section>
+
+        <section id="mcq" aria-labelledby="mcq-heading">
+          <h2 id="mcq-heading">MCQ Drill</h2>
+          <p class="en">
+            Twenty-four questions, options a–e, with All Above and None Above. Check a question to record it.
+            A miss is stored in the <a href="practice.html">Wrong Book／錯題本</a>.
+            The bank covers best-first search and f(n), greedy search against A*, admissibility and hSLD, h1 and h2 on the 8-puzzle, domination, relaxed problems, hill-climbing’s three failures, random-restart, beam search, and the genetic algorithm.
+          </p>
+          <p class="zh">二十四題，選項 a–e，含 All Above／None Above。按 Check 會計入成績；答錯會進入錯題本。範圍是 best-first 和 f(n)、greedy 對上 A*、admissible 與 hSLD、八碼的 h1 和 h2、domination、relaxed problem、hill-climbing 的三種失敗、隨機重啟、beam search，以及 genetic algorithm。</p>
+          <div id="mcq-root" data-mcq="assets/data/ch4-mcq.json"></div>
+        </section>
+
+        <section id="written" aria-labelledby="written-heading">
+          <h2 id="written-heading">Written</h2>
+          <p class="en">No written question on this chapter page — see Ch6.</p>
+          <p class="zh">本章沒有申論題。書面題在 Ch6 Logical Agents（命題邏輯與一階邏輯的分別，以及為什麼一階邏輯更適合做邏輯代理人）。</p>
+          <p><a href="ch6.html">Open Ch6</a></p>
+        </section>
+
+        <section id="check" aria-labelledby="check-heading">
+          <h2 id="check-heading">Quick Self-Check</h2>
+          <p class="en">Cover the answers and say them aloud. If you hesitate, go back to the card named in the answer.</p>
+          <p class="zh">先自己講答案，再展開。猶豫就回到對應的對照卡。</p>
+
+          <details class="card">
+            <summary>1. Why does informed search exist, and what are the three settings of f(n)?</summary>
+            <p class="en">Uninformed search is easy and often inefficient, because the tree is huge in time and space. Informed search uses problem-specific information to reduce the tree. Both are judged on completeness and optimality. In this half of the lecture the informed method is best-first: the queue is ordered by f(n), and that order changes the size of the tree. f is not omniscient, so the chosen node only appears best. f(n) = g(n) is uniform-cost search and does not aim at the goal. f(n) = h(n) is greedy search: h estimates the cheapest path from n to a goal, a goal has h = 0, and the search expands the least estimate because that looks like a fast route to a solution. f(n) = g(n) + h(n) is A*.</p>
+            <p class="zh">Uninformed search 容易，但常常沒有效率，因為樹在時間和空間上都很大。Informed search 用問題本身的資訊把樹縮小。兩者都用完整性與最優性來衡量。講義這一半的 informed 方法是 best-first：queue 按 f(n) 排列，順序會改變樹的大小。f 不是全能的，所以被選中的節點只是看起來最好。f = g 是 UCS，不朝目標走。f = h 是 greedy：h 估計從 n 到目標的最便宜路徑，目標的 h 是 0，搜尋擴展估計最小的節點，因為那看起來像一條很快的路。f = g + h 是 A*。</p>
+          </details>
+
+          <details class="card">
+            <summary>2. Give the greedy verdict, the A* formula, and the admissibility condition, including hSLD.</summary>
+            <p class="en">Greedy search is good ideally and poor practically, because the estimate may be wrong. It resembles DFS. It is not optimal: only the closest goal is found. It is incomplete: repeated states may mean the solution is never found. Time and space depend on the quality of h. The conclusion is POOR. A* is the best-known best-first search. f(n) = g(n) + h(n) is the estimated cost of the cheapest solution through n, written as cost so far plus estimated future. It combines uniform-cost search, which this chapter calls optimal, complete, and very inefficient, with greedy search. The analysis calls A* complete and optimal, with reasonable time and space, but optimality is assured only when h is admissible: it never overestimates the cost from n to the goal. Underestimating is allowed. hSLD, from Arad to Bucharest, is supplied by the user. Straight-line distance is the shortest distance between two places, so it does not overestimate.</p>
+            <p class="zh">Greedy 理想上好、實務上差，因為估計可能是錯的。它像 DFS。不最優：找到的只是最近的目標。不完整：重複狀態可能讓解永遠找不到。時間和空間看 h 的品質。結論是 POOR。A* 是最著名的 best-first。f = g + h 是經過 n 的最便宜解的估計代價，也就是至今的代價加上未來的估計。它把 UCS（本章稱其最優、完整、而且非常沒有效率）和 greedy 合在一起。分析稱 A* 完整且最優，時間和空間合理，但最優性只有在 h admissible 時才有保證：永不高估由 n 到目標的成本。低估可以。hSLD 從 Arad 到 Bucharest，由使用者提供。直線是兩地最短距離，所以不會高估。</p>
+          </details>
+
+          <details class="card">
+            <summary>3. Why does memory change the algorithm, and what is the IDA* cutoff?</summary>
+            <p class="en">Memory matters more than time. Without enough memory, no solution is found. A long running time can still produce a solution. IDA* is iterative deepening plus A*, and the deepening is what reduces memory. It is complete and optimal because it is A*. The cutoff is the f-cost g+h, not depth d (that is IDS) and not path cost p (that is iterative lengthening). The next cutoff is the smallest f-cost among the nodes that exceeded the previous cutoff.</p>
+            <p class="zh">記憶體比時間更重要。記憶體不夠就沒有解。時間長仍然可以找出解。IDA* 是迭代加深加上 A*，減輕記憶體的是加深那一半。它完整且最優，因為它就是 A*。截止是 f 代價 g+h，不是深度 d（那是 IDS），也不是路徑代價 p（那是 iterative lengthening）。下一個截止值是上一輪超過截止的節點裡最小的 f。</p>
+          </details>
+
+          <details class="card">
+            <summary>4. State h1, h2, the true cost, domination, and b*.</summary>
+            <p class="en">h1 is the number of misplaced tiles. In the example h1 = 8, the (impossibly) least number of steps, and it never overestimates, so it is admissible. h2 is city-block or Manhattan distance, the sum of horizontal and vertical distances from each tile to its goal. The sum is 3+1+2+2+2+3+3+2 = 18. The true cost is 26, so h2 is also admissible. h2 dominates h1 when h2(n) ≥ h1(n) for every node. The displayed comparison is 18 ≥ 8, and h2 still does not overestimate. Quality is b*: N = 1 + b* + … + (b*)^d, with N the number of nodes A* expands and d the solution depth. b* near 1 means a small tree. h2 is better because b*(h2) &lt; b*(h1). Use the higher heuristic only while it does not overestimate. The depth-by-depth table of N is a figure.</p>
+            <p class="zh">h1 是放錯的牌數。例子裡 h1 = 8，是（不可能再少的）最少步數，永不高估，所以 admissible。h2 是 city block 或 Manhattan distance，每塊牌到目標格的水平與垂直距離之和。和是 18。真實代價是 26，所以 h2 也 admissible。對每個節點都有 h2(n) ≥ h1(n) 時，h2 dominates h1。頁面上的比較是 18 ≥ 8，而且 h2 仍然沒有高估。品質是 b*：N = 1 + b* + … + (b*)^d，N 是 A* 擴展的節點數，d 是解的深度。b* 接近 1 表示樹小。h2 較好是因為 b*(h2) &lt; b*(h1)。只在不高估時才用較高的 heuristic。逐深度的 N 表是圖。</p>
+          </details>
+
+          <details class="card">
+            <summary>5. How does the lecture invent an admissible heuristic?</summary>
+            <p class="en">A relaxed problem has fewer restrictions on the operators. The exact solution cost of that problem is often a good heuristic for the original. The original tile move needs horizontal or vertical adjacency and a blank destination. The three relaxations drop the blank condition, or drop adjacency, or drop both. The lecture places h2 on those slides and says there are three heuristics; it does not write “the third relaxation is h1.” Choose the heuristic that is easy to compute. If none of h1, …, hm is clearly best, set h to the max and decide at run time. A subproblem also works: the optimal cost of getting only 4 tiles into place is a lower bound, and that bound is a heuristic value.</p>
+            <p class="zh">Relaxed problem 是算子限制較少的問題。它的精確解代價常常是原問題的好 heuristic。原來的走步同時要求水平或垂直相鄰，以及目標格是空的。三種放寬分別拿掉「必須是空格」、拿掉「必須相鄰」，或兩者都拿掉。講義把 h2 印在這幾頁，並說有三個 heuristic；它沒有寫「第三種放寬就是 h1」。選容易計算的。若 h1 到 hm 沒有明顯最好的，就取最大，在執行時決定。子問題也可以：只把 4 塊牌歸位的最優代價是下界，下界就是 heuristic 值。</p>
+          </details>
+
+          <details class="card">
+            <summary>6. What does local search keep, and how does hill-climbing fail?</summary>
+            <p class="en">The solution is not always a path. For 8-queens it is the final configuration, not the order of moves. The landscape has location (the state) and elevation (the objective, height or fitness). Local search keeps one current state, moves to neighbors, discards the path, and is not systematic. Memory is a constant. It can handle large or infinite state spaces and operations-research optimization. Most local methods are incomplete. None is optimal, where optimal means a global maximum or minimum. Theoretically POOR, practically reasonable. Hill-climbing replaces the state by the best neighbor and moves uphill. No tree is stored. A node holds the state and a real-valued evaluation. Ties are random. It is greedy local search. A local maximum is a lower peak, and the search stops with an unsatisfactory solution. A ridge makes the search oscillate from side to side unless an operator follows the top. A plateau or shoulder is flat, so no progress is possible. The slide never says how many neighbors there are.</p>
+            <p class="zh">解不一定是路徑。八皇后要的是最終配置，不是移動順序。地形有位置（狀態）和高度（目標函數、height 或 fitness）。Local search 只留一個當前狀態，走到鄰居，丟掉路徑，所以不是系統性的。記憶體是常數。它能處理很大或無限的狀態空間，以及作業研究的最佳化。大多數不完整。沒有一種最優；最優指的是全域最大或最小。理論上 POOR，實務上合理。Hill-climbing 用最好的鄰居換掉狀態，往上坡走。不存樹。節點只放狀態和一個實數評估值。平手就隨機。它是 greedy local search。Local maximum 是較低的峰，搜尋停在一個不能滿意的解。Ridge 會讓搜尋左右來回，除非有算子沿著脊頂走。Plateau 或 shoulder 是平的，無法前進。投影片沒有說鄰居有幾個。</p>
+          </details>
+
+          <details class="card">
+            <summary>7. Separate RRHC, beam search, and a genetic algorithm. Where is the written question?</summary>
+            <p class="en">The three failures are blamed on a poor initial state. RRHC runs hill-climbing from random starts, saves the best, uses a fixed number of restarts or stops when the best has not improved for some iterations, and does not ensure optimality. Local beam search keeps k random states. Each step builds m·k successors, stops if any is a goal, and otherwise continues from the k best of that combined list. The searches collaborate. RRHC’s k runs stay independent. Stochastic beam search picks the k successors at random. A genetic algorithm is a variant of that: an offspring comes from two parents, individuals are strings over a finite alphabet, a parent may be chosen more than once, cross-over cuts the string at a random position, and mutation edits with a small independent probability. From the 2k strings, the next population of k is chosen by probabilities over fitness. Representation and the operator algorithms decide how well this works. The written question is Chapter 6 only. This chapter’s exam work is the MCQ bank above.</p>
+            <p class="zh">三種失敗被歸咎於不好的初始狀態。RRHC 從隨機起點做 hill-climbing，留下最好的，用固定次數，或在最佳結果若干輪沒有變好時停，而且不保證最優。Local beam search 留 k 個隨機狀態。每一步產生 m·k 個後繼，任何一個是目標就停，否則從合併清單裡最好的 k 個繼續。這些搜尋是合作的。RRHC 的 k 次是各自獨立的。Stochastic beam search 隨機挑 k 個後繼。Genetic algorithm 是它的變體：offspring 來自兩個 parent，個體是有限字母表上的字串，parent 可以重複入選，cross-over 在隨機位置切開字串，mutation 以小機率修改。從 2k 條字串裡，依 fitness 的機率選出下一輪的 k 個。狀態的表示和算子的演算法決定效果。書面題只在 Ch6。本章的考試練習是上面的選擇題。</p>
+          </details>
+        </section>
+      </main>
+    </div>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/mcq.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const root = document.getElementById("mcq-root");
+        if (root) mountMcq(root, root.dataset.mcq);
+      });
+    </script>
+  </body>
+</html>
