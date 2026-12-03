@@ -42,11 +42,13 @@ Chinese support uses **Traditional Chinese (繁體)**.
 
 ## Deploy
 
-Push this repo to GitHub, then connect it in **Cloudflare Pages**:
+Repo (private): https://github.com/AngusJai/CISC3012-exam-review
+
+Connect it in **Cloudflare Pages** (Workers & Pages → Create → Connect to Git → this repo):
 
 - Framework preset: None
-- Build command: empty
+- Build command: *(leave empty)*
 - Output directory: `/`
 - Production branch: `main`
 
-No Node build is required. Keep the repo private if course materials should not be public.
+No Node build is required. Repo is private so Pages stays limited to people you invite (or use Access).
