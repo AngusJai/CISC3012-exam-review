@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wrong-Question Book · CISC3012 Review</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="index.html">CISC3012 Review</a>
+        <nav>
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="ch1.html">Ch1</a>
+          <a data-nav href="ch2.html">Ch2</a>
+          <a data-nav href="ch3.html">Ch3</a>
+          <a data-nav href="ch4.html">Ch4</a>
+          <a data-nav href="ch5.html">Ch5</a>
+          <a data-nav href="ch6.html">Ch6</a>
+          <a data-nav href="practice.html">Wrong Book／錯題本</a>
+        </nav>
+      </header>
+
+      <main>
+        <h1>Wrong-Question Book</h1>
+        <p class="en">
+          Missed MCQs stay in this browser until you clear them. Re-drill with Check／核對.
+          A correct retry does not remove the item; use Clear all when you are done.
+        </p>
+        <p class="zh">答錯的選擇題會留在本機瀏覽器，直到你清除。用 Check／核對再做一次。答對不會自動移出；做完請按清除全部。</p>
+
+        <p class="wrong-book-link" id="wrong-toolbar">
+          <button type="button" class="btn btn-sunny" id="clear-wrong">
+            Clear all wrong／清除全部錯題
+          </button>
+          <span id="wrong-count"></span>
+        </p>
+
+        <section id="empty-state" class="card" hidden>
+          <h2>No missed questions yet</h2>
+          <p class="en">Work a chapter drill first. Any miss is saved here automatically.</p>
+          <p class="zh">先到各章做選擇題。答錯的題會自動出現在這裡。</p>
+          <p class="en">
+            <a href="ch1.html">Ch1</a> ·
+            <a href="ch2.html">Ch2</a> ·
+            <a href="ch3.html">Ch3</a> ·
+            <a href="ch4.html">Ch4</a> ·
+            <a href="ch5.html">Ch5</a> ·
+            <a href="ch6.html">Ch6</a>
+          </p>
+        </section>
+
+        <div id="mcq-root"></div>
+      </main>
+    </div>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/mcq.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const root = document.getElementById("mcq-root");
+        const empty = document.getElementById("empty-state");
+        const clearBtn = document.getElementById("clear-wrong");
+        const countEl = document.getElementById("wrong-count");
+        const toolbar = document.getElementById("wrong-toolbar");
+
+        function render() {
+          const items = window.CISC && typeof CISC.getWrong === "function" ? CISC.getWrong() : [];
+          const n = items.length;
+          if (countEl) {
+            countEl.textContent = n
+              ? n + " missed question" + (n === 1 ? "" : "s") + "／" + n + " 題錯題"
+              : "";
+          }
+          if (toolbar) {
+            toolbar.hidden = n === 0;
+            toolbar.style.display = n === 0 ? "none" : "";
+          }
+          if (!n) {
+            if (empty) empty.hidden = false;
+            if (root) {
+              root.hidden = true;
+              root.replaceChildren();
+            }
+            return;
+          }
+          if (empty) empty.hidden = true;
+          if (root) {
+            root.hidden = false;
+            mountMcqList(root, items);
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (!window.CISC || typeof CISC.clearWrong !== "function") return;
+            if (!confirm("Clear all missed questions?／清除全部錯題？")) return;
+            CISC.clearWrong();
+            render();
+          });
+        }
+
+        render();
+      });
+    </script>
+  </body>
+</html>

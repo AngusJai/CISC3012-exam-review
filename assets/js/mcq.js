@@ -5,28 +5,14 @@ function el(tag, className, text) {
   return node;
 }
 
-window.mountMcq = async function mountMcq(containerEl, dataUrl) {
-  if (!containerEl) return;
-
-  containerEl.classList.add("mcq");
-  containerEl.replaceChildren(el("p", "mcq-status", "Loading questions…／載入題目中…"));
-
-  let data;
-  try {
-    const res = await fetch(dataUrl);
-    if (!res.ok) throw new Error(res.status + " " + res.statusText);
-    data = await res.json();
-  } catch (err) {
-    containerEl.replaceChildren(
-      el("p", "mcq-status", "Could not load questions／無法載入題目：" + err.message)
-    );
-    return;
-  }
-
+function renderMcqBank(containerEl, data, options) {
+  const persistProgress = !options || options.persistProgress !== false;
   const questions = Array.isArray(data.questions) ? data.questions : [];
   let attempted = 0;
   let correctCount = 0;
   const counted = new Set();
+
+  containerEl.classList.add("mcq");
 
   const header = el("div", "mcq-header");
   const tally = el("p", "mcq-tally");
@@ -43,7 +29,13 @@ window.mountMcq = async function mountMcq(containerEl, dataUrl) {
       correctCount +
       "／已做 " +
       attempted;
-    if (persist && window.CISC && typeof window.CISC.setProgress === "function") {
+    if (
+      persist &&
+      persistProgress &&
+      data.chapter != null &&
+      window.CISC &&
+      typeof window.CISC.setProgress === "function"
+    ) {
       window.CISC.setProgress(data.chapter, attempted, correctCount);
     }
   }
@@ -53,10 +45,13 @@ window.mountMcq = async function mountMcq(containerEl, dataUrl) {
   questions.forEach((q, index) => {
     const item = el("article", "mcq-item");
     const name = "mcq-" + (q.id || index);
+    const chapterLabel = q.chapter != null ? "Ch" + q.chapter + " · " : "";
 
     const stem = el("fieldset", "mcq-stem");
     const legend = el("legend");
-    legend.appendChild(el("span", "en", (index + 1) + ". " + (q.stem_en || "")));
+    legend.appendChild(
+      el("span", "en", index + 1 + ". " + chapterLabel + (q.stem_en || ""))
+    );
     legend.appendChild(el("span", "zh", q.stem_zh || ""));
     stem.appendChild(legend);
 
@@ -150,7 +145,7 @@ window.mountMcq = async function mountMcq(containerEl, dataUrl) {
       markChoices(selected);
       revealExplain();
       if (!isCorrect && window.CISC && typeof window.CISC.addWrong === "function") {
-        window.CISC.addWrong({ ...q, chapter: data.chapter });
+        window.CISC.addWrong({ ...q, chapter: q.chapter != null ? q.chapter : data.chapter });
       }
       recordAttempt(isCorrect);
       lockChoices();
@@ -164,4 +159,34 @@ window.mountMcq = async function mountMcq(containerEl, dataUrl) {
 
     containerEl.appendChild(item);
   });
+}
+
+window.mountMcqList = function mountMcqList(containerEl, questions) {
+  if (!containerEl) return;
+  renderMcqBank(
+    containerEl,
+    { chapter: null, questions: Array.isArray(questions) ? questions : [] },
+    { persistProgress: false }
+  );
+};
+
+window.mountMcq = async function mountMcq(containerEl, dataUrl) {
+  if (!containerEl) return;
+
+  containerEl.classList.add("mcq");
+  containerEl.replaceChildren(el("p", "mcq-status", "Loading questions…／載入題目中…"));
+
+  let data;
+  try {
+    const res = await fetch(dataUrl);
+    if (!res.ok) throw new Error(res.status + " " + res.statusText);
+    data = await res.json();
+  } catch (err) {
+    containerEl.replaceChildren(
+      el("p", "mcq-status", "Could not load questions／無法載入題目：" + err.message)
+    );
+    return;
+  }
+
+  renderMcqBank(containerEl, data, { persistProgress: true });
 };
