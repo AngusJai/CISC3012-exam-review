@@ -33,8 +33,8 @@
         }
       ],
       "answer": "c",
-      "explain_en": "The course names two implementation families: model-based and data-based (statistics / Big Data / machine learning). A giant lookup table of past answers is not an AI implementation method taught here.",
-      "explain_zh": "課堂講的實現方式是 Model-based 與 Data-based（統計、大數據、機器學習）。把考古題做成對照表並不是這裡說的 AI 實現方法。",
+      "explain_en": "The course names two implementation families: model-based and data-based (statistics / Big Data / machine learning). A giant lookup table of past answers is not an AI implementation method taught here. On the same slide, “current practice” is not a third family: it is Big Data, machine learning (the slide labels this AI), and a model, still sitting on an INPUT → OUTPUT path.",
+      "explain_zh": "課堂講的實現方式是 Model-based 與 Data-based（統計、大數據、機器學習）。把考古題做成對照表並不是這裡說的 AI 實現方法。同一頁的 current practice 也不是第三種方式，而是在 INPUT → OUTPUT 上放上 Big Data、Machine Learning（投影片標成 AI）和 Model。",
       "tags": ["implementation"]
     },
     {
@@ -69,9 +69,657 @@
         }
       ],
       "answer": "a",
-      "explain_en": "Slides contrast “no limitation in application” (AI can appear in many jobs) with “limitation in capability”: it only reaches a certain level of human intelligence, and humans still do better on many intelligence-intensive jobs.",
-      "explain_zh": "投影片對比兩點：應用上幾乎無處不可用，但能力有限——只達到某種程度的人類智能；在許多知識密集型工作上，人仍然做得更好。",
+      "explain_en": "Slides contrast “no limitation in application” (AI can appear in many jobs, including replacing many labour-intensive ones) with “limitation in capability”: it only reaches a certain level of human intelligence — not all, and not better in general. On intelligence-intensive jobs, humans still do better. DeepMind beating a Go champion is one state-of-the-art case; it does not cancel this pair. “Only games” contradicts the application claim.",
+      "explain_zh": "投影片對比兩點：應用上幾乎無處不可用（也可取代不少勞動密集的工作），但能力有限——只達到某種程度的人類智能，不是全部，也不是普遍更好。知識密集的工作，人仍然做得更好。DeepMind 在圍棋贏冠軍是另一個尖端例子，不能拿來取消這一句。「只能用在遊戲」則違反「應用沒有限制」。",
       "tags": ["limitation"]
+    },
+    {
+      "id": "ch1-q03",
+      "stem_en": "Which statement matches the lecture’s Google DeepMind example?",
+      "stem_zh": "下列哪一項符合講義中 Google DeepMind 的例子？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "DeepMind drove a car 2,850 miles across the United States",
+          "text_zh": "DeepMind 駕車橫越美國 2,850 英里"
+        },
+        {
+          "key": "b",
+          "text_en": "DeepMind plays Go, even better than a human champion",
+          "text_zh": "DeepMind 下圍棋，而且比人類冠軍更好"
+        },
+        {
+          "key": "c",
+          "text_en": "DeepMind schedules up to 50,000 vehicles and cuts planning from weeks to hours",
+          "text_zh": "DeepMind 調度多達 50,000 輛車，把規劃由數週縮成數小時"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "State of the art, “as a player”: Google DeepMind plays Go, even better than a human champion. The 2,850-mile Volkswagen drive is the driver example (autonomous control). The 50,000-vehicle case is the planner (logistics). Do not merge the stories. Beating a Go champion also does not erase the earlier capability limit.",
+      "explain_zh": "尖端水平裡「作為棋手」：Google DeepMind 下圍棋，甚至比人類冠軍更好。2,850 英里的 Volkswagen 是「司機」（自動控制）。50,000 輛車是「規劃者」（物流）。不要把故事併在一起。贏圍棋冠軍也不能取消前面的能力限制。",
+      "tags": ["deepmind", "state-of-art"]
+    },
+    {
+      "id": "ch1-q04",
+      "stem_en": "In this course, a computer passes the Turing Test when:",
+      "stem_zh": "在本課，電腦通過 Turing Test 是指：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Engineers open the program and see that its steps match a known theory of the human mind",
+          "text_zh": "工程師打開程式，看到步驟符合一套已知的人類心智理論"
+        },
+        {
+          "key": "b",
+          "text_en": "It can see objects and move them with arms, legs, and voice",
+          "text_zh": "它能看見物件，並用臂、腿和聲音移動物件"
+        },
+        {
+          "key": "c",
+          "text_en": "A human questioner, using a teletype or remote chat such as WhatsApp or WeChat, cannot tell whether a computer or a human is answering",
+          "text_zh": "人類提問者透過電傳或遠端聊天（如 WhatsApp、WeChat），無法分辨回答者是電腦還是人"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The Turing Test is the standard for acting humanly. The channel is a teletype, or remote chat such as WhatsApp or WeChat: the questioner does not see a body. Passing means the questioner cannot tell computer from human. The slide then calls that intelligent behaviour: human-level performance on all cognitive tasks (cognitive is glossed 感知). Option a is an inner theory of mind, which the lecture says we do not have. Option b is the Total Turing Test. Only c is this test, so All Above is wrong.",
+      "explain_zh": "Turing Test 是判斷「行為像人」的標準。管道是電傳，或 WhatsApp、WeChat 這類遠端聊天，提問者看不到身體。分不出回答者是電腦還是人，才算通過。投影片把這叫作智能行為：在全部認知任務上都達到人的水平（cognitive 註成感知）。a 是打開心智理論，講義說我們並沒有這套理論。b 是 Total Turing Test。只有 c 是這個測試，所以不是以上皆是。",
+      "tags": ["turing"]
+    },
+    {
+      "id": "ch1-q05",
+      "stem_en": "On the cognitive-tasks slide, natural language processing is the mapping:",
+      "stem_zh": "在認知任務那一頁，自然語言處理指的對應是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Data ↔ knowledge, so information can be stored and retrieved effectively",
+          "text_zh": "資料 ↔ 知識，用來有效地儲存與檢索資訊"
+        },
+        {
+          "key": "b",
+          "text_en": "English ↔ Chinese ↔ Portuguese",
+          "text_zh": "英文 ↔ 中文 ↔ 葡萄牙文"
+        },
+        {
+          "key": "c",
+          "text_en": "English ↔ data structure, so the machine can communicate with a human",
+          "text_zh": "英文 ↔ 資料結構，讓機器能與人溝通"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "NLP on the cognitive-tasks slide is English ↔ data structure, for communication with a human. Data ↔ knowledge is knowledge representation. English ↔ Chinese ↔ Portuguese is machine translation, from the state-of-the-art language slide, not this arrow. Crossword solving (better than humans, using a large database of past puzzles and other sources) is that same language slide, not the definition of NLP.",
+      "explain_zh": "認知任務頁上的 NLP 是英文 ↔ 資料結構，用來與人溝通。資料 ↔ 知識是知識表示。英文 ↔ 中文 ↔ 葡萄牙文是尖端水平裡的機器翻譯，不是這支箭。填字遊戲比人更好、靠大量舊題庫和其他來源，也是那一頁的語言例子，不是 NLP 的定義。",
+      "tags": ["nlp", "cognitive"]
+    },
+    {
+      "id": "ch1-q06",
+      "stem_en": "Which of the following is what the Total Turing Test adds to the ordinary Turing Test?",
+      "stem_zh": "下列哪一項是 Total Turing Test 在普通 Turing Test 之外加上的內容？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Machine learning and automated reasoning",
+          "text_zh": "機器學習與自動推理"
+        },
+        {
+          "key": "b",
+          "text_en": "Prompt engineering and a larger lookup table of past answers",
+          "text_zh": "提示工程，以及一張更大的考古題對照表"
+        },
+        {
+          "key": "c",
+          "text_en": "A precise theory of mind that the slides say we already have",
+          "text_zh": "一套投影片說我們已經擁有的精確心智理論"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "e",
+      "explain_en": "None of a–c. The ordinary Turing Test covers the brain only. The Total Turing Test adds two action problems: computer vision (perceive objects, seeing) and robotics (move objects: arms, legs, and voice). Machine learning and automated reasoning are already two of the four cognitive tasks, not the extras. Prompt engineering is a later job. The slides say we do not have a precise theory of mind; that gap is why building systems humanly is impossible for now, not an ingredient the test adds.",
+      "explain_zh": "a 到 c 都不是。普通 Turing Test 只考腦。Total Turing Test 加上兩件與行動有關的事：computer vision（看見物件）和 robotics（移動物件：臂、腿、聲音）。機器學習和自動推理已經是四項認知任務中的兩項，不是新增的。提示工程是後面的工作。投影片說我們沒有精確的心智理論；這個缺口是「像人一樣建造」現在不可能的原因，不是測試加上的零件。",
+      "tags": ["total-turing"]
+    },
+    {
+      "id": "ch1-q07",
+      "stem_en": "What does the lecture say a rational system focuses on?",
+      "stem_zh": "講義說，一個理性（rational）系統關注的是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Copying the methods humans use, including irrational behaviour, because that is what makes the system reliable",
+          "text_zh": "複製人類使用的方法，包括不理性的行為，因為這樣系統才可靠"
+        },
+        {
+          "key": "b",
+          "text_en": "Only whether a chat looks human, which is the Turing Test",
+          "text_zh": "只看聊天是否像人，也就是 Turing Test"
+        },
+        {
+          "key": "c",
+          "text_en": "The correctness of the outcome, not whether the method is a human one; the usual tools are mathematical and logical models",
+          "text_zh": "結果是否正確，而不管方法是不是人類的方法；通常用數學與邏輯模型"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "Thinks or acts rationally (合理地): do not care about the methods; care that the outcome is correct. Usual tools are mathematical and logical models. The slide’s equation is reliable = mostly correct and rational. Copying humans is the other column: sometimes we do not know how humans do it, and unreliable = the human also acts irrationally. The Turing Test judges acting humanly; it is not the focus of a rational system.",
+      "explain_zh": "合理地思考或行動：不追究方法，只追究結果正確。常用工具是數學與邏輯模型。投影片的等式是：可靠 = 大多正確且理性。複製人類是另一欄：那些方法我們有時根本不知道，而且不可靠 = 人也會做不理性的事。Turing Test 判斷的是行為像人，不是理性系統的焦點。",
+      "tags": ["rational"]
+    },
+    {
+      "id": "ch1-q08",
+      "stem_en": "Which statement matches the lecture on whether AI replaces jobs?",
+      "stem_zh": "下列哪一句符合講義對「AI 會否取代工作」的說法？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Humans are completely replaced by AI",
+          "text_zh": "人類會被 AI 完全取代"
+        },
+        {
+          "key": "b",
+          "text_en": "Humans are not completely replaced, but largely so for labour-intensive jobs; the slide’s labour-intensive example is Programmer, and its knowledge-intensive example is System analyst",
+          "text_zh": "人不會被完全取代，但勞動密集的工作在很大程度上會；圖上的勞動密集例子是 Programmer，知識密集例子是 System analyst"
+        },
+        {
+          "key": "c",
+          "text_en": "The slide labels System analyst as labour-intensive and Programmer as knowledge-intensive",
+          "text_zh": "圖上把 System analyst 標成勞動密集，把 Programmer 標成知識密集"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The purpose of AI here is to replace or alleviate human labour. “Are humans completely replaced?” The slide answers: no, but largely — and that “largely” is about labour-intensive jobs. The jobs figure labels Programmer as labour-intensive and System analyst as intelligence-intensive or knowledge-intensive. Answer the slide’s pair even if it disagrees with everyday usage. Option a is the claim the slide denies. Option c swaps the two labels.",
+      "explain_zh": "這裡 AI 的目的是取代或減輕人的勞動。「人會被完全取代嗎？」投影片的答案是：不會，但很大程度上會，而且主要是勞動密集的工作。圖上 Programmer 是勞動密集，System analyst 是智能或知識密集。要按投影片的配對作答，即使它和日常印象相反。a 是投影片否定的說法。c 把兩個標籤對調了。",
+      "tags": ["jobs"]
+    },
+    {
+      "id": "ch1-q09",
+      "stem_en": "Which of the following is a course claim about AI programs versus traditional algorithms?",
+      "stem_zh": "下列哪一項是本課對「AI 程式對比傳統演算法」的主張？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A traditional program is an algorithm, that is logic, designed by humans; if humans do not understand or cannot solve the problem, there is no way for the algorithm either",
+          "text_zh": "傳統程式就是演算法，也就是邏輯，由人設計；人如果不理解或解不出問題，演算法也無從存在"
+        },
+        {
+          "key": "b",
+          "text_en": "An AI program is learned or created from data directly, and may be a set of logical rules (a tree) or a neural network",
+          "text_zh": "AI 程式直接從數據學習或產生，可以是一組邏輯規則（樹）或神經網絡"
+        },
+        {
+          "key": "c",
+          "text_en": "If data is available, the problem can be solved even though the human does not understand the solution",
+          "text_zh": "只要有數據，即使人不理解解法，問題仍可以解"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three are the slide. Computer program = algorithm = logic, traditionally designed by humans, and it stops where human understanding stops. An AI program is learned or created from data, as logical rules (a tree) or a neural network. The condition on c is “only if data is available.” Without data, that sentence no longer applies. Do not attach the “human must understand first” barrier to the AI program.",
+      "explain_zh": "三句都是這一頁。電腦程式 = 演算法 = 邏輯，傳統上由人設計，人的理解停在哪裡，演算法就停在哪裡。AI 程式直接從數據學習或產生，可以是邏輯規則（樹）或神經網絡。c 的條件是「只有在有數據時」。沒有數據，這句就不成立。不要把「人必須先理解」這道檻套到 AI 程式上。",
+      "tags": ["algorithms"]
+    },
+    {
+      "id": "ch1-q10",
+      "stem_en": "Which description matches the lecture’s new job, AI prompt engineering?",
+      "stem_zh": "下列哪一項符合講義說的新工作 AI prompt engineering？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Write assembly language and let an assembler emit machine code",
+          "text_zh": "寫組合語言，再由組譯器產生機器碼"
+        },
+        {
+          "key": "b",
+          "text_en": "Use natural language (English or Chinese), with constraints, to tell an LLM what to generate, then have humans refine the draft",
+          "text_zh": "用自然語言（英文或中文）加上約束，告訴 LLM 要生成什麼，再由人修改草稿"
+        },
+        {
+          "key": "c",
+          "text_en": "Add arms and legs to a chatbot so that it passes the Total Turing Test",
+          "text_zh": "給聊天機器人加上臂和腿，藉此通過 Total Turing Test"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "Generative AI on the slide covers painting, understanding, and chat. The concrete example (websim.ai) is simply generated by prompts to an LLM agent. Prompt engineering: no longer start from programming; use English or Chinese; tell the LLM what to generate, with constraints; take the draft or prototype and let humans refine it. The slide says refinement is what humans are good at, and the saved programming effort turns into imagination. That “no more programming” line is about the first draft. A later slide still says we study programming, but not intensively. Assembler output and the Total Turing Test are different slides.",
+      "explain_zh": "生成式 AI 在投影片上涵蓋繪畫、理解與對話。具體例子（websim.ai）是用提示讓 LLM agent 直接生成。Prompt engineering：不再從寫程式開始，改用英文或中文，加上約束說明要生成什麼，拿到草稿或原型後由人修改。投影片說修改正是人擅長的事，省下的程式工作量轉成想像。那句 “no more programming” 指的是第一稿。後面一頁仍說要學程式，但不用學得那麼密。組譯器輸出和 Total Turing Test 是另外的頁。",
+      "tags": ["prompt"]
+    },
+    {
+      "id": "ch1-q11",
+      "stem_en": "Which pairing does NOT match the state-of-the-art examples?",
+      "stem_zh": "下列哪一組配對不符合「尖端水平」的例子？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Mechanic: a Mars spacecraft that detects, diagnoses, and recovers (偵測、診斷、修復)",
+          "text_zh": "技工：火星探測器做偵測、診斷、修復"
+        },
+        {
+          "key": "b",
+          "text_en": "Driver: a computer drives a car (Volkswagen) 2,850 miles across the United States",
+          "text_zh": "司機：電腦駕駛汽車（Volkswagen）橫越美國 2,850 英里"
+        },
+        {
+          "key": "c",
+          "text_en": "Player: Google DeepMind plans logistics for 50,000 vehicles",
+          "text_zh": "棋手：Google DeepMind 為 50,000 輛車做物流規劃"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The player is DeepMind playing Go, not logistics. Logistics is the planner: up to 50,000 vehicles, cargo, and people, with planning time cut from weeks to hours. The mechanic is Mars monitoring and recovering: detect, diagnose, recover. The driver is the 2,850-mile autonomous drive; the slide also calls that car a robot. A further role, surgical doctor, uses computer vision to help analysis in surgery (手術). All Above would mark the two correct pairings as mismatches too. None Above would accept the DeepMind–logistics mix.",
+      "explain_zh": "棋手是 DeepMind 下圍棋，不是物流。物流是規劃者：多達 50,000 輛車、貨物與人員，規劃時間由數週降到數小時。技工是火星探測的監察與修復：偵測、診斷、修復。司機是 2,850 英里的自動駕駛，投影片也把那輛車叫作 robot。另一個角色是手術醫生，用 computer vision 幫助分析，用在手術。以上皆是會把兩個正確配對也判成錯誤。以上皆非則等於接受 DeepMind 和物流被混在一起。",
+      "tags": ["state-of-art"]
+    },
+    {
+      "id": "ch1-q12",
+      "stem_en": "Which of the following matches the logistics-planning example?",
+      "stem_zh": "下列哪一項符合物流規劃的例子？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "It involves up to 50,000 vehicles, cargo, and people at a time",
+          "text_zh": "一次涉及多達 50,000 輛車、貨物與人員"
+        },
+        {
+          "key": "b",
+          "text_en": "Planning time is reduced from weeks to hours",
+          "text_zh": "規劃時間由數週降到數小時"
+        },
+        {
+          "key": "c",
+          "text_en": "It is the lecture’s planner example, and it is not the same story as the 2,850-mile autonomous drive",
+          "text_zh": "這是講義的「規劃者」例子，與 2,850 英里的自動駕駛不是同一件事"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three restate the planner slide and keep it separate from the driver slide. Automated logistics planning and scheduling for transportation: up to 50,000 vehicles, cargo, and people; weeks reduced to hours. The 2,850-mile figure belongs only to the Volkswagen drive. If a choice folds that mileage into logistics, cross it out before you look at All Above.",
+      "explain_zh": "三句都是規劃者那一頁，並把它和司機那一頁分開。自動物流規劃與排程：多達 50,000 輛車、貨物與人員；數週降到數小時。2,850 英里只屬於 Volkswagen 的駕駛例子。若有選項把這個里程塞進物流，先劃掉，再看「以上皆是」。",
+      "tags": ["state-of-art"]
+    },
+    {
+      "id": "ch1-q13",
+      "stem_en": "Which of the following is NOT one of the four cognitive tasks on the Turing Test slide?",
+      "stem_zh": "下列哪一項不是 Turing Test 那一頁列出的四項認知任務之一？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Natural language processing (English ↔ data structure)",
+          "text_zh": "自然語言處理（英文 ↔ 資料結構）"
+        },
+        {
+          "key": "b",
+          "text_en": "Knowledge representation (data ↔ knowledge)",
+          "text_zh": "知識表示（資料 ↔ 知識）"
+        },
+        {
+          "key": "c",
+          "text_en": "Computer vision (perceiving objects)",
+          "text_zh": "電腦視覺（看見物件）"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The four cognitive tasks are natural language processing, knowledge representation, automated reasoning (自動推理: conclude an answer from knowledge already held), and machine learning (much of the information is inside the questions; after the conversation the system can answer an unseen question). Computer vision is not in that list. It is added, with robotics, by the Total Turing Test. All Above would also reject NLP and knowledge representation. None Above would count vision as one of the four.",
+      "explain_zh": "四項認知任務是：自然語言處理、知識表示、自動推理（用已有知識推出答案），以及機器學習（不少所需資訊就在問題裡；對話之後能回答沒見過的問題）。電腦視覺不在這四項裡。它和 robotics 一起，是 Total Turing Test 加上的。以上皆是會把 NLP 和知識表示也排除。以上皆非則等於把視覺算進四項。",
+      "tags": ["cognitive", "total-turing"]
+    },
+    {
+      "id": "ch1-q14",
+      "stem_en": "What does the lecture conclude about building AI systems that work humanly?",
+      "stem_zh": "講義對「像人一樣建造 AI 系統」的結論是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "It is already solved, because a chat system can pass a teletype test",
+          "text_zh": "已經解決，因為聊天系統可以通過電傳測試"
+        },
+        {
+          "key": "b",
+          "text_en": "It is impossible, at least for now, because we have no precise theory of mind and know ourselves only a little",
+          "text_zh": "至少現在不可能，因為我們沒有精確的心智理論，對自己也只有一點了解"
+        },
+        {
+          "key": "c",
+          "text_en": "Humanly AI is impossible, and therefore rational AI is impossible too",
+          "text_zh": "像人的 AI 不可能，因此理性的 AI 也不可能"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "To work like a human, a computer would need a precise theory of mind. The slide says we do not have one; we know ourselves only a little. Conclusion: building AI systems humanly is impossible, at least at the current moment. The Total Turing slide asks the same underlying question — what logics and algorithms are in the brain? — and answers that we do not know. Passing a chat test is not that theory. The impossibility sentence is about humanly systems. The next move in the lecture is to try rational systems instead, not to declare them impossible.",
+      "explain_zh": "要像人一樣工作，電腦需要精確的心智理論。投影片說我們沒有；我們對自己只有一點了解。結論：至少在現在，像人一樣建造 AI 是不可能的。Total Turing 那一頁問的是同一個底層問題——腦裡的邏輯和演算法是什麼？——答案也是我們不知道。通過聊天測試並不是那套理論。這句不可能只針對 humanly。講義下一步是改試理性系統，不是宣布理性系統也不可能。",
+      "tags": ["humanly", "turing"]
+    },
+    {
+      "id": "ch1-q15",
+      "stem_en": "Which statement about a rational agent matches this chapter?",
+      "stem_zh": "下列哪一項符合本章對 rational agent 的說法？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "An agent is anything, usually a computer, that perceives the environment and outputs actions onto that environment",
+          "text_zh": "Agent 是任何東西，通常是一部電腦：從環境感應，再對環境輸出行動"
+        },
+        {
+          "key": "b",
+          "text_en": "It is rational when, given the facts, it acts to achieve its given goals; a human designer supplies the reasoning in between, usually with maths and logic",
+          "text_zh": "給定事實後，為了既定目標而行動，才算理性；中間的推理由人設計，通常用數學與邏輯"
+        },
+        {
+          "key": "c",
+          "text_en": "The lecture introduces the idea here and studies AI as a rational agent in Chapter 2",
+          "text_zh": "講義在這裡提出這個想法，並在 Chapter 2 把 AI 當作 rational agent 來學"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three match the rational-agent slides. Perceives (感應) and outputs actions; for this discussion those actions should be the correct ones. Rational means: given facts (inputs), act (outputs) to achieve the given goals. The shape is a program. The reasoning in between is supplied by a human designer, by any method that works, usually maths and logic. The picture is Facts → Actions. It is not “a system with no goals,” and it is not defined here as a neural network. Chapter 2 is where the lecture continues.",
+      "explain_zh": "三句都符合 rational agent 那幾頁。從環境感應，再輸出行動；在這裡，那些行動應該是正確的。理性是指：給定事實（輸入），為了既定目標而行動（輸出）。形狀和程式一樣。中間的推理由人設計，方法不限，通常是數學與邏輯。圖是 Facts → Actions。它不是「沒有目標的系統」，這裡也沒有把它定義成神經網絡。講義要留到 Chapter 2 才展開。",
+      "tags": ["rational", "agent"]
+    },
+    {
+      "id": "ch1-q16",
+      "stem_en": "Where do the Turing Test and the rational agent sit on the Thought/Behavior × Human/Ideal figure?",
+      "stem_zh": "在 Thought／Behavior × Human／Ideal 這張圖上，Turing Test 與 rational agent 分別落在哪一格？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Both are Thought + Ideal, because both require an inspected theory of mind",
+          "text_zh": "兩者都是 Thought + Ideal，因為兩者都要打開一套心智理論來檢查"
+        },
+        {
+          "key": "b",
+          "text_en": "Turing Test: Behavior + Human (acting humanly). Rational agent: Behavior + Ideal (acting rationally)",
+          "text_zh": "Turing Test：Behavior + Human（行為像人）。Rational agent：Behavior + Ideal（行為合理）"
+        },
+        {
+          "key": "c",
+          "text_en": "Turing Test: Thought + Human. Rational agent: Behavior + Human",
+          "text_zh": "Turing Test：Thought + Human。Rational agent：Behavior + Human"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "There is no universal agreement on one definition of AI; viewpoints are summarised as Thought versus Behavior and Human versus Ideal. Ideal is the rational column, so the four cells are thinking humanly, acting humanly, thinking rationally, and acting rationally. The Turing Test judges behaviour over conversation, so it is Behavior + Human. The rational agent is judged by correct, goal-directed action, so it is Behavior + Ideal. Do not put either of them in a Thought cell on the strength of this chapter, and do not put the rational agent on the Human column.",
+      "explain_zh": "AI 沒有全民公認的一個定義；不同觀點被收成 Thought 對 Behavior、Human 對 Ideal。Ideal 就是理性那一欄，所以四格是：思考像人、行為像人、思考合理、行為合理。Turing Test 用對話判斷行為，所以是 Behavior + Human。Rational agent 用正確、朝向目標的行動來判斷，所以是 Behavior + Ideal。不要因為本章的材料就把兩者放進 Thought，也不要把 rational agent 放進 Human 那一欄。",
+      "tags": ["definitions", "turing", "rational"]
+    },
+    {
+      "id": "ch1-q17",
+      "stem_en": "Which of the following matches the lecture’s reasons for using AI?",
+      "stem_zh": "下列哪一項符合講義「為什麼要用 AI」？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "For labour: human aging, cost, safety and danger, and professionalism",
+          "text_zh": "為了勞動力：人口老化、成本、安全與危險，以及專業性"
+        },
+        {
+          "key": "b",
+          "text_en": "It is needed wherever there are humans, and also for huge amounts of repetitive work such as big data",
+          "text_zh": "有人的地方就有需要；大量重複的工作（例如大數據）也需要"
+        },
+        {
+          "key": "c",
+          "text_en": "The purpose is to replace or alleviate human labour, and humans are not completely replaced",
+          "text_zh": "目的是取代或減輕人的勞動，而且人不會被完全取代"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three are on the “several questions on AI” slide. Why: for labour, listing human aging, cost, safety/danger, and professionalism. Where: wherever there are humans, and wherever there is a huge amount of repetitive work; big data is the example. Purpose: replace or alleviate human labour. Completely replaced? No, but largely, for labour-intensive jobs. Option c does not claim complete replacement; it denies it, which matches the slide.",
+      "explain_zh": "三句都在「關於 AI 的幾個問題」那一頁。為什麼：為了勞動力，列出人口老化、成本、安全／危險、專業性。哪裡：有人的地方，以及大量重複的工作；例子是大數據。目的：取代或減輕人的勞動。完全取代？不會，但很大程度上會，而且是勞動密集的工作。c 並沒有主張完全取代，它否定完全取代，這和投影片一致。",
+      "tags": ["jobs", "labour"]
+    },
+    {
+      "id": "ch1-q18",
+      "stem_en": "After introducing the LLM agent, what does the lecture say about learning programming?",
+      "stem_zh": "引入 LLM agent 之後，講義對「還要不要學程式」怎麼說？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "No. Prompt engineering has removed the need to study programming",
+          "text_zh": "不用。Prompt engineering 已經取消學程式的需要"
+        },
+        {
+          "key": "b",
+          "text_en": "Yes, but not intensively. The focus moves to ideas, creativity, and the properties of software development",
+          "text_zh": "要，但不用學得那麼密。重心改到想法、創意，以及軟件開發的性質"
+        },
+        {
+          "key": "c",
+          "text_en": "Only assembly language still matters; high-level languages and natural language never reach machine code",
+          "text_zh": "只有組合語言仍然重要；高階語言和自然語言都到不了機器碼"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The adaptation slide answers “do we still need to study programming?” with yes, but not intensively. Focus on idea, creativity, and properties of software development. The stack on the previous slide still ends in machine code: assembler (assembly language → machine code), compiler (high-level language → machine code), AI LLM agent (natural language → machine code). Only the language the human writes moves closer to natural language. The prompt-engineering line “no more programming” is about producing a draft, not this later answer.",
+      "explain_zh": "適應那一頁對「還要不要學程式」的答案是：要，但不用學得那麼密。重心放在想法、創意，以及軟件開發的性質。前一頁的工具鏈終點仍是機器碼：組譯器（組合語言 → 機器碼）、編譯器（高階語言 → 機器碼）、AI LLM agent（自然語言 → 機器碼）。改變的是人書寫的語言更接近自然語言。提示工程那句 “no more programming” 說的是產生草稿，不是這頁的答案。",
+      "tags": ["programming", "prompt"]
+    },
+    {
+      "id": "ch1-q19",
+      "stem_en": "The risk slides in this chapter name which of the following?",
+      "stem_zh": "本章的風險頁點名了下列哪些？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "AI is writing fake news",
+          "text_zh": "AI 在寫假新聞"
+        },
+        {
+          "key": "b",
+          "text_en": "Reliability and misuse of AI",
+          "text_zh": "AI 的可靠性與誤用"
+        },
+        {
+          "key": "c",
+          "text_en": "Challenges to humans",
+          "text_zh": "對人類的挑戰"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three are the risk headings: AI is writing fake news; reliability and misuse of AI; challenges to humans. They stay headings. The lecture names the risks and does not give a longer theory, a statistic, or a procedure. Do not invent one in the answer. The following slide then asks why AI is used, and answers “for labour,” which is a different question from these titles.",
+      "explain_zh": "三個都是風險標題：AI 在寫假新聞；可靠性與誤用；對人類的挑戰。它們就停在標題。講義點了名，沒有給更長的理論、統計數字或做法。答題時不要自己補一套。下一頁才問為什麼要用 AI，答案是「為了勞動力」，那是另一個問題。",
+      "tags": ["risks"]
+    },
+    {
+      "id": "ch1-q20",
+      "stem_en": "On the implementation slide, “current practice” means:",
+      "stem_zh": "實現方式那一頁所說的 current practice 是指：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Big Data, machine learning (the slide labels this AI), and a model, between INPUT and OUTPUT",
+          "text_zh": "在 INPUT 與 OUTPUT 之間的 Big Data、Machine Learning（投影片把它標成 AI）和 Model"
+        },
+        {
+          "key": "b",
+          "text_en": "A third way that replaces both model-based and data-based methods",
+          "text_zh": "一種取代 model-based 與 data-based 的第三種方式"
+        },
+        {
+          "key": "c",
+          "text_en": "The Total Turing Test",
+          "text_zh": "Total Turing Test"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The two ways remain model-based and data-based (statistics). “Current practice” on that slide is three labels on the same input–output path: Big Data, Machine Learning (AI), and Model. It does not replace the two families, and it is not the Total Turing Test. Vision examples named as their own slides — image classification, classroom attention monitoring, video surveillance, and 3D modelling — are state-of-the-art applications, not this implementation label.",
+      "explain_zh": "兩種方式仍然是 model-based 與 data-based（統計）。這一頁的 current practice 是同一條輸入到輸出路徑上的三個標籤：Big Data、Machine Learning（AI）和 Model。它沒有取代那兩類，也不是 Total Turing Test。影像分類、課堂注意力監察、視像監控、三維建模是各自一頁的尖端應用，不是這個實現標籤。",
+      "tags": ["implementation"]
     }
   ]
 }
