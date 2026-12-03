@@ -29,6 +29,22 @@
         </p>
         <p class="zh">UM CISC3012 靜態複習站。英文為主，中文附在每個區塊下方作輔助。</p>
 
+        <section id="must-written" class="written-feature" aria-labelledby="must-written-heading">
+          <p class="must-badge">必出 · Written 40%</p>
+          <h2 id="must-written-heading">Ch6 Logical Agent — 申論必背</h2>
+          <p class="en written-feature-lead">
+            Guaranteed written style: PL vs FOL + why FOL for agents. Plain words only — no complex formulas.
+            Open each model answer after you try yourself.
+          </p>
+          <p class="zh written-feature-lead">
+            必出申論：命題邏輯 vs 一階邏輯，以及點解 FOL 更啱邏輯代理人。純文字概念題，唔使背公式數字。
+          </p>
+          <div id="written-root" data-written="assets/data/written-ch6.json"></div>
+          <p class="written-feature-foot">
+            <a class="btn" href="ch6.html#written">Full Ch6 notes／完整 Ch6 筆記 →</a>
+          </p>
+        </section>
+
         <section class="card" aria-labelledby="how-heading">
           <h2 id="how-heading">How to use</h2>
           <div class="en">
@@ -37,11 +53,11 @@
               <li>Read the in-page <strong>PPT對照</strong> cards (EN first, ZH support). There is no PPT download.</li>
               <li>Work the <strong>MCQ drill</strong> (options a–e, including All Above / None Above). Check immediately and read the annotation.</li>
               <li>Missed items are saved to the <a href="practice.html">Wrong-Question Book</a>. Re-drill them before the exam.</li>
-              <li>Ch6 is the only chapter with a written question. Practice the marking points and bilingual model answers.</li>
+              <li>The <a href="#must-written">必出 written block</a> at the top of this home page is the exam-critical Ch6 essay — memorise the 4+4 points first.</li>
             </ol>
           </div>
           <p class="zh">
-            按章複習：先看本章概覽與關鍵詞，再讀頁內 PPT 對照卡（不用下載），最後做選擇題。錯題會存進錯題本。只有 Ch6 有申論題，請對照給分點與中英範答。
+            按章複習：概覽 → 關鍵詞 → PPT 對照 → MCQ。錯題入錯題本。首頁最上嘅「必出申論」最緊要——先背晒 a/b 各四點。
           </p>
         </section>
 
@@ -120,8 +136,12 @@
       </main>
     </div>
     <script src="assets/js/site.js"></script>
+    <script src="assets/js/written.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
+        const writtenRoot = document.getElementById("written-root");
+        if (writtenRoot) mountWritten(writtenRoot, writtenRoot.dataset.written);
+
         const p = CISC.getProgress();
         for (let i = 1; i <= 6; i++) {
           const el = document.getElementById("progress-ch" + i);
