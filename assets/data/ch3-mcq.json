@@ -1,0 +1,869 @@
+{
+  "chapter": 3,
+  "questions": [
+    {
+      "id": "ch3-q01",
+      "stem_en": "For a practical application, the lecture says the agent that is actually used is:",
+      "stem_zh": "對一個實務應用，講義說真正會用的代理人是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A reflex agent, because being fast makes it the right choice for every application",
+          "text_zh": "Reflex agent，因為它快，所以任何應用都該用它"
+        },
+        {
+          "key": "b",
+          "text_en": "A goal-based or utility-based agent, which can be implemented by a search tree",
+          "text_zh": "Goal-based 或 utility-based agent，可以用一棵 search tree 實現"
+        },
+        {
+          "key": "c",
+          "text_en": "A lookup table from every percept sequence to an action",
+          "text_zh": "一張把每條感知序列對到一個行動的 lookup table"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The chapter opens on the rational agent. Reflex agents are mostly not used: they are fast, but only for very simple applications. A practical application uses a goal-based or utility-based agent, and that agent can be implemented by a search tree. The lookup table is Chapter 2’s rejected way to fill the “?”, not this chapter’s implementation. Speed alone does not make the reflex agent the practical choice.",
+      "explain_zh": "本章一開始仍是理性代理人。Reflex agent 大多不用：它們快，但只適合非常簡單的應用。實務應用用 goal-based 或 utility-based agent，而這種代理人可以用搜尋樹實現。Lookup table 是 Ch2 否決掉的「？」做法，不是本章的實現。只因為快，並不能讓 reflex agent 成為實務上的選擇。",
+      "tags": ["goal-based", "search-tree"]
+    },
+    {
+      "id": "ch3-q02",
+      "stem_en": "In a goal-based agent, the first step the lecture names is:",
+      "stem_zh": "對 goal-based agent，講義點名的第一步是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Expanding the deepest node in the tree",
+          "text_zh": "擴展樹裡最深的節點"
+        },
+        {
+          "key": "b",
+          "text_en": "Goal formulation: define or describe a set of goal states G",
+          "text_zh": "Goal formulation：定義或描述一組目標狀態 G"
+        },
+        {
+          "key": "c",
+          "text_en": "Building the closed list of expanded nodes",
+          "text_zh": "建立已擴展節點的 closed list"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The agent is given an initial state S from the percept, a set of goal states G from the objectives, and a list of possible actions. It wants a sequence of actions. The slide writes Goal = Actions(Initial state). The first step is goal formulation: define or describe G. The next step defines the actions, the operators that cause transitions between states. Expanding nodes and the closed list come after a problem exists.",
+      "explain_zh": "代理人拿到來自感知的初始狀態 S、來自目標的一組目標狀態 G，以及一張可能行動的清單。它要的是一串行動。投影片寫成 Goal = Actions(Initial state)。第一步是 goal formulation：定義或描述 G。下一步才定義行動，也就是造成狀態轉移的算子。擴展節點和 closed list 都是問題已經寫好之後的事。",
+      "tags": ["goal-formulation"]
+    },
+    {
+      "id": "ch3-q03",
+      "stem_en": "How does the lecture build the search tree for a large problem?",
+      "stem_zh": "講義怎樣為一個大問題建造搜尋樹？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "List every state by hand, including a problem of 1 billion nodes",
+          "text_zh": "把每個狀態用手列出，包括 10 億個節點的問題"
+        },
+        {
+          "key": "b",
+          "text_en": "Store only the root, and never generate a successor",
+          "text_zh": "只儲存根節點，永遠不生成後繼"
+        },
+        {
+          "key": "c",
+          "text_en": "A tree of about 100 nodes can be listed by hand. A billion cannot. States are generated at run time: new states = action(old states)",
+          "text_zh": "大約 100 個節點的樹可以手寫。十億個不行。狀態在執行時生成：新狀態 = action(舊狀態)"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "Initial state + actions + goal states make a search tree. The lecture also writes Search Tree = {States, Actions} and calls that formulation the agent program. Small trees, about 100 nodes, can be written out. A billion nodes cannot. For a large problem, states are generated while the program runs. New states = action(old states). The examples are A = up(S), B = left(S), C = right(S), and right([1,0,0]) → [0,1,0].",
+      "explain_zh": "初始狀態 + 行動 + 目標狀態構成一棵搜尋樹。講義也寫成 Search Tree = {States, Actions}，並稱這個寫法就是 agent program。小樹，大約 100 個節點，可以寫出來。十億個節點不行。大問題的狀態是程式執行時才生成的。新狀態 = action(舊狀態)。例子是 A = up(S)、B = left(S)、C = right(S)，以及 right([1,0,0]) → [0,1,0]。",
+      "tags": ["search-tree", "state-generation"]
+    },
+    {
+      "id": "ch3-q04",
+      "stem_en": "Which claim about a solution matches the lecture?",
+      "stem_zh": "哪一句關於「解」的說法符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The solution is whichever node has the greatest depth",
+          "text_zh": "解就是深度最大的那個節點"
+        },
+        {
+          "key": "b",
+          "text_en": "There is only one path to G, so the agent never compares action sequences",
+          "text_zh": "到 G 只有一條路徑，所以代理人從不比較行動序列"
+        },
+        {
+          "key": "c",
+          "text_en": "The closed list is the solution",
+          "text_zh": "Closed list 就是解"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "e",
+      "explain_en": "None of a–c matches the slides. Many paths can reach the same goal G. At a node there are several options. The agent examines possible action sequences and chooses the best. That best sequence is a list of actions, called the solution, for example {up, left}. Depth is one field of a node, not the solution. The closed list stores expanded nodes so that repeats can be discarded.",
+      "explain_zh": "a 到 c 都不符合投影片。很多條路徑都能到達同一個目標 G。一個節點上有多個選項。代理人檢查可能的行動序列，選出最好的。那一串最好的行動就叫作解，例子是 {up, left}。深度是節點的一個欄位，不是解本身。Closed list 存放已擴展的節點，用來丟掉重複的狀態。",
+      "tags": ["solution"]
+    },
+    {
+      "id": "ch3-q05",
+      "stem_en": "A well-defined problem has four components. Which of the following is NOT one of them?",
+      "stem_zh": "一個定義良好的問題有四個組成部分。下列哪一項不屬於這四項？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The initial state, where the agent starts",
+          "text_zh": "初始狀態，代理人從哪裡開始"
+        },
+        {
+          "key": "b",
+          "text_en": "The successor function, the set of possible actions",
+          "text_zh": "後繼函數，可能行動的集合"
+        },
+        {
+          "key": "c",
+          "text_en": "A heuristic h(n) that estimates the remaining cost from the current state to the goal",
+          "text_zh": "Heuristic h(n)，估計從當前狀態到目標還剩多少代價"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The four components are the initial state, the successor function, the goal test, and the path cost g. Options a and b are the first two. The goal test and g are still required, so “None Above” is wrong: c really is the outsider. A heuristic estimate of remaining cost is informed search, which this lecture postpones to Chapter 4. Uninformed search is defined by having no information about the number of steps or the path cost from the current state to the goal.",
+      "explain_zh": "四項是初始狀態、後繼函數、目標測試，以及路徑代價 g。a 和 b 是前兩項。目標測試和 g 仍然要算進去，所以不能選「以上皆非」：c 確實是外來的。估計剩餘代價的 heuristic 是 informed search，講義把它留到 Ch4。Uninformed search 的定義就是：不知道從當前狀態到目標還有多少步，也不知道還有多少路徑代價。",
+      "tags": ["formulation", "heuristic"]
+    },
+    {
+      "id": "ch3-q06",
+      "stem_en": "The initial state and the successor function together define:",
+      "stem_zh": "初始狀態和後繼函數合在一起定義的是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Only the path cost g",
+          "text_zh": "只有路徑代價 g"
+        },
+        {
+          "key": "b",
+          "text_en": "The state space: the whole search tree, every state reachable from the initial state",
+          "text_zh": "狀態空間：整棵搜尋樹，從初始狀態到得了的每一個狀態"
+        },
+        {
+          "key": "c",
+          "text_en": "Whether the environment is stochastic",
+          "text_zh": "環境是不是隨機的"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The slide says these two items define the state space: the whole search tree, the set of all states reachable from the initial state. A path in that space is any sequence of actions leading from one state to another, for example {up, left}. Path cost is component 4, a separate function. A stochastic environment is one this chapter’s formulation is not built for. The suitable environments are static, fully observable, discrete, and deterministic.",
+      "explain_zh": "投影片說這兩項定義狀態空間：整棵搜尋樹，也就是從初始狀態到得了的全部狀態。空間裡的一條路徑是從一個狀態到另一個狀態的任何行動序列，例如 {up, left}。路徑代價是第 4 項，是另一個函數。隨機環境不是本章這個寫法要處理的。適用的環境是靜態、完全可觀察、離散、確定。",
+      "tags": ["state-space"]
+    },
+    {
+      "id": "ch3-q07",
+      "stem_en": "Why does the lecture use a goal test instead of a written-out list of goal states?",
+      "stem_zh": "為什麼講義用目標測試，而不是把目標狀態全部寫出來？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Sometimes the goal is a property and the states cannot be listed. In chess the agent wins by capturing the opponent’s king on the next move, no matter what the opponent does",
+          "text_zh": "有時目標是一種性質，狀態列不出來。西洋棋裡，下一步吃掉對方的王就算贏，無論對方怎麼走"
+        },
+        {
+          "key": "b",
+          "text_en": "The goal test replaces the initial state",
+          "text_zh": "目標測試取代初始狀態"
+        },
+        {
+          "key": "c",
+          "text_en": "The goal test is another name for the path cost g",
+          "text_zh": "目標測試是路徑代價 g 的另一個名字"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The goal test is applied to the current state to decide whether the agent is in a goal. The lecture asks why a test, rather than a list of goal states: sometimes the goal is described by properties and the states cannot be written out. Chess is the example: win by capturing the king on the next move, whatever the opponent does. The test does not replace the initial state, and it is not g. A solution is still a path from the initial state to a state that passes this test.",
+      "explain_zh": "目標測試套在當前狀態上，判斷代理人是不是已在目標裡。講義問為什麼用測試而不是列出目標狀態：因為目標有時用性質來描述，狀態寫不出來。例子是西洋棋：下一步吃掉王就算贏，無論對方怎麼走。這個測試不取代初始狀態，也不是 g。解仍然是從初始狀態走到一個通過這個測試的狀態的路徑。",
+      "tags": ["goal-test", "chess"]
+    },
+    {
+      "id": "ch3-q08",
+      "stem_en": "Which statements about path cost match the lecture?",
+      "stem_zh": "哪些關於路徑代價的說法符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "g assigns a numeric cost to each path, and the lecture calls it the performance measure",
+          "text_zh": "g 給每條路徑一個數字代價，講義稱它為 performance measure"
+        },
+        {
+          "key": "b",
+          "text_en": "The path cost is usually the sum of the step costs of the actions in the list",
+          "text_zh": "路徑代價通常是行動清單裡各步代價之和"
+        },
+        {
+          "key": "c",
+          "text_en": "The optimal solution is the solution with the lowest path cost among all solutions",
+          "text_zh": "最優解是所有解裡面路徑代價最低的那一個"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three are on the slides, so the answer is All Above. Component 4 asks whether the solution is the best and assigns a numeric cost, denoted g, which the lecture identifies with the performance measure. Usually that cost is the sum of the step costs. A solution is a path from the initial state to a state that satisfies the goal test. The optimal solution is the one with the lowest path cost. “Lowest path cost” is not the same claim as “shallowest path”; that second claim needs the BFS cost condition.",
+      "explain_zh": "三句都在投影片上，所以答案是以上皆是。第 4 項問這個解是不是最好的，並給出一個數字代價，記作 g，講義把它等同於 performance measure。這個代價通常是各步代價之和。解是從初始狀態走到一個滿足目標測試的狀態的路徑。最優解是路徑代價最低的那條。「路徑代價最低」和「最淺」不是同一句話；後者還要加上 BFS 的代價條件。",
+      "tags": ["path-cost", "optimality"]
+    },
+    {
+      "id": "ch3-q09",
+      "stem_en": "This search agent works only on the easiest environments. Which property is NOT one of the four the lecture requires?",
+      "stem_zh": "這種搜尋代理人只能處理最容易的環境。下列哪一項不是講義要求的四個性質之一？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Static: during formulation and solution, changes in the environment over time can be ignored",
+          "text_zh": "靜態：在寫問題和找解時，可以不理會環境隨時間的變化"
+        },
+        {
+          "key": "b",
+          "text_en": "Fully observable: the agent knows its initial state",
+          "text_zh": "完全可觀察：代理人知道自己的初始狀態"
+        },
+        {
+          "key": "c",
+          "text_en": "Stochastic: the effect of an action is uncertain",
+          "text_zh": "隨機：一個行動的效果不確定"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The four suitable properties are static, fully observable, discrete, and deterministic. Discrete means a finite number of actions can be defined. Deterministic means every action’s effect is known and certain; the example is up: S → A, with no other result. Stochastic is the opposite of deterministic, so it is the property this setup does not allow. a and b are on the list. The other two, discrete and deterministic, are required as well, which is why the answer is not “None Above.”",
+      "explain_zh": "四個適用性質是靜態、完全可觀察、離散、確定。離散是指可以定義有限個行動。確定是指每個行動的效果都已知而且確定；例子是 up: S → A，沒有別的結果。隨機和確定相反，所以不在這個設定裡。a 和 b 都在清單上。另外兩項，離散和確定，也是必需的，所以答案不是「以上皆非」。",
+      "tags": ["environment"]
+    },
+    {
+      "id": "ch3-q10",
+      "stem_en": "Which vacuum-world formulation matches the lecture?",
+      "stem_zh": "哪一個吸塵機世界的寫法符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Any initial state; 4 actions (left, right, suck, noOp); goal “clean up all dirt,” with goal states {7, 8}; 8 states; each step costs 1 and noOp costs 0",
+          "text_zh": "初始狀態任意；4 個行動（left、right、suck、noOp）；目標是清掉所有灰塵，目標狀態 {7, 8}；8 個狀態；每步代價 1，noOp 代價 0"
+        },
+        {
+          "key": "b",
+          "text_en": "100 states, and noOp costs the same as every other action",
+          "text_zh": "100 個狀態，而且 noOp 的代價和其他每個行動一樣"
+        },
+        {
+          "key": "c",
+          "text_en": "The only action is Suck, and there is no goal",
+          "text_zh": "唯一的行動是 Suck，而且沒有目標"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The vacuum formulation on the slide: initial state Any; four actions, left, right, suck, and noOp; the goal is to clean up all the dirt, and the goal states are {7, 8}; each step costs 1 and noOp costs 0; there are 8 states. b and c contradict those figures. The state diagram is a picture. The text does not label states 1 through 6, so those labels are not part of the answer. The actions are the same four as in Chapter 2; what is new is the search numbering and the path cost.",
+      "explain_zh": "投影片上的吸塵機寫法：初始狀態任意；四個行動 left、right、suck、noOp；目標是清掉所有灰塵，目標狀態是 {7, 8}；每步代價 1，noOp 代價 0；共 8 個狀態。b 和 c 跟這些數字矛盾。狀態圖是一張圖。文字沒有標出狀態 1 到 6，所以那些標籤不是答案的一部分。四個行動和 Ch2 相同；新的是搜尋用的編號和路徑代價。",
+      "tags": ["vacuum", "formulation"]
+    },
+    {
+      "id": "ch3-q11",
+      "stem_en": "In the 8-puzzle formulation, which claim is correct?",
+      "stem_zh": "在八碼問題的寫法裡，哪一句是對的？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A numbered tile may move into any square, including a square that is already occupied",
+          "text_zh": "有數字的牌可以移到任何一格，包括已經有牌的格子"
+        },
+        {
+          "key": "b",
+          "text_en": "The blank moves Left, Right, Up, or Down. The goal test checks that the current state matches the goal configuration. Each step costs 1, so the path cost is the length of the path",
+          "text_zh": "空白格向 Left、Right、Up 或 Down 移動。目標測試檢查當前狀態是否等於目標配置。每步代價 1，所以路徑代價就是路徑長度"
+        },
+        {
+          "key": "c",
+          "text_en": "The path cost is always 0, as on the 8-queens slide",
+          "text_zh": "路徑代價永遠是 0，和八皇后那一頁一樣"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "Initial state: any state in the state space. Successor function: the blank moves Left, Right, Up, or Down. Goal test: the current state matches the goal configuration. Path cost: each step costs 1, so the path cost equals the length of the path. A state specifies where each of the eight tiles and the blank sit in the nine squares. Moving a numbered tile into an occupied square is not the successor. Path cost 0 is the 8-queens formulation, not this one.",
+      "explain_zh": "初始狀態：狀態空間裡的任何狀態。後繼函數：空白格向 Left、Right、Up 或 Down 移動。目標測試：當前狀態與目標配置一致。路徑代價：每步 1，所以路徑代價等於路徑長度。一個狀態要標明八塊牌和空白格在九格裡的位置。把有數字的牌移進已佔用的格子，不是這個後繼函數。路徑代價 0 是八皇后的寫法，不是八碼。",
+      "tags": ["eight-puzzle"]
+    },
+    {
+      "id": "ch3-q12",
+      "stem_en": "The two 8-queens formulations share which properties?",
+      "stem_zh": "八皇后的兩種寫法共用哪些性質？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Goal test: 8 queens on the board, none attacking another. Path cost: zero",
+          "text_zh": "目標測試：棋盤上有 8 個皇后，互不攻擊。路徑代價：0"
+        },
+        {
+          "key": "b",
+          "text_en": "Both start from an empty board and add one queen at a time",
+          "text_zh": "兩者都從空棋盤開始，一次加一個皇后"
+        },
+        {
+          "key": "c",
+          "text_en": "Both have about 2^48 states",
+          "text_zh": "兩者都有大約 2^48 個狀態"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The lecture says the two formulations share the goal test (8 queens, not attacking each other) and a path cost of zero. They do not share the start state or the size. Incremental formulation starts from an empty board and adds a queen; its state space is 64×63×…×57 ≈ 2^48, which the slide calls 256 Tera states. Complete-state formulation starts with all 8 queens already on the board. “All Above” would drag in those two false shared-property claims.",
+      "explain_zh": "講義說兩種寫法共用目標測試（8 個皇后，互不攻擊）和路徑代價 0。它們不共用起點，也不共用狀態數。增量式從空棋盤開始，每次加一個皇后；狀態空間是 64×63×…×57 ≈ 2^48，投影片稱為 256 Tera 個狀態。完整狀態式一開始 8 個皇后就都在棋盤上。「以上皆是」會把後面兩個錯誤的「共同性質」也算進去。",
+      "tags": ["eight-queens"]
+    },
+    {
+      "id": "ch3-q13",
+      "stem_en": "What does the lecture conclude from the two 8-queens formulations?",
+      "stem_zh": "講義從八皇后的兩種寫法得出什麼結論？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The two formulations have the same number of states, so the choice does not matter",
+          "text_zh": "兩種寫法的狀態數相同，所以選哪一種都沒差"
+        },
+        {
+          "key": "b",
+          "text_en": "The incremental formulation has at most 7! = 5040 states",
+          "text_zh": "增量式最多只有 7! = 5040 個狀態"
+        },
+        {
+          "key": "c",
+          "text_en": "The correct formulation changes the size of the search space a great deal: incremental is about 2^48 states, and complete-state is at most 7! = 5040 ≈ 2^12",
+          "text_zh": "正確的寫法會讓搜尋空間的大小差很多：增量式約 2^48 個狀態，完整狀態式最多 7! = 5040 ≈ 2^12"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "Incremental: states are arrangements of 0 to 8 queens, the initial state is the empty board, and the successor adds a queen to any empty square. The slide’s size is 64×63×62×61×60×59×58×57 ≈ 2^48, called 256 Tera states. Complete-state: start with all 8 queens and move them individually. The operator moves an attacked queen to a row that is not attacked. At most 7! = 5040 ≈ 2^12 states. The slide’s states for that formulation are arrangements of 8 queens, one per column, in the leftmost columns. The conclusion is that the formulation changes the size of the search space. Option b swaps the two sizes.",
+      "explain_zh": "增量式：狀態是 0 到 8 個皇后的擺法，初始狀態是空棋盤，後繼是把一個皇后加到任何空格。投影片的大小是 64×63×…×57 ≈ 2^48，稱為 256 Tera 個狀態。完整狀態式：一開始 8 個皇后都在棋盤上，再逐個移動。算子把一個被攻擊的皇后移到不被攻擊的一列。最多 7! = 5040 ≈ 2^12 個狀態。那種寫法的狀態，投影片寫成 8 個皇后、每列一個、在最左那些列上的擺法。結論是寫法會改變搜尋空間的大小。b 把兩個大小對調了。",
+      "tags": ["eight-queens", "formulation"]
+    },
+    {
+      "id": "ch3-q14",
+      "stem_en": "In the lecture’s search-tree vocabulary, the fringe is:",
+      "stem_zh": "按講義的搜尋樹用語，fringe 是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Every node that has already been expanded",
+          "text_zh": "每一個已經擴展過的節點"
+        },
+        {
+          "key": "b",
+          "text_en": "The closed list",
+          "text_zh": "Closed list"
+        },
+        {
+          "key": "c",
+          "text_en": "The unexpanded leaf nodes",
+          "text_zh": "還沒擴展的葉節點"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "Expanding (擴展) applies the successor function to the current state and generates a new set of states. The picture is S → {A, B, C}, then A → G and B → G. Leaf nodes are states with no successors (G on that picture), or states that have not yet been expanded. The fringe is the unexpanded leaf nodes; the slide marks C. The closed list, introduced later, stores expanded nodes so a repeat can be discarded. The fringe is the opposite of “already expanded.”",
+      "explain_zh": "擴展是把後繼函數用在當前狀態上，生出一組新狀態。圖是 S → {A, B, C}，然後 A → G、B → G。葉節點是沒有後繼的狀態（圖上的 G），或還沒擴展的狀態。Fringe 就是還沒擴展的葉節點；投影片把 C 標出來。Closed list 是後面才出現的，存放已擴展的節點，對上了就丟掉。Fringe 和「已經擴展」相反。",
+      "tags": ["fringe", "expanding"]
+    },
+    {
+      "id": "ch3-q15",
+      "stem_en": "A node has five components. Which of the following is NOT one of them?",
+      "stem_zh": "一個節點有五個組成部分。下列哪一項不屬於這五項？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "STATE, PARENT-NODE, and ACTION, the action applied to the parent to generate this node",
+          "text_zh": "STATE、PARENT-NODE，以及 ACTION（用在父節點上、生出這個節點的那個行動）"
+        },
+        {
+          "key": "b",
+          "text_en": "PATH-COST g(n), the cost from the initial state to this node, and DEPTH, the number of steps from the initial state",
+          "text_zh": "PATH-COST g(n)，從初始狀態到這個節點的代價；以及 DEPTH，從初始狀態算起的步數"
+        },
+        {
+          "key": "c",
+          "text_en": "A heuristic estimate of the cost from this node to the goal",
+          "text_zh": "從這個節點到目標的 heuristic 估計"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The five components are STATE (which state this is in the state space), PARENT-NODE (which node generated it), ACTION (which action on the parent generated it), PATH-COST g(n) from the initial state to n, and DEPTH (the number of steps from the initial state). a and b together are those five fields. A heuristic estimate of the cost still to come is Chapter 4, so c is the item that is not on the node. DEPTH and g(n) are equal only when every step costs 1. That is the 8-puzzle case and the IDS optimality condition, not a general fact.",
+      "explain_zh": "五項是 STATE（狀態空間裡的哪一個狀態）、PARENT-NODE（由哪個節點生出）、ACTION（父節點上用了哪個行動）、PATH-COST g(n)（從初始狀態到 n 的代價）、DEPTH（從初始狀態算起的步數）。a 和 b 合起來就是這五項。還沒走的那段代價的 heuristic 估計是 Ch4，所以 c 不在節點上。只有每步代價都是 1 時，DEPTH 和 g(n) 才相等。那是八碼的情況，也是 IDS 最優的條件，不是普遍事實。",
+      "tags": ["node"]
+    },
+    {
+      "id": "ch3-q16",
+      "stem_en": "Why does every search strategy in this lecture use a queue?",
+      "stem_zh": "為什麼講義裡的每一種搜尋策略都用一個 queue？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The fringe has to be stored, and the queue is that store. Strategies differ in which node the queue hands over next",
+          "text_zh": "Fringe 必須有地方存放，queue 就是那個地方。各種策略的差別在於 queue 下一個交出哪個節點"
+        },
+        {
+          "key": "b",
+          "text_en": "The queue replaces the goal test",
+          "text_zh": "Queue 取代目標測試"
+        },
+        {
+          "key": "c",
+          "text_en": "A queue is used only by bidirectional search",
+          "text_zh": "只有雙向搜尋才用 queue"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The fringe is organized by storing it in a queue, and the lecture says every search strategy uses a queue for that purpose. The shared strategy is: choose one node to expand, and if that choice is wrong, keep the others for later. What differs is which node is chosen first. A choice close to the goal means less work and a faster search. The queue does not replace the goal test, and it is not reserved for bidirectional search. BFS hands the queue over FIFO. DFS hands it over LIFO, which the lecture also describes as a stack.",
+      "explain_zh": "Fringe 靠一個 queue 來整理，講義說每一種搜尋策略都為此使用 queue。共同的策略是：選一個節點來擴展，選錯了就把其餘的留到以後。差別在於先選哪一個。選得靠近目標，工作就少、搜尋就快。Queue 不取代目標測試，也不是雙向搜尋專用。BFS 以先進先出交出節點。DFS 以後進先出交出，講義也把它說成一個堆疊。",
+      "tags": ["queue", "fringe"]
+    },
+    {
+      "id": "ch3-q17",
+      "stem_en": "Uninformed search, as this lecture defines it, means:",
+      "stem_zh": "按本課的定義，uninformed search 是指：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The search uses a heuristic from the current state toward the goal, and that is the topic of this chapter",
+          "text_zh": "搜尋用一個從當前狀態指向目標的 heuristic，而且這就是本章的主題"
+        },
+        {
+          "key": "b",
+          "text_en": "The state space is searched with no information about the remaining steps or the path cost to the goal. Heuristic search is Chapter 4",
+          "text_zh": "搜尋狀態空間時，沒有關於剩餘步數或到目標的路徑代價的資訊。Heuristic search 是 Ch4"
+        },
+        {
+          "key": "c",
+          "text_en": "The search refuses to expand any node",
+          "text_zh": "搜尋拒絕擴展任何節點"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "Uninformed search goes through the state space blindly. The whole tree is built and searched, because there is no information about the number of steps or the path cost from the current state to the goal, and so no guidance toward the goal. Informed search, also called heuristic search, uses information from the current state and is postponed to Chapter 4. The uninformed list is BFS, with UCS as a variant; DFS, with DLS, IDS, and ILS as variants; and bidirectional search. Refusing to expand nodes is not a strategy on that list.",
+      "explain_zh": "Uninformed search 盲目走過狀態空間。整棵樹都要建造並搜尋，因為不知道從當前狀態到目標還有多少步或多少路徑代價，也就沒有朝向目標的指引。Informed search 又叫 heuristic search，用的是當前狀態的資訊，講義把它留到 Ch4。Uninformed 的清單是 BFS（變體 UCS）、DFS（變體 DLS、IDS、ILS），以及雙向搜尋。拒絕擴展節點不是這張清單上的策略。",
+      "tags": ["uninformed", "informed"]
+    },
+    {
+      "id": "ch3-q18",
+      "stem_en": "Which description of breadth-first search matches the lecture?",
+      "stem_zh": "哪一段對廣度優先搜尋的描述符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The root is expanded first (FIFO), then the nodes the root generated, then their successors. The queue sketch is {A}, {B, C}, {C, D, E}, {D, E, F, G}",
+          "text_zh": "先擴展根（FIFO），再擴展根生出的節點，然後是它們的後繼。隊列草圖是 {A}、{B, C}、{C, D, E}、{D, E, F, G}"
+        },
+        {
+          "key": "b",
+          "text_en": "BFS is complete. It is optimal if the path cost is a non-decreasing function of the depth of the node",
+          "text_zh": "BFS 是完整的。若路徑代價是節點深度的非遞減函數，它就是最優的"
+        },
+        {
+          "key": "c",
+          "text_en": "If the branching factor b is large, time and space are enormous even for a small instance such as chess. The slide assumes b = 10, 10,000 nodes per second, and 1 KB per node",
+          "text_zh": "分支因子 b 很大時，連棋這種不大的例子，時間和空間都極大。投影片假設 b = 10、每秒 10,000 個節點、每個節點 1 KB"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three match the BFS slides, so the answer is All Above. FIFO expands level by level, which is why BFS finds the shallowest goal. It is complete: a solution is found eventually. Optimality needs path cost to be a non-decreasing function of depth. The disadvantage is time and space when b is large. The rows of numbers under b = 10 are a figure. The extract states the assumptions (b = 10, 10,000 nodes per second, 1 KB each) and not the cell values, so those cells are not part of the claim.",
+      "explain_zh": "三句都符合 BFS 的投影片，所以答案是以上皆是。FIFO 一層一層擴展，所以 BFS 找到的是最淺的目標。它是完整的：解最終會找到。最優性要求路徑代價是深度的非遞減函數。缺點是 b 很大時的時間和空間。b = 10 下面的數字行是一張圖。文字稿只寫了假設（b = 10、每秒 10,000 個節點、每個 1 KB），沒有格子裡的數字，所以那些格子不在這句話裡。",
+      "tags": ["bfs", "completeness", "optimality"]
+    },
+    {
+      "id": "ch3-q19",
+      "stem_en": "Uniform-cost search differs from BFS because:",
+      "stem_zh": "一致代價搜尋和 BFS 的差別在於：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "UCS expands the deepest node, in the same way DFS does",
+          "text_zh": "UCS 擴展最深的節點，和 DFS 一樣"
+        },
+        {
+          "key": "b",
+          "text_en": "BFS finds the shallowest goal, which is least-cost only when every step cost is equal. UCS always expands the node with the lowest path cost g(n)",
+          "text_zh": "BFS 找到最淺的目標；只有每步代價都相等時，那才是最低代價。UCS 總是擴展路徑代價 g(n) 最低的節點"
+        },
+        {
+          "key": "c",
+          "text_en": "UCS is the method to choose when operators have negative cost",
+          "text_zh": "算子有負代價時，就該選 UCS"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "BFS finds the shallowest goal state, not necessarily the least-cost solution, and the two coincide only when all step costs are equal. UCS modifies the breadth-first strategy by always expanding the lowest-cost node, measured by g(n). The next slide says the first solution found is guaranteed to be the cheapest, and it adds “least in depth (the same as BFS),” restricted to a non-decreasing path cost. Negative-cost operators are unsuitable, so c is the opposite of the slide. UCS is not deepest-first.",
+      "explain_zh": "BFS 找到的是最淺的目標狀態，不一定是代價最低的解；只有每步代價都相等時，兩者才重合。UCS 修改 BFS：總是擴展代價最低的節點，用 g(n) 來量。下一頁說第一個找到的解保證最便宜，並加上「深度也最小（和 BFS 一樣）」，限制是路徑代價不下降。負代價的算子不適用，所以 c 和投影片相反。UCS 也不是「最深優先」。",
+      "tags": ["ucs", "bfs"]
+    },
+    {
+      "id": "ch3-q20",
+      "stem_en": "Which claim about depth-first search does NOT match the lecture?",
+      "stem_zh": "下列哪一句關於深度優先搜尋的說法不符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "DFS always expands a node at the deepest level (LIFO). A dead end is a leaf that is not the goal, and the search then returns to a shallower level",
+          "text_zh": "DFS 總是擴展最深層的一個節點（LIFO）。死路是還沒到目標的葉節點，然後搜尋退回較淺的一層"
+        },
+        {
+          "key": "b",
+          "text_en": "DFS is not complete if a path is infinite or looping, because that path never fails and another option is never tried. DFS is not optimal",
+          "text_zh": "若路徑無限或打圈，DFS 就不完整，因為那條路徑永遠不會失敗，也就不會去試另一個選項。DFS 不最優"
+        },
+        {
+          "key": "c",
+          "text_en": "DFS guarantees the optimal solution whenever every step costs 1",
+          "text_zh": "只要每步代價是 1，DFS 就保證得到最優解"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "a and b are the DFS slides. The structure works like a stack: {A}, {B, C}, {D, E, C}, {H, I, E, C}, {I, E, C}, {E, C}. DFS is not complete, because an infinite or looping path never fails and the search never goes back. It is not optimal: it does not guarantee the best solution. It does reasonably overcome the time and space cost of BFS. Backtracking search, as in Prolog, generates only one successor on expansion rather than all of them, and uses less memory. Option c is the IDS condition (step cost 1), not a DFS guarantee. “All Above” would include that false claim.",
+      "explain_zh": "a 和 b 是 DFS 的投影片。這個結構像堆疊：{A}、{B, C}、{D, E, C}、{H, I, E, C}、{I, E, C}、{E, C}。DFS 不完整，因為無限或打圈的路徑永遠不會失敗，搜尋也不會退回去。它不最優：不保證最好的解。它確實相當程度地減輕了 BFS 的時間和空間負擔。回溯搜尋（如 Prolog）在擴展時只生成一個後繼，而不是全部，記憶體更少。c 是 IDS 的條件（步代價為 1），不是 DFS 的保證。「以上皆是」會把這句錯的也算進去。",
+      "tags": ["dfs"]
+    },
+    {
+      "id": "ch3-q21",
+      "stem_en": "Depth-limited search, in the lecture’s own wording, is:",
+      "stem_zh": "按講義自己的說法，深度限制搜尋是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "DFS with a predefined maximum depth d. Too small, and no solution is found; too large, and the DFS problems return. The lecture still calls the search complete because the tree is limited, and says it is not optimal",
+          "text_zh": "加上預先定好的最大深度 d 的 DFS。太小就找不到解；太大就回到 DFS 的問題。講義仍說搜尋完整，因為樹的大小有限，並且說它不最優"
+        },
+        {
+          "key": "b",
+          "text_en": "A search that is optimal for every choice of d",
+          "text_zh": "無論 d 選多少都最優的搜尋"
+        },
+        {
+          "key": "c",
+          "text_en": "The same algorithm as iterative deepening, because d increases automatically from 0",
+          "text_zh": "和迭代加深是同一個演算法，因為 d 會從 0 自動增加"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "DLS is depth-first search plus a fixed maximum depth. Choosing d is hard: too small means no solution is found, and too large means the DFS problems remain. The lecture then says the search is complete because the size of the tree is limited, but still not optimal. That word “complete” sits next to the sentence that a too-small limit finds nothing. Answer the sentence the question uses. DLS is not optimal for an arbitrary d, and it is not IDS. IDS is the later variant that does not fix d in advance and tries 0, then 1, then 2.",
+      "explain_zh": "DLS 是深度優先搜尋加上一個固定的最大深度。d 不好選：太小就找不到解，太大就仍有 DFS 的問題。講義接著說，因為樹的大小有限，搜尋是完整的，但仍然不最優。「完整」這個詞旁邊，就是「上限太小就找不到解」那一句。題目用哪一句，就答哪一句。DLS 不是對任意的 d 都最優，也不是 IDS。IDS 是後面那個不預先固定 d、從 0 再 1 再 2 試下去的變體。",
+      "tags": ["dls"]
+    },
+    {
+      "id": "ch3-q22",
+      "stem_en": "Which statements about iterative deepening search are true on the slides?",
+      "stem_zh": "哪些關於迭代加深搜尋的說法在投影片上是對的？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The depth limit is not fixed. IDS tries d = 0, then 1, then 2, and so on, and it combines the benefits of DFS and BFS",
+          "text_zh": "深度上限不固定。IDS 先試 d = 0，再 1，再 2，依此類推，並且結合 DFS 和 BFS 的好處"
+        },
+        {
+          "key": "b",
+          "text_en": "IDS is complete, and it is optimal if the only step cost used is 1",
+          "text_zh": "IDS 是完整的；若步代價只有 1，它就是最優的"
+        },
+        {
+          "key": "c",
+          "text_en": "Time and space are reasonable. IDS suits a large search space whose solution depth is unknown",
+          "text_zh": "時間和空間合理。IDS 適合搜尋空間大、而且解的深度未知的問題"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three bullets are the IDS slides, so the answer is All Above. IDS is the strategy to name when the space is large and the depth of the solution is unknown, provided the step cost is 1 if you also need optimality. ILS is the neighbour, not a synonym: IDS limits by depth d and assumes step cost 1; ILS limits by a path cost p. ILS is an iterative uniform-cost search. It keeps the advantages of UCS and avoids UCS’s memory requirement, and the lecture says it incurs a substantial computation cost compared with UCS. The slide marks Cost < p against Cost ≥ p.",
+      "explain_zh": "三句都是 IDS 的投影片，所以答案是以上皆是。空間大、解的深度未知時，要點名的就是 IDS；若還要求最優，步代價得是 1。ILS 是旁邊的一種，不是同義詞：IDS 用深度 d 做上限，並假設步代價為 1；ILS 用路徑代價 p 做上限。ILS 是迭代版的 UCS。它保住 UCS 的優點，避開 UCS 的記憶體需求，講義說它的計算量比 UCS 大很多。投影片把 Cost < p 和 Cost ≥ p 對著寫。",
+      "tags": ["ids", "ils"]
+    },
+    {
+      "id": "ch3-q23",
+      "stem_en": "Which statements about iterative lengthening and bidirectional search match the lecture?",
+      "stem_zh": "哪些關於迭代加長和雙向搜尋的說法符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "ILS limits the search by a path cost p. It is an iterative uniform-cost search: it keeps the advantages of UCS, avoids UCS’s memory requirement, and spends more computation than UCS",
+          "text_zh": "ILS 用路徑代價 p 限制搜尋。它是迭代版的 UCS：保住 UCS 的優點，避開 UCS 的記憶體需求，計算量卻比 UCS 更大"
+        },
+        {
+          "key": "b",
+          "text_en": "Bidirectional search runs forward from the initial state and backward from the goal, and stops when the two searches meet",
+          "text_zh": "雙向搜尋從初始狀態向前、從目標向後，兩個搜尋相遇就停"
+        },
+        {
+          "key": "c",
+          "text_en": "Searching backward is difficult: there may be many goal states, and if G = f(B) an inverse has to exist so the predecessors can be computed",
+          "text_zh": "向後搜很難：目標狀態可能很多；若 G = f(B)，必須有反函數，才算得出前驅"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three match the slides. ILS is the path-cost version of the iterative idea. The slide contrasts Cost < p with Cost ≥ p, and it says the extra computation, relative to UCS, is substantial. Bidirectional search is two simultaneous searches, not two forward BFS runs. The lecture’s difficulties are all about the backward direction: a huge set of goal states, the question of which actions produced the goal, and whether those actions reverse. Negative step costs are a UCS restriction, not a requirement for either of these two strategies.",
+      "explain_zh": "三句都符合投影片。ILS 是「迭代」這個想法的路徑代價版。投影片把 Cost < p 和 Cost ≥ p 對著寫，並說相對 UCS，多出來的計算量相當大。雙向搜尋是兩個同時進行的搜尋，不是把 BFS 向前跑兩次。講義指出的困難都在向後那一個方向：目標狀態非常多、是哪些行動產生了目標、以及這些行動能否逆轉。負的步代價是 UCS 的限制，不是這兩種策略的要求。",
+      "tags": ["ils", "bidirectional"]
+    },
+    {
+      "id": "ch3-q24",
+      "stem_en": "Which account of repeated states and of partial information matches the lecture?",
+      "stem_zh": "哪一段關於重複狀態和部分資訊的說明符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Only DFS can repeat a state. A sensorless problem still starts from one known initial state",
+          "text_zh": "只有 DFS 會重複狀態。沒有傳感器的問題仍然從一個已知的初始狀態出發"
+        },
+        {
+          "key": "b",
+          "text_en": "Repeated states can affect every strategy: they can loop forever, and a finite graph still becomes inefficient. In increasing difficulty the remedies are to refuse the parent, refuse an ancestor, and refuse any state already generated. The closed list stores expanded nodes. Separately: sensorless problems use a set of initial states and belief states; contingency problems interleave search and execute; exploration experiments with unknown states and actions and can damage the agent",
+          "text_zh": "重複狀態每種策略都可能碰到：它們可以讓搜尋永遠打圈，有限的圖也會變得沒有效率。處理方法由易到難是：拒絕父節點、拒絕祖先、拒絕任何已生成的狀態。Closed list 存放已擴展的節點。另外：sensorless 問題用一組初始狀態和 belief state；contingency 問題把搜尋和執行交錯進行；exploration 在未知的狀態和行動上做實驗，而且可能損壞代理人"
+        },
+        {
+          "key": "c",
+          "text_en": "The closed list stores the fringe, and exploration is safe because every action effect is already known",
+          "text_zh": "Closed list 存放的是 fringe，而 exploration 是安全的，因為每個行動的效果都已經知道"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "A repeated state was already encountered or expanded, even on another path. Every strategy can hit one. The path may become infinite and loop forever; even on a finite graph the search becomes much less efficient. Three remedies, in increasing difficulty: do not return to the state just left (refuse a successor equal to the parent); do not create cycles (refuse a successor equal to an ancestor); do not generate a state that has already been generated (check every expanded state, not only ancestors). The closed list stores every expanded node, and a match is discarded. It does not store the fringe. Incomplete knowledge, after the fully observable case, gives three types. Sensorless (conformant): no known initial state, so a set of possible starts, and each action maps that set to belief states. Contingency: effects are nondeterministic, so the agent interleaves search and execute instead of one “search, then execute.” Exploration: states and actions are both unknown; the agent experiments, and some actions can damage it. If it survives, it learns the environment for later problems.",
+      "explain_zh": "重複狀態是先前已經遇過或擴展過的狀態，哪怕在另一條路徑上。每種策略都可能碰到。路徑可能變成無限並永遠打圈；就算圖是有限的，搜尋也會變得非常沒有效率。三種處理，難度遞增：不要回到剛離開的狀態（拒絕與父節點相同的後繼）；不要造出環（拒絕與祖先相同的後繼）；不要生成已經生成過的狀態（不只要查祖先，還要查每一個已擴展的狀態）。Closed list 存放每一個已擴展的節點，對上了就丟掉。它不存放 fringe。在完全可觀察的情況之後，知識不完整有三類。Sensorless（conformant）：不知道初始狀態，所以是一組可能的起點，每個行動把這組狀態映到 belief state。Contingency：效果不確定，所以代理人把搜尋和執行交錯進行，而不是一次「搜尋，然後執行」。Exploration：狀態和行動都未知；代理人做實驗，有些行動會損壞它。若它還在，它就學到環境，用來解後面的問題。",
+      "tags": ["repeated-states", "closed-list", "partial-information"]
+    }
+  ]
+}
