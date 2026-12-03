@@ -9,7 +9,7 @@ window.mountMcq = async function mountMcq(containerEl, dataUrl) {
   if (!containerEl) return;
 
   containerEl.classList.add("mcq");
-  containerEl.replaceChildren(el("p", "mcq-status", "Loading questions…"));
+  containerEl.replaceChildren(el("p", "mcq-status", "Loading questions…／載入題目中…"));
 
   let data;
   try {
@@ -18,7 +18,7 @@ window.mountMcq = async function mountMcq(containerEl, dataUrl) {
     data = await res.json();
   } catch (err) {
     containerEl.replaceChildren(
-      el("p", "mcq-status", "Could not load questions: " + err.message)
+      el("p", "mcq-status", "Could not load questions／無法載入題目：" + err.message)
     );
     return;
   }
@@ -34,7 +34,15 @@ window.mountMcq = async function mountMcq(containerEl, dataUrl) {
   containerEl.replaceChildren(header);
 
   function updateTally(persist) {
-    tally.textContent = "Correct " + correctCount + " / Attempted " + attempted;
+    tally.textContent =
+      "Correct " +
+      correctCount +
+      " / Attempted " +
+      attempted +
+      "　｜　答對 " +
+      correctCount +
+      "／已做 " +
+      attempted;
     if (persist && window.CISC && typeof window.CISC.setProgress === "function") {
       window.CISC.setProgress(data.chapter, attempted, correctCount);
     }
@@ -72,17 +80,20 @@ window.mountMcq = async function mountMcq(containerEl, dataUrl) {
     const actions = el("div", "mcq-actions");
     const checkBtn = el("button", "btn");
     checkBtn.type = "button";
-    checkBtn.textContent = "Check";
+    checkBtn.textContent = "Check／核對";
     const showBtn = el("button", "btn btn-ghost");
     showBtn.type = "button";
-    showBtn.textContent = "Show answer";
+    showBtn.textContent = "Show answer／睇答案";
     actions.appendChild(checkBtn);
     actions.appendChild(showBtn);
     item.appendChild(actions);
 
     const explain = el("div", "mcq-explain");
     explain.hidden = true;
-    explain.appendChild(el("p", "mcq-answer-key", "Answer: " + q.answer));
+    const result = el("p", "mcq-result");
+    result.hidden = true;
+    explain.appendChild(result);
+    explain.appendChild(el("p", "mcq-answer-key", "Answer／答案：" + q.answer));
     explain.appendChild(el("p", "en", q.explain_en || ""));
     explain.appendChild(el("p", "zh", q.explain_zh || ""));
     item.appendChild(explain);
@@ -133,6 +144,9 @@ window.mountMcq = async function mountMcq(containerEl, dataUrl) {
       const isCorrect = selected === q.answer;
       item.classList.toggle("is-correct", isCorrect);
       item.classList.toggle("is-wrong", !isCorrect);
+      result.hidden = false;
+      result.className = "mcq-result " + (isCorrect ? "is-correct" : "is-wrong");
+      result.textContent = isCorrect ? "Correct／正確" : "Incorrect／唔啱";
       markChoices(selected);
       revealExplain();
       if (!isCorrect && window.CISC && typeof window.CISC.addWrong === "function") {
