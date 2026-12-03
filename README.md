@@ -34,6 +34,12 @@ node scripts/validate-data.mjs
 
 Progress and missed MCQs stay in the browser (`cisc3012.progress`, `cisc3012.wrong`).
 
+### MCQ counts (validated)
+
+Ch1 20 · Ch2 20 · Ch3 24 · Ch4 24 · Ch5 20 · Ch6 24 · **Total 132**
+
+Chinese support uses **Traditional Chinese (繁體)**.
+
 ## Deploy
 
 Push this repo to GitHub, then connect it in **Cloudflare Pages**:
