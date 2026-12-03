@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ch5 — Constraint Satisfaction Problems · CISC3012 Review</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="index.html">CISC3012 Review</a>
+        <nav>
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="ch1.html">Ch1</a>
+          <a data-nav href="ch2.html">Ch2</a>
+          <a data-nav href="ch3.html">Ch3</a>
+          <a data-nav href="ch4.html">Ch4</a>
+          <a data-nav href="ch5.html">Ch5</a>
+          <a data-nav href="ch6.html">Ch6</a>
+          <a data-nav href="practice.html">Wrong Book／錯題本</a>
+        </nav>
+      </header>
+
+      <nav class="subnav" aria-label="Chapter sections">
+        <a href="#glance">Glance</a>
+        <a href="#keywords">Keywords</a>
+        <a href="#ppt">PPT對照</a>
+        <a href="#examples">Examples</a>
+        <a href="#mcq">MCQ</a>
+        <a href="#written">Written</a>
+        <a href="#check">Self-check</a>
+      </nav>
+
+      <main>
+        <h1>Chapter 5 — Constraint Satisfaction Problems</h1>
+        <p class="en">
+          Earlier search worked in a state space whose representation, algorithms, and heuristics were tied to one problem. Straight-line distance is the lecture’s example: it cannot be carried to a different problem.
+          A constraint satisfaction problem, a CSP, is offered for generality. States and the goal test get one standard, structured, simple representation, so a general-purpose algorithm can run, and the search can do less work.
+        </p>
+        <p class="zh">
+          前面的搜尋在狀態空間裡進行，但表示方式、演算法和 heuristic 都綁在單一問題上。講義的例子是直線距離：它不能拿到另一個問題去用。CSP 是為了通用性而提出的。狀態和目標測試改用同一套標準、有結構、而且簡單的表示，於是通用演算法可以執行，搜尋的計算量也可以少一些。
+        </p>
+
+        <section id="glance" aria-labelledby="glance-heading">
+          <h2 id="glance-heading">Chapter at a Glance</h2>
+          <p class="en">
+            Read this section even if you also read every card. The walkthrough repeats the same argument with the map’s colors and the complexity expressions filled in.
+            The written question for the course is still Chapter 6. This chapter’s exam work is the pair ⟨X, C⟩, what a solution is, the ordering heuristics, forward checking against arc consistency, min-conflicts, and why a tree changes the running time.
+          </p>
+          <p class="zh">先記住這張地圖。書面題仍在 Ch6。本章要考的是 ⟨X, C⟩、什麼才算一個解、變數和值的排序 heuristic、forward checking 對上 arc consistency、min-conflicts，以及為什麼樹會改變執行時間。</p>
+
+          <h3>What you must be able to explain</h3>
+          <div class="en">
+            <ol>
+              <li>
+                <strong>A CSP is the pair ⟨X, C⟩, and a solution is complete and consistent.</strong>
+                X is the variables. Each variable has a nonempty domain. C is the constraints, and each constraint names the combinations that are allowed.
+                Consistent means no constraint is violated. Complete means every variable has a value. Both are required.
+                Map coloring uses seven variables, WA, NT, Q, NSW, V, SA, and T, each with domain {R, G, B}, and neighboring regions must differ.
+                The constraint graph has those variables as nodes and those constraints as arcs. The successor function and the goal test can then be written once, for every problem.
+              </li>
+              <li>
+                <strong>Backtracking assigns one variable at a time. Ordering and propagation tell it which variable, which value, and what to delete.</strong>
+                Plain backtracking is uninformed. It is still the method the lecture calls most suitable, because a solution sits at depth n and the search stops there, so depth-first search becomes complete.
+                MRV picks the fewest legal values left. Degree picks the most constraints on other unassigned variables, and it is the assistant when every domain still has size 3. SA has degree 5. T has degree 0.
+                Least-constraining value keeps the most choices for the neighbors. Forward checking deletes values from neighboring domains. It misses a conflict that sits on the arc between two neighbors. Arc consistency checks that arc, and it is repeated until nothing inconsistent remains.
+              </li>
+              <li>
+                <strong>Min-conflicts searches a complete coloring. The shape of the graph can turn an exponential problem into a linear one.</strong>
+                Local search starts with every variable assigned and changes one variable at a time, toward the value with the fewest conflicts. The lecture’s running time does not grow with the size of the problem: a million queens, about 50 steps on average.
+                Tasmania is independent of the mainland, so the exponent drops by one. A tree, at most one path between any two variables, is solved in time linear in the number of variables.
+                A graph that is not a tree is reduced by fixing some variables, SA is the example, or by grouping variables into mega-variables that satisfy the three tree-decomposition conditions.
+              </li>
+            </ol>
+          </div>
+          <p class="zh">
+            三條主線：CSP 是 ⟨X, C⟩。X 是變數，每個變數有一個非空的 domain。C 是約束，每條約束寫出允許的組合。一致是沒有違反任何約束。完整是每個變數都有值。解必須兩者都成立。地圖著色有七個變數：WA、NT、Q、NSW、V、SA、T，domain 都是 {R, G, B}，相鄰區域不能同色。Constraint graph 以變數為節點、約束為弧。後繼函數和目標測試就可以對所有問題寫一次。Backtracking 一次只給一個變數賦值。單純的 backtracking 是 uninformed。講義仍說它最適合 CSP，因為解出現在深度 n，搜尋也只延伸到 n，於是 DFS 變成完整的。MRV 選剩下合法值最少的變數。Degree 選「對其他尚未賦值的變數約束最多」的那個，當每個 domain 都還有 3 個值時，它是助手。SA 的 degree 是 5，T 是 0。LCV 替鄰居保留最多選擇。Forward checking 從鄰居的 domain 刪掉不相容的值。它會漏掉兩個鄰居之間那條弧上的衝突。Arc consistency 檢查那條弧，並且一直重複到沒有不一致為止。Min-conflicts 從一個完整著色出發，一次改一個變數，改成衝突數最少的值。講義說執行時間不隨問題大小增長：百萬皇后平均約 50 步。Tasmania 與大陸無關，指數因此少 1。樹是任意兩個變數之間最多一條路徑，可在變數個數的線性時間內解出。不是樹的圖，可以先固定某些變數，例子是 SA，或把變數收成 mega-variable，並滿足 tree decomposition 的三個條件。
+          </p>
+
+          <h3>Two ways to state the same CSP</h3>
+          <p class="en">
+            The lecture keeps both formulations. Incremental search builds the assignment one variable at a time. Complete-state search starts from an assignment that already names every variable, whether or not the constraints hold.
+          </p>
+          <p class="zh">講義兩種表述都留著。增量搜尋一次填一個變數。完整狀態搜尋一開始就替每個變數取了值，那些值可以滿足約束，也可以不滿足。</p>
+          <div class="scope-map">
+            <article class="card">
+              <h3>Incremental</h3>
+              <p class="en">Initial state: the empty assignment {}. A successor picks one unassigned variable and a value that does not conflict with values already chosen. The goal test asks whether every variable is assigned. Every step has the same path cost. Solutions sit at depth n, so the tree is not grown past n, and DFS becomes complete. The path is not the answer. The combination is.</p>
+              <p class="zh">初始狀態是空賦值 {}。後繼選一個尚未賦值的變數，再選一個不與已選值衝突的值。目標測試問每個變數是否都已賦值。每一步的路徑代價相同。解都在深度 n，樹不超過 n，所以 DFS 變成完整的。路徑不是答案。組合才是。</p>
+            </article>
+            <article class="card">
+              <h3>Complete-state</h3>
+              <p class="en">Every state assigns all the variables. A map coloring such as (R, G, B, R, B, G, R) may or may not satisfy the constraints. Local search fits this formulation. The domains in this part of the lecture are the simple kind: discrete and finite. Map coloring and 8-queens are the examples. Min-conflicts is the heuristic that chooses the next value.</p>
+              <p class="zh">每個狀態都替所有變數賦值。像 (R, G, B, R, B, G, R) 這樣的著色，可能滿足約束，也可能不滿足。Local search 適合這種表述。講義這一段的 domain 是最簡單的一種：離散且有限。例子是地圖著色和八皇后。下一步的值由 min-conflicts 來選。</p>
+            </article>
+            <article class="card">
+              <h3>What the graph is for</h3>
+              <p class="en">Nodes are the variables. Arcs are the constraints. One graph shape means one successor function and one goal test, and the heuristics are general-purpose. A unary constraint is removed early by deleting a value from a domain. A binary constraint is an arc. Three or more variables need a hypergraph, unless a shortcut such as “more variables than values” applies.</p>
+              <p class="zh">節點是變數。弧是約束。圖的形狀統一之後，後繼函數和目標測試各寫一次，heuristic 也變成通用的。一元約束可以事先從 domain 刪掉一個值。二元約束就是一條弧。三個或更多變數需要 hypergraph，除非用「變數比可取值還多」這類捷徑。</p>
+            </article>
+          </div>
+
+          <h3>How the exam uses this chapter</h3>
+          <div class="en">
+            <ul>
+              <li>⟨X, C⟩ is variables plus constraints. It is not a path cost and a cutoff. Each domain is nonempty. The slide’s “Dom(X2) = {}?” is a question, not a legal domain.</li>
+              <li>A partial assignment that violates nothing is consistent and not a solution. A full assignment that breaks a constraint is complete and not a solution. The solution is the assignment that is both.</li>
+              <li>Map coloring in this lecture has seven regions and three colors. The number of complete assignments is O(d<sup>n</sup>) = O(3<sup>7</sup>). That is exponential in the number of variables, not O(7<sup>3</sup>).</li>
+              <li>In the incremental tree the path cost is a constant on every step. The path itself is irrelevant. Optimality, when it is wanted, comes from an objective function that compares solutions after they have been found.</li>
+              <li>DFS is popular here because every solution is at depth n and the search stops at depth n. That is the lecture’s reason DFS becomes complete. It is not a claim that DFS was already complete in Chapter 3.</li>
+              <li>Plain backtracking is uninformed. The speed-ups named with it are MRV, forward checking, and min-conflicts. Degree and least-constraining value are taught on the following slides as the variable-order and value-order rules. The “questions” that are supposed to produce the three methods are a figure.</li>
+              <li>MRV means fewest legal values, also called most constrained variable and fail-first. With WA = red and NT = green, SA has one legal color and Q has two, so MRV selects SA. At the start every domain has size 3, so MRV cannot choose, and degree selects SA (degree 5) rather than T (degree 0).</li>
+              <li>Least-constraining value is not “use the color that kills the neighbor.” With those same two assignments, Q = blue leaves SA with no color, and Q = red leaves SA = blue. Red is preferred. The lecture says this rule is effective in some cases only.</li>
+              <li>Forward checking deletes inconsistent colors from neighbors. It does not, by itself, notice that NT and SA were both reduced to blue and are adjacent. Arc consistency is the stronger check, and it is repeated, either before search or after every assignment.</li>
+              <li>If one constraint covers m variables and only n distinct values remain, with m &gt; n, the constraint cannot be satisfied. The worked case is NT, SA, and Q against {green, blue}.</li>
+              <li>Min-conflicts does not build the incremental tree. It edits one variable in a complete assignment. The lecture says the running time is independent of problem size, and that local search is the method that still works when the environment is dynamic and backtracking is too expensive.</li>
+              <li>Removing independent Tasmania changes O(d<sup>n</sup>) to O(d<sup>n−1</sup>). The next slide’s arithmetic, n = 7 and average c = 3.5, is a separate “suppose” calculation. It does not say Tasmania contains 3.5 variables. A tree has at most one path between two variables and is linear in n. Fixing SA is a trial. The five subproblems in the decomposition figure are not listed as text.</li>
+            </ul>
+          </div>
+          <p class="zh">
+            ⟨X, C⟩ 是變數加約束，不是路徑代價和截止值。每個 domain 都是非空的。投影片上的「Dom(X2) = {}?」是一個疑問，不是合法的 domain。沒有違反約束的部分賦值只是一致，還不是解。違反約束的完整賦值只是完整，也不是解。解必須兩者都是。本章的地圖著色是七個區域、三種顏色。完整賦值的個數是 O(d<sup>n</sup>) = O(3<sup>7</sup>)，對變數個數是指數，不是 O(7<sup>3</sup>)。增量樹裡每一步的路徑代價是常數。路徑本身無關。若要最優，是在找到所有解之後，用目標函數比較。DFS 在這裡流行，是因為每個解都在深度 n，搜尋也停在深度 n。這是講義說 DFS 變成完整的理由，不是在說 Ch3 的 DFS 本來就完整。單純的 backtracking 是 uninformed。和它一起點名的加速是 MRV、forward checking、min-conflicts。Degree 和 LCV 在後面的頁面上，分別是變數順序和值的順序。那三個方法「由回答下列問題得到」的題目本身是圖。MRV 是剩下的合法值最少，又叫 most constrained variable 和 fail-first。WA = red、NT = green 時，SA 只剩一種合法顏色，Q 剩兩種，所以 MRV 選 SA。一開始每個 domain 都是 3，MRV 無法分辨，degree 選 SA（degree 5），不選 T（degree 0）。LCV 不是「挑一個把鄰居趕盡的顏色」。同樣這兩個賦值下，Q = blue 會讓 SA 沒有顏色，Q = red 會留下 SA = blue。應選 red。講義說這條規則只在某些情況有效。Forward checking 從鄰居的 domain 刪掉不一致的顏色。它不會自己發現 NT 和 SA 都被縮成 blue 而且相鄰。Arc consistency 是較強的檢查，而且要重複做，可以在搜尋前，也可以在每次賦值後。若一條約束涵蓋 m 個變數，剩下的相異值只有 n 個，而且 m &gt; n，這條約束無法滿足。例題是 NT、SA、Q 對上 {green, blue}。Min-conflicts 不建增量樹。它在一個完整賦值裡修改一個變數。講義說執行時間與問題大小無關，而且當環境是動態的、backtracking 太貴時，local search 仍然適用。拿掉獨立的 Tasmania，複雜度從 O(d<sup>n</sup>) 變成 O(d<sup>n−1</sup>)。下一頁的算術，n = 7、平均 c = 3.5，是另一段「假設」。它沒有說 Tasmania 有 3.5 個變數。樹是兩個變數之間最多一條路徑，時間對 n 是線性的。固定 SA 只是一次嘗試。分解圖裡的五個子問題沒有以文字列出。
+          </p>
+        </section>
+
+        <section id="keywords" aria-labelledby="keywords-heading">
+          <h2 id="keywords-heading">Must-know Keywords</h2>
+          <p class="en">Learn the English term. The Chinese line is the lecture’s point in plain words.</p>
+          <p class="zh">關鍵詞用英文。中文用來對上投影片的意思。</p>
+          <ul>
+            <li>
+              <strong>CSP ⟨X, C⟩</strong> — variables X1, …, Xn and constraints C1, …, Cm. The representation is standard, so general-purpose algorithms apply, and the search does less work than a problem-specific formulation.
+              <span class="zh">變數 X1 到 Xn，約束 C1 到 Cm。表示是標準的，所以通用演算法用得上，搜尋的計算量也比依問題特製的表述少。</span>
+            </li>
+            <li>
+              <strong>Domain</strong> — Di, the nonempty set of values for Xi. The example is Dom(X1) = {1, 2, 3}. An empty domain is the slide’s question, not a legal domain. In map coloring every domain is {R, G, B}.
+              <span class="zh">Di，Xi 的非空值集合。例子是 Dom(X1) = {1, 2, 3}。空的 domain 是投影片上的疑問，不是合法 domain。地圖著色裡每個 domain 都是 {R, G, B}。</span>
+            </li>
+            <li>
+              <strong>Consistent / complete / solution</strong> — consistent: the values violate no constraint. Complete: every variable has a value. A solution is an assignment that is both. An objective function may then pick an optimal solution among solutions.
+              <span class="zh">一致：這些值沒有違反任何約束。完整：每個變數都有值。解是兩者都成立的賦值。之後可以用目標函數在多個解之中挑出最優解。</span>
+            </li>
+            <li>
+              <strong>Constraint graph</strong> — (N, A). Nodes are the variables. Arcs are the constraints. Successor function, goal test, and heuristics are then generic. A binary CSP is exactly this graph. Three or more variables in one constraint need a hypergraph.
+              <span class="zh">(N, A)。節點是變數。弧是約束。後繼函數、目標測試和 heuristic 因此都是通用的。二元 CSP 就是這張圖。一條約束裡有三個或更多變數時，要用 hypergraph。</span>
+            </li>
+            <li>
+              <strong>Incremental formulation</strong> — start from {}. Assign one currently unassigned variable a value that does not conflict with assignments already made. The goal test is completeness. Path cost is constant per step.
+              <span class="zh">從 {} 開始。替一個尚未賦值的變數選一個不與已有賦值衝突的值。目標測試是完整性。每一步的路徑代價是常數。</span>
+            </li>
+            <li>
+              <strong>Backtracking</strong> — one variable at a time, as in PROLOG. When a variable has no legal value left, return and try a different value. Plain backtracking is uninformed. Depth is at most n, so DFS is complete on this tree.
+              <span class="zh">一次一個變數，像 PROLOG。某個變數沒有合法值可賦時就退回，改試別的值。單純的 backtracking 是 uninformed。深度最多是 n，所以 DFS 在這棵樹上是完整的。</span>
+            </li>
+            <li>
+              <strong>MRV</strong> — minimum remaining values, also most constrained variable, also fail-first. Choose the variable with the fewest legal values, so a failure shows up early and the tree is pruned. A variable with zero legal values is selected at once. BT + MRV is about 3 to 3000 times better than BT alone.
+              <span class="zh">剩下的值最少，也叫 most constrained variable，也叫 fail-first。選合法值最少的變數，失敗會提早出現，樹就被修剪。合法值為零的變數會立刻被選中。BT + MRV 大約比單獨的 BT 好 3 到 3000 倍。</span>
+            </li>
+            <li>
+              <strong>Degree heuristic</strong> — choose the unassigned variable with the largest number of constraints on other unassigned variables. Used when MRV sees a tie, including the first variable, when every region still has three colors. SA has degree 5. T has degree 0. It assists MRV. MRV is usually stronger.
+              <span class="zh">選「對其他尚未賦值變數的約束數最多」的那個尚未賦值變數。用在 MRV 打平時，包括第一個變數，那時每個區域都還有三種顏色。SA 的 degree 是 5。T 是 0。它輔助 MRV。MRV 通常更強。</span>
+            </li>
+            <li>
+              <strong>LCV</strong> — least-constraining value. Prefer the value that rules out as few choices as possible for neighboring variables. It tries to leave the largest number of choices for later assignments. Effective in some cases only.
+              <span class="zh">最少限制的值。優先選那個會排除掉鄰居最少選擇的值。它想替後面的賦值留下最多選擇。只在某些情況有效。</span>
+            </li>
+            <li>
+              <strong>Forward checking</strong> — after assigning X, delete from each neighbor Y every value that is inconsistent with X. It can shrink a domain from 3 colors to 1, and it can discover an empty domain and backtrack at once. It does not detect every inconsistency.
+              <span class="zh">賦值給 X 之後，從每個鄰居 Y 的 domain 刪掉與 X 不一致的值。它可以把 domain 從 3 種顏色縮成 1 種，也可以發現空的 domain 並立刻回溯。它偵測不到每一次不一致。</span>
+            </li>
+            <li>
+              <strong>Arc consistency</strong> — a directed arc (X, Y) is consistent when every value x in Dom(X) has at least one value y in Dom(Y) that is allowed with x. Stronger than forward checking. Run it before search, or after each assignment, and repeat until no inconsistency remains.
+              <span class="zh">有向弧 (X, Y) 一致，是指 Dom(X) 裡的每個值 x，在 Dom(Y) 裡至少有一個值 y 可以與 x 並存。比 forward checking 強。可以在搜尋前做，也可以在每次賦值後做，並且重複到沒有不一致為止。</span>
+            </li>
+            <li>
+              <strong>Min-conflicts</strong> — local search on a complete assignment. Change one variable to the value that conflicts with the fewest other variables. The lecture’s running time does not depend on problem size: the million-queens problem takes about 50 steps on average. It is the method that still fits a dynamic environment.
+              <span class="zh">在完整賦值上做 local search。把一個變數改成與其他變數衝突最少的那個值。講義說執行時間不取決於問題大小：百萬皇后平均約 50 步。它是仍然適合動態環境的方法。</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="ppt" aria-labelledby="ppt-heading">
+          <h2 id="ppt-heading">PPT對照 Walkthrough</h2>
+          <p class="en">
+            Sixteen topic groups, in lecture order. Each card restates the slides. Read the English bullets as the exam wording. Use the Chinese line to check the point.
+          </p>
+          <p class="zh">十六張主題卡，按講義順序。英文是考試用語，中文用來確認你看懂。本頁不提供 PPT 下載。</p>
+
+          <article class="ppt-card">
+            <h3>Why CSP exists <span class="zh">標準表示，通用演算法</span></h3>
+            <div class="en">
+              <ul>
+                <li>Search in the previous chapters works in a state space. The representation, the algorithms, and the heuristics are problem-specific. hSLD is the example, and it cannot be applied to another problem.</li>
+                <li>CSP is proposed to provide generality.</li>
+                <li>Every state, and the goal test, has a standard, structured, and simple representation, so general-purpose algorithms can work.</li>
+                <li>Formulating a problem as a CSP means that standard representation, those general algorithms, and less computational complexity for the search.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              前幾章的搜尋在狀態空間裡進行。表示、演算法和 heuristic 都依問題而定。例子是 hSLD，它不能用到別的問題上。提出 CSP 是為了通用性。每個狀態和目標測試都有一套標準、有結構、而且簡單的表示，通用演算法才能運作。把問題表述成 CSP，指的就是這套標準表示、這些通用演算法，以及搜尋時較少的計算複雜度。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Less complexity” is the lecture’s claim for the CSP formulation. It is not a claim that every CSP is solved in constant time. The later complexity slide still says the number of complete assignments is exponential in the number of variables.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>⟨X, C⟩, then consistent and complete <span class="zh">解必須兩者都是</span></h3>
+            <div class="en">
+              <ul>
+                <li>A CSP is the pair ⟨X, C⟩. X is X1, …, Xn. C is C1, …, Cm.</li>
+                <li>Each Xi has a nonempty domain Di. The printed example is D1 = Dom(X1) = {1, 2, 3}. The same slide writes “Dom(X2) = {}?” as a question. An empty set is not being offered as a legal domain.</li>
+                <li>Constraint Ci involves some of the variables and specifies the allowable combinations for some or all of them. The example is C1: X1 ≠ X2.</li>
+                <li>An assignment gives values to some or all of the variables. The example is {X1 = 1, X3 = 4, X7 = …}.</li>
+                <li>A consistent assignment violates no Ci. A complete assignment gives every variable a value. A solution is complete and consistent.</li>
+                <li>For optimization, an objective function may be used to find an optimal solution.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              CSP 定義成一對 ⟨X, C⟩。X 是 X1 到 Xn。C 是 C1 到 Cm。每個 Xi 有一個非空的 domain Di。印出來的例子是 D1 = Dom(X1) = {1, 2, 3}。同一頁把「Dom(X2) = {}?」寫成疑問。空集合不是被拿來當合法 domain。約束 Ci 涉及其中一些變數，並規定其中一部分或全部變數的允許組合。例子是 C1：X1 ≠ X2。賦值是替一部分或全部變數給值。例子是 {X1 = 1, X3 = 4, X7 = …}。一致的賦值不違反任何 Ci。完整的賦值讓每個變數都有值。解是既完整又一致的賦值。若要最佳化，可以用目標函數找出最優解。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Consistent and complete answer different questions. “Does this break a rule?” and “Is anyone still blank?” A choice that swaps them, or that drops one of them from the definition of a solution, is wrong.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Map coloring and the constraint graph <span class="zh">七個區域，節點是變數</span></h3>
+            <div class="en">
+              <ul>
+                <li>Color each region red, green, or blue so that no two neighbors share a color.</li>
+                <li>Seven variables: WA, NT, Q, NSW, V, SA, and T. Every domain is {R, G, B}. The constraint is: neighboring colors are not equal. Constraints are usually drawn as arcs between variables.</li>
+                <li>There are many solutions. One shape the slide writes is {WA = red, NT = green, …}. The rest of that coloring is not printed, so this page does not invent it.</li>
+                <li>A CSP is then a constraint graph (N, A). N, the nodes, is the set of variables. A, the arcs, is the set of constraints.</li>
+                <li>The graph gives every problem the same representation: variables with assigned values. The successor function and the goal test are written in a generic way. Heuristics are general-purpose. No domain-specific process is involved.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              每個區域著成紅、綠或藍，相鄰區域不能同色。七個變數：WA、NT、Q、NSW、V、SA、T。每個 domain 都是 {R, G, B}。約束是相鄰的顏色不相等。約束通常畫成變數之間的弧。解有很多。投影片寫出的一種形狀是 {WA = red, NT = green, …}。那個著色的其餘部分沒有印出，所以這裡不編造。CSP 於是是一張 constraint graph (N, A)。N，節點，是變數的集合。A，弧，是約束的集合。這張圖讓所有問題共用同一種表示：帶有賦值的變數。後繼函數和目標測試用通用的方式寫。Heuristic 是通用的。沒有依領域特製的程序。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Nodes are not regions-as-colors, and arcs are not road distances. Swapping N and A swaps variables and constraints. The unfinished coloring is an illustration that solutions exist, not a coloring to memorize cell by cell.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Incremental formulation <span class="zh">空賦值，深度正好是 n</span></h3>
+            <div class="en">
+              <ul>
+                <li>The incremental formulation is similar to a search tree. The initial state is the empty assignment {}.</li>
+                <li>A successor chooses an unassigned variable. The slide asks whether that choice is random or uses a heuristic, and does not answer yet. A value is then assigned only if, given the constraints, it does not conflict with variables already assigned.</li>
+                <li>The goal test: the assignment is complete. Every variable has been used.</li>
+                <li>Path cost is a constant for every step.</li>
+                <li>Every solution is a complete assignment, so it appears at depth n for n variables. The search extends only to depth n. DFS therefore becomes complete, which is why DFS is popular in CSPs.</li>
+                <li>The path is irrelevant. What is wanted is the solution, the combination, not how it was reached.</li>
+                <li>After all solutions are found, an objective function can compare them and choose the best. Optimality can be done that way.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              增量表述類似一棵搜尋樹。初始狀態是空賦值 {}。後繼先選一個尚未賦值的變數。投影片問這個選擇是隨機還是用 heuristic，這裡還沒有回答。然後才賦值，而且這個值依約束不能與已經賦值的變數衝突。目標測試：賦值是完整的。每個變數都已被使用。每一步的路徑代價是常數。每個解都是完整賦值，所以在 n 個變數時出現在深度 n。搜尋只延伸到深度 n。DFS 因此變成完整的，這就是 DFS 在 CSP 裡流行的原因。路徑無關。要的是解，也就是那個組合，不是怎麼到達的。找到所有解之後，可以用目標函數比較並選出最好的。最優性可以這樣做到。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “DFS becomes complete” has a reason printed next to it: the tree stops at depth n. Do not answer with “DFS stores an explored set,” which this slide does not say. Constant path cost is also not “path cost zero” and not g + h.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Complete states and O(d<sup>n</sup>) <span class="zh">3 的 7 次方，不是 7 的 3 次方</span></h3>
+            <div class="en">
+              <ul>
+                <li>In the complete-state formulation every state is a complete assignment. The map-coloring example (R, G, B, R, B, G, R) might or might not satisfy the constraints. Local search can work well on these states.</li>
+                <li>The variables discussed here are the simplest kind: discrete and finite domains. Map coloring and 8-queens are the examples.</li>
+                <li>Let d be the size of the largest domain. The number of possible complete assignments is O(d<sup>n</sup>), and n is the number of variables. The slide also calls this the number of paths in the search tree.</li>
+                <li>Map coloring has |Di| = |{R, G, B}| = 3 and seven variables, so the count is O(3<sup>7</sup>).</li>
+                <li>The complexity is exponential in the number of variables. The lecture still says a CSP can solve the problem efficiently, and in general can solve much larger problems than the methods of the previous chapters.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              在完整狀態表述裡，每個狀態都是一個完整賦值。地圖著色的例子 (R, G, B, R, B, G, R) 可能滿足約束，也可能不滿足。Local search 在這些狀態上可以表現得很好。這裡討論的變數是最簡單的一種：domain 離散且有限。例子是地圖著色和八皇后。設 d 為最大 domain 的大小。可能的完整賦值個數是 O(d<sup>n</sup>)，n 是變數個數。投影片也把這個數稱為這棵搜尋樹的路徑數。地圖著色的 |Di| = |{R, G, B}| = 3，變數有七個，所以是 O(3<sup>7</sup>)。複雜度對變數個數是指數。講義仍然說 CSP 可以有效率地解這個問題，而且一般來說能解比前幾章的方法大得多的問題。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The base is the domain size and the exponent is the number of variables. O(7<sup>3</sup>) swaps them. “Much larger problems than previous chapters” and “exponential in n” are both on the slides. Neither cancels the other.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Unary, binary, Alldiff <span class="zh">先刪掉綠色，高階用 hypergraph</span></h3>
+            <div class="en">
+              <ul>
+                <li>A unary constraint involves one variable. The example is SA ≠ green. Every unary constraint can be preprocessed (預處理): delete that value from the domain. DSA becomes {red, blue}. The forbidden value can no longer be assigned, and O(d<sup>n</sup>) is reduced.</li>
+                <li>A binary constraint involves two variables. The example is SA ≠ NSW. A CSP whose constraints are all binary is a binary CSP, and it is the constraint graph already used for map coloring.</li>
+                <li>A higher-order constraint involves three or more variables. It is not drawn as that graph. It is a hypergraph.</li>
+                <li>Cryptarithmetic is the example: each letter is a different digit, and the digits must make the sum true. The line printed on the slide is 734 + 734 = 1468. The words of the puzzle are not in the text extract.</li>
+                <li>The next slide writes Alldiff(F, T, U, W, R, O), because all of those letters are different. The same constraint can be a collection of binary constraints: F ≠ T, F ≠ U, …, T ≠ U, and so on. The addition constraints are announced and then left as a figure, so they are not copied here.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              一元約束只涉及一個變數。例子是 SA ≠ green。每一條一元約束都可以預處理：把那個值從 domain 刪掉。DSA 變成 {red, blue}。被禁止的值就不能再賦給這個變數，O(d<sup>n</sup>) 也跟著變小。二元約束涉及兩個變數。例子是 SA ≠ NSW。約束全部是二元的 CSP 叫做 binary CSP，也就是地圖著色已經在用的那張 constraint graph。高階約束涉及三個或更多變數。它不畫成那張圖，而是一張 hypergraph。Cryptarithmetic 是例子：每個字母是不同的數字，而且這些數字必須讓算式成立。投影片印出的那一行是 734 + 734 = 1468。謎題的英文單字不在文字稿裡。下一頁寫下 Alldiff(F, T, U, W, R, O)，因為這些字母全都不同。同一條約束也可以寫成一組二元約束：F ≠ T、F ≠ U、一直到 T ≠ U 等等。加法約束被點名之後留在圖裡，所以這裡不抄。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Preprocessing a unary constraint deletes a value. It does not add a color, and it does not wait until search time. Alldiff can stay higher-order or become many binary inequalities. The slide says both. It does not print the column-by-column addition rules.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Backtracking is plain search <span class="zh">一次一個變數，像 PROLOG</span></h3>
+            <div class="en">
+              <ul>
+                <li>Incremental CSP algorithms generate successors like a tree. At each node only one variable is considered, and the possible assignment is checked. The lecture says this works like PROLOG.</li>
+                <li>Backtracking chooses a value for one variable at a time and backtracks when a variable has no legal value left. It is called the most suitable search for a CSP. The one-at-a-time method is strictly used.</li>
+                <li>Plain backtracking is uninformed, and therefore less efficient.</li>
+                <li>Informed help is available: general-purpose heuristics. The three named on this slide are MRV, FC, and min-conflicts.</li>
+                <li>The following slide says those methods come from answering some questions, and then shows steps. The question text is a figure. This page does not invent the wording of the questions.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              增量式的 CSP 演算法像樹一樣生成後繼。每個節點只考慮一個變數，然後檢查可能的賦值。講義說這像 PROLOG 的搜尋。Backtracking 一次替一個變數選值，當某個變數沒有合法值可賦時就回溯。它被稱為最適合 CSP 的搜尋。一次一個的做法被嚴格使用。單純的 backtracking 是 uninformed，因此效率較差。有 informed 的幫助：通用的 heuristic。這一頁點名的三個是 MRV、FC、min-conflicts。下一頁說這些方法來自回答某些問題，然後展示步驟。問題的文字是圖。這裡不編造那些問題的措辭。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Most suitable” and “uninformed, less efficient” are both said about backtracking. The first is why it is used. The second is why the heuristics exist. Degree and LCV are real later slides. They are not in the three-name list on this one.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>MRV, fail-first <span class="zh">合法值最少，失敗來得早</span></h3>
+            <div class="en">
+              <ul>
+                <li>Variable ordering: once WA = red and NT = green are fixed, SA has one legal value left, blue, while Q still has two, red and blue. Selecting SA makes sense. Selecting Q does not.</li>
+                <li>The idea is to choose the variable with the fewest legal values. That heuristic is MRV, minimum remaining values.</li>
+                <li>MRV is also called the most constrained variable. Fewest choices left. It is a fail-first heuristic: it picks the variable most likely to fail soon, and the search tree is pruned.</li>
+                <li>If some variable X has zero legal values, MRV selects X and the failure is detected immediately. Searching other variables first would be pointless, because X will fail anyway.</li>
+                <li>BT + MRV is about 3 to 3000 times better than BT alone.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              變數的順序：一旦 WA = red、NT = green 已經固定，SA 只剩一個合法值，就是 blue，而 Q 還有兩個，red 和 blue。選 SA 是有道理的。選 Q 則沒有。想法是選合法值最少的變數。這個 heuristic 就是 MRV，minimum remaining values。MRV 也叫 most constrained variable。剩下的選擇最少。它是 fail-first heuristic：它挑最可能很快失敗的變數，搜尋樹因而被修剪。若某個變數 X 的合法值是零，MRV 會選 X，失敗就立刻被發現。先去搜其他變數是白費的，因為 X 終究會失敗。BT + MRV 大約比單獨的 BT 好 3 到 3000 倍。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Minimum remaining” is fewest, not most. “Most constrained” is the same choice: the variable the constraints have squeezed hardest. The 3-to-3000 figure is a comparison with plain backtracking, not a claim that MRV is optimal.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Degree heuristic <span class="zh">第一個變數看 degree，SA 是 5</span></h3>
+            <div class="en">
+              <ul>
+                <li>When the first region is chosen, MRV does not help. Every region still has the three values R, G, and B. The number of remaining values is the same.</li>
+                <li>The degree heuristic selects the variable involved in the largest number of constraints on other unassigned variables.</li>
+                <li>On this map SA has degree 5, the others have degree 2 or 3, and T has degree 0.</li>
+                <li>The lecture says that applying the degree heuristic solves this problem with no false step and no backtracking at all.</li>
+                <li>MRV is usually more powerful. Degree is only an assistant, and the slide names the first step as the place it serves. After a variable has been selected, the next question is which value to use.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              選擇第一個區域時，MRV 完全幫不上忙。每個區域都還有 R、G、B 三個值。剩下的值的個數相同。Degree heuristic 選那個對其他尚未賦值變數約束數最多的變數。在這張地圖上，SA 的 degree 是 5，其他是 2 或 3，T 是 0。講義說，用 degree heuristic 可以一步都不走錯、完全不用 backtracking 就把這個問題解掉。MRV 通常更強。Degree 只是助手，投影片點名它服務的地方是第一步。變數選好之後，下一個問題才是該用哪一個值。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Degree counts constraints to other unassigned variables, not “the size of the domain.” T’s degree is 0 because Tasmania has no neighbor in the graph. “No backtracking on this map” and “usually only an assistant” are both printed. Keep both.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Least-constraining value <span class="zh">Q 選 red，SA 才還有 blue</span></h3>
+            <div class="en">
+              <ul>
+                <li>LCV is effective in some cases only. It prefers a value that removes as few choices as possible from the neighboring variables in the constraint graph.</li>
+                <li>Example. {WA = red, NT = green} is already set, and the next variable is Q. The candidates named are blue and red.</li>
+                <li>Q = blue leaves SA with no value. Q = red leaves SA = blue. So Q = red is preferred.</li>
+                <li>In general the heuristic tries to leave the maximum flexibility, meaning the maximum number of choices, for the assignments that come later.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              LCV 只在某些情況有效。它偏好那個會從 constraint graph 裡的鄰居變數身上拿掉越少選擇越好的值。例子：{WA = red, NT = green} 已經設好，下一個變數是 Q。點名的候選是 blue 和 red。Q = blue 會讓 SA 沒有值。Q = red 會留下 SA = blue。所以偏好 Q = red。一般來說，這個 heuristic 想替後面的賦值留下最大的彈性，也就是最多的選擇個數。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> LCV orders values, after a variable has been chosen. MRV and degree order variables. Blue is the value that empties SA, so it is the one LCV rejects. “Effective in some cases only” means the lecture does not call LCV universally best.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Forward checking <span class="zh">鄰居的 domain 被刪小，空了就立刻回溯</span></h3>
+            <div class="en">
+              <ul>
+                <li>Constraints are normally consulted when a value is chosen. Looking at some of them earlier, or even before search starts, can make the search space much smaller.</li>
+                <li>Whenever X is assigned, forward checking looks at every Y connected to X by a constraint and deletes from Dom(Y) any value inconsistent with the value chosen for X.</li>
+                <li>After WA = red and Q = green, Dom(NT) and Dom(SA) each shrink to a single value, blue. Information has moved from WA and Q to NT and SA, and the branching factor goes from 3 to 1.</li>
+                <li>MRV is the partner. It will select SA or NT next, because each has only one value left, and the tree gets smaller.</li>
+                <li>After WA = red, Q = green, and V = blue, Dom(SA) is empty. Forward checking has detected that this assignment is inconsistent. The algorithm backtracks immediately instead of spending time on a hopeless continuation.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              平常是在選值的時候才看約束。若在搜尋較早的時候，甚至在搜尋開始之前就看其中一些約束，搜尋空間可以小很多。每當 X 被賦值，forward checking 就查看每條約束所連到的 Y，並從 Dom(Y) 刪掉與 X 所選值不一致的值。WA = red 且 Q = green 之後，Dom(NT) 和 Dom(SA) 都縮成單一值 blue。資訊從 WA 和 Q 傳到 NT 和 SA，分支因子從 3 變成 1。MRV 是搭檔。它下一步會選 SA 或 NT，因為兩者都只剩一個值，樹就更小。WA = red、Q = green、V = blue 之後，Dom(SA) 是空的。Forward checking 已偵測到這個賦值不一致。演算法立刻回溯，而不是把時間花在沒有希望的後續搜尋上。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Two different assignments, two different lessons. WA and Q leave NT and SA with blue only, which is a smaller branch and an invitation to MRV. Adding V = blue empties SA, which is the signal to backtrack. Do not merge them into one coloring.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Arc consistency <span class="zh">比 FC 強，而且要重複做到底</span></h3>
+            <div class="en">
+              <ul>
+                <li>Forward checking does not detect every inconsistency. After WA = red and Q = green, both NT and SA are forced to blue. NT and SA are adjacent, so they cannot be equal, and that is a conflict.</li>
+                <li>The missing step is to propagate onto the constraint between NT and SA, not only from WA and Q into the two domains.</li>
+                <li>An arc (X, Y) is a directed arc of the constraint graph. Arc consistency is a fast propagation and it is stronger than forward checking.</li>
+                <li>Given Dom(SA) and Dom(NT), the arc is consistent if every value x in Dom(SA) has some value y in Dom(NT) that is consistent with x. The slide sets both domains to {blue}. Under the neighboring-color constraint, blue has no such partner, so this arc is not consistent.</li>
+                <li>Arc consistency may be a preprocessing step, before search, or a propagation step after every assignment, in the same role as forward checking. Either way it is repeated until no inconsistency remains.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Forward checking 偵測不到所有的不一致。WA = red、Q = green 之後，NT 和 SA 都被逼成 blue。NT 和 SA 相鄰，所以不能相等，這就是衝突。缺的那一步是把資訊傳到 NT 和 SA 之間的那條約束上，而不只是從 WA 和 Q 傳進這兩個 domain。弧 (X, Y) 是 constraint graph 裡的一條有向弧。Arc consistency 是一種快速的傳播，而且比 forward checking 強。給定 Dom(SA) 和 Dom(NT)，若 Dom(SA) 裡的每個值 x 都能在 Dom(NT) 裡找到某個與 x 一致的值 y，這條弧就是一致的。投影片把兩個 domain 都設成 {blue}。在「相鄰不同色」這條約束下，blue 沒有這樣的搭檔，所以這條弧不一致。Arc consistency 可以是搜尋前的預處理，也可以像 forward checking 一樣在每次賦值後做傳播。無論哪一種，都要重複做到問題裡不再有不一致。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The definition is “every x has some y,” not “every x has every y,” and not “the two domains are equal.” Direction matters because the arc is directed: the check above is written from SA toward NT. The lecture does not print the line-by-line AC-3 queue. It does print “repeat until nothing inconsistent remains.”</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>m variables and n values <span class="zh">變數比相異值多，約束就不成立</span></h3>
+            <div class="en">
+              <ul>
+                <li>Special and higher-order constraints are usually rewritten as binary constraints. That takes time and a lot of work. A special heuristic makes the check easier.</li>
+                <li>If one constraint involves m variables and only n distinct values, and m &gt; n, the constraint cannot be satisfied. The slide’s size example is 6 variables and 5 distinct values.</li>
+                <li>Worked colors. Start from {WA = red, NSW = red}. After WA = red, Alldiff(WA, SA, NT) leaves Dom(SA) and Dom(NT) equal to {green, blue}. After NSW = red, Alldiff(NSW, Q, SA) leaves Dom(Q) and Dom(SA) equal to {green, blue}.</li>
+                <li>NT, SA, and Q are now 3 variables and there are 2 values. The constraint is violated.</li>
+                <li>The higher-order constraint is checked directly. It is not converted into a set of binary constraints for this test.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              特殊和高階約束通常會改寫成二元約束。那要花時間，工作量也大。一個特別的 heuristic 讓檢查變容易。若一條約束涉及 m 個變數，而相異值只有 n 個，並且 m &gt; n，這條約束無法滿足。投影片的大小例子是 6 個變數和 5 個相異值。著色的演練從 {WA = red, NSW = red} 開始。WA = red 之後，Alldiff(WA, SA, NT) 把 Dom(SA) 和 Dom(NT) 留成 {green, blue}。NSW = red 之後，Alldiff(NSW, Q, SA) 把 Dom(Q) 和 Dom(SA) 留成 {green, blue}。現在 NT、SA、Q 是 3 個變數，值只有 2 個。約束被違反。這條高階約束是直接檢查的。為了這個測試，它沒有被改寫成一組二元約束。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The inequality is variables greater than remaining distinct values. The other way around does not, by this rule, declare a failure. The Australia count to remember is 3 variables and 2 colors, after the two reds have been assigned.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Min-conflicts <span class="zh">完整著色，一次改一個變數</span></h3>
+            <div class="en">
+              <ul>
+                <li>Local search is very effective on many CSPs. It uses the complete-state formulation: the initial state already assigns every variable. The example is {Q = red, SA = red, NT = blue, NSW = green, …}.</li>
+                <li>A successor changes the value of one variable. 8-queens is a CSP.</li>
+                <li>The obvious heuristic for the new value is min-conflicts: the minimum number of conflicts with the other variables.</li>
+                <li>One slide in this stretch is a figure with no extracted text. No extra rule is taken from it.</li>
+                <li>The running time of min-conflicts is independent of problem size. It solves even the million-queens problem, in an average of 50 steps.</li>
+                <li>A second advantage: local search works well in a dynamic environment, where backtracking works very poorly or is impossible, because backtracking would need a huge amount of time and memory.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Local search 對很多 CSP 非常有效。它用完整狀態表述：初始狀態已經替每個變數賦值。例子是 {Q = red, SA = red, NT = blue, NSW = green, …}。後繼一次改變一個變數的值。八皇后是一個 CSP。替新值選的那個最明顯的 heuristic 是 min-conflicts：與其他變數的衝突數最少。這一段有一頁是沒有抽出文字的圖。這裡不從那一頁多取規則。Min-conflicts 的執行時間與問題大小無關。它甚至解得了百萬皇后，平均 50 步。第二個優點：local search 在動態環境裡表現好，而 backtracking 在那裡很差，甚至不可能，因為 backtracking 需要大量的時間和記憶體。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Min-conflicts is not MRV. MRV chooses the next variable inside the incremental tree. Min-conflicts chooses a value inside a state that is already complete. “Independent of problem size” and “about 50 steps for a million queens” are the two numeric claims. The lecture does not say the 50 steps are a worst case.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Independence, then a tree <span class="zh">T 無關，樹則是線性時間</span></h3>
+            <div class="en">
+              <ul>
+                <li>Structure helps. Divide a large problem into subproblems, solve them, and combine the results. That is divide and conquer.</li>
+                <li>On the Australia map, T is independent. Its color has no effect on the other variables. Coloring T and coloring the rest are two subproblems. The complexity goes from O(d<sup>n</sup>) to O(d<sup>n−1</sup>). Independence is read from the connections in the constraint graph.</li>
+                <li>If Si is a solution of CSPi, then the union of the Si is a solution of the union of the CSPi.</li>
+                <li>The general count on the next slide supposes n = 7 variables in total and an average of c = 3.5 variables in each subproblem. c is a constant. There are n/c = 7/3.5 = 2 subproblems. Each takes at most d<sup>c</sup> steps, with d = |Di|, and the slide writes 3<sup>3.5</sup>. The total work is O(d<sup>c</sup> · n/c), linear in n. The printed comparison is 3<sup>3.5</sup> · 7/3.5 against 3<sup>7</sup>. Without the decomposition the cost is O(d<sup>n</sup>), exponential in n.</li>
+                <li>Those 3.5 figures are the “suppose” arithmetic. They are not a claim that Tasmania itself contains 3.5 variables. The independence claim for T is the earlier sentence, O(d<sup>n</sup>) to O(d<sup>n−1</sup>).</li>
+                <li>The simplest CSP has a constraint graph that is a tree: any two variables are connected by at most one path. Any tree-structured CSP can be solved in time linear in the number of variables.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              結構有幫助。把一個大問題分成子問題，各自解，再把結果合起來。這就是 divide and conquer。在澳洲地圖上，T 是獨立的。它的顏色不影響其他變數。著色 T 和著色其餘部分是兩個子問題。複雜度從 O(d<sup>n</sup>) 變成 O(d<sup>n−1</sup>)。獨立性可以由 constraint graph 裡的連線看出來。若 Si 是 CSPi 的解，則所有 Si 的聯集是所有 CSPi 的聯集的解。下一頁的一般計數假設總共 n = 7 個變數，每個子問題平均有 c = 3.5 個變數。c 是常數。子問題有 n/c = 7/3.5 = 2 個。每個最多花 d<sup>c</sup> 步，d = |Di|，投影片寫的是 3<sup>3.5</sup>。總工作量是 O(d<sup>c</sup> · n/c)，對 n 是線性的。印出來的比較是 3<sup>3.5</sup> · 7/3.5 對上 3<sup>7</sup>。不做分解時，代價是 O(d<sup>n</sup>)，對 n 是指數。這組 3.5 是「假設」的算術。它不是在說 Tasmania 本身有 3.5 個變數。T 的獨立性是前面那一句，從 O(d<sup>n</sup>) 到 O(d<sup>n−1</sup>)。最簡單的 CSP，其 constraint graph 是一棵樹：任意兩個變數之間最多一條路徑。任何樹狀 CSP 都可以在變數個數的線性時間內解出。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “At most one path” is the lecture’s definition of the tree case. A complete graph is not a tree. Linear in the number of variables is the running time for that case. Keep the Tasmania reduction, exponent n to n−1, separate from the average-c formula.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Make a tree by cutting or by grouping <span class="zh">固定 SA，或做成 mega-variable</span></h3>
+            <div class="en">
+              <ul>
+                <li>A tree can be solved efficiently. Most CSPs are not trees. The lecture gives two ways to reduce a constraint graph to a tree: remove nodes, or combine nodes.</li>
+                <li>Removing nodes: assign values to some variables so that what remains is a tree. On the map, delete SA by fixing its value, and delete the values that are then inconsistent from the other domains. The rest becomes a tree. The value given to SA is a trial. It may be wrong, and several trials may be needed. When SA = red, the lecture says the rest is very easy to solve.</li>
+                <li>Combining nodes: build a tree decomposition, a set of connected subproblems. Each subproblem is solved, and the solutions are combined. The next figure shows 5 subproblems of map coloring. Their membership is a figure, so it is not listed here.</li>
+                <li>A tree decomposition must satisfy three conditions. Every original variable appears in at least one subproblem. If two variables are joined by a constraint, they appear together in at least one subproblem, along with that constraint. If a variable appears in two subproblems, it appears in every subproblem on the path that connects them.</li>
+                <li>Each node of that tree is a mega-variable. The example is {W, SA, NT}, and the value-set example writes WA, so W is WA. It has 6 different sets of values. One set the slide writes is {WA = red, SA = blue, NT = green}. Some sets are consistent and some are not. The tree algorithm then fixes a set of values for a mega-variable, rather than a single value of a single variable. The solutions are what come back.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              樹可以有效率地解。大多數 CSP 不是樹。講義給了兩種把 constraint graph 收成樹的方法：移除節點，或把節點合併。移除節點：先替某些變數賦值，讓剩下的部分形成一棵樹。在地圖上，固定 SA 的值並把它刪除，再從其他變數的 domain 刪掉因此不一致的值。剩下的部分就變成樹。給 SA 的值只是一次嘗試。它可能是錯的，可能需要試好幾次。當 SA = red 時，講義說剩下的部分非常容易解。合併節點：建立 tree decomposition，一組相連的子問題。每個子問題各自求解，再把解合併。下一張圖畫出地圖著色的 5 個子問題。它們各自包含哪些變數是圖，所以這裡不列。Tree decomposition 必須滿足三個條件。原來的每個變數至少出現在一個子問題裡。若兩個變數被一條約束連著，它們必須至少在一個子問題裡一起出現，約束也跟著出現。若一個變數出現在兩個子問題裡，它必須出現在連接這兩個子問題的路徑上的每一個子問題裡。這棵樹的每個節點叫做 mega-variable。例子是 {W, SA, NT}，而值集合的例子寫的是 WA，所以 W 就是 WA。它有 6 組不同的值。投影片寫出的一組是 {WA = red, SA = blue, NT = green}。有些組是一致的，有些不是。樹的演算法接著固定的是一個 mega-variable 的一組值，而不是單一變數的單一值。最後回傳的是解。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Removing SA does not throw the region away with no color. The color is chosen, it is only a trial, and inconsistent colors are then deleted elsewhere. The third decomposition condition says the shared variable stays on the path. A choice that says it must be absent from the path reverses the slide. The page does not invent which of the 6 sets are the inconsistent ones, and it does not invent the 5 subproblem lists.</p>
+          </article>
+        </section>
+
+        <section id="examples" aria-labelledby="examples-heading">
+          <h2 id="examples-heading">Worked Mini-Examples</h2>
+          <p class="en">Three short problems in the lecture’s terms. Use the slide’s regions, colors, and counts. Do not fill a coloring, a sum’s columns, or a list of five subproblems that this extract does not contain.</p>
+          <p class="zh">三個小例子都用講義的區域、顏色和數字。文字稿裡沒有的完整著色、加法的直式、以及五個子問題的名單，不要拿來填空。</p>
+
+          <article class="card">
+            <h3>1. Write the map as ⟨X, C⟩ and say which assignments are solutions</h3>
+            <div class="en">
+              <p>The regions are WA, NT, Q, NSW, V, SA, and T. Each domain is {R, G, B}. A constraint says that regions joined by an arc do not share a color.</p>
+              <ul>
+                <li><strong>The pair.</strong> X is those seven variables. C is the set of neighbor inequalities. The constraint graph’s nodes are X and its arcs are C. One successor function and one goal test then serve any CSP, not only this map. hSLD does not.</li>
+                <li><strong>{WA = red, NT = green} only.</strong> Consistent if those two are neighbors and the colors differ, which they do. Not complete: five variables are blank. Not a solution.</li>
+                <li><strong>A 7-tuple that paints two neighbors the same color.</strong> Complete, and not consistent. Not a solution. The complete-state formulation allows such a state to exist. Local search starts from states of that kind.</li>
+                <li><strong>A 7-tuple with every neighbor pair different.</strong> Complete and consistent. That is a solution. The slide says there are many, and it only starts one of them. If several solutions are in hand, an objective function may rank them. The path that found a solution is not part of the answer, and every step of that path had a constant cost.</li>
+                <li><strong>How large is the set of complete assignments, before consistency is checked?</strong> d = 3 and n = 7, so O(3<sup>7</sup>). Exponential in n. The lecture’s contrast is that a CSP method can still handle much larger problems than the searches of the earlier chapters.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              區域是 WA、NT、Q、NSW、V、SA、T。每個 domain 是 {R, G, B}。約束是被弧連起來的區域不能同色。X 就是這七個變數。C 是相鄰不等的那些約束。Constraint graph 的節點是 X，弧是 C。於是一套後繼函數和一套目標測試可以服務任何 CSP，不只是這張地圖。hSLD 則不行。只有 {WA = red, NT = green}：若兩者相鄰且顏色不同，它是一致的，而這兩個顏色確實不同。它不完整：還有五個變數是空的。它不是解。一個讓兩個鄰居同色的七元組：完整，但不一致。不是解。完整狀態表述允許這種狀態存在。Local search 就是從這種狀態出發。一個每對鄰居都不同色的七元組：既完整又一致。那才是解。投影片說解有很多，而且只起頭寫了一個。若手上有多個解，目標函數可以替它們排序。找到解的那條路徑不是答案的一部分，而且那條路徑的每一步代價都是常數。還沒檢查一致性之前，完整賦值的集合有多大？d = 3、n = 7，所以是 O(3<sup>7</sup>)。對 n 是指數。講義的對照是：CSP 的方法仍然可以處理比前幾章的搜尋大得多的問題。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Say “complete and consistent” before you say “solution.” A stem that offers a partial coloring with no conflict is testing the word complete. A stem that offers O(7<sup>3</sup>) is swapping d and n.</p>
+          </article>
+
+          <article class="card">
+            <h3>2. Choose the variable, then the value, on the Australia map</h3>
+            <div class="en">
+              <ul>
+                <li><strong>Nothing is colored yet.</strong> Every domain is {R, G, B}, so MRV cannot prefer anyone. Degree looks at constraints to other unassigned variables. SA has degree 5, other regions have 2 or 3, and T has 0. Degree selects SA. The lecture says this ordering solves the map with no false step. It also says MRV is usually the stronger rule, and degree is the assistant for this first step.</li>
+                <li><strong>WA = red and NT = green are fixed. Choose the next variable.</strong> SA has one legal color, blue. Q has two, red and blue. MRV selects SA, the fewer remaining values. That is fail-first: a variable with nothing left would be selected immediately, and the failure would not wait until later. BT + MRV is the 3-to-3000 comparison against plain BT.</li>
+                <li><strong>The same two colors are fixed, and the variable chosen is Q. Choose the value.</strong> This is LCV, not MRV. Q = blue leaves SA with no color. Q = red leaves SA = blue. Prefer red, because later assignments keep more choices. The rule is effective in some cases only.</li>
+                <li><strong>SA ≠ green before search.</strong> That is unary. Preprocessing deletes green, and Dom(SA) becomes {red, blue}. SA ≠ NSW stays a binary arc. It is not removed by that preprocessing step.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              還沒有著色時：每個 domain 都是 {R, G, B}，MRV 無法偏愛任何一個。Degree 看的是對其他尚未賦值變數的約束數。SA 的 degree 是 5，其他區域是 2 或 3，T 是 0。Degree 選 SA。講義說這個順序可以一步不錯地解這張地圖。它也說 MRV 通常是較強的規則，degree 是這第一步的助手。WA = red、NT = green 已固定，要選下一個變數：SA 只剩一種合法顏色 blue，Q 剩兩種，red 和 blue。MRV 選 SA，也就是剩下較少的那個。這就是 fail-first：一個什麼都不剩的變數會立刻被選中，失敗不會拖到後面。BT + MRV 就是相對單純 BT 的那個 3 到 3000 倍。同樣這兩個顏色已固定，而選中的變數是 Q，要選值：這是 LCV，不是 MRV。Q = blue 會讓 SA 沒有顏色。Q = red 會留下 SA = blue。偏好 red，因為後面的賦值保留較多選擇。這條規則只在某些情況有效。搜尋前有 SA ≠ green：那是一元約束。預處理刪掉 green，Dom(SA) 變成 {red, blue}。SA ≠ NSW 仍是一條二元弧。那一步預處理不會把它刪掉。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Match the question to the heuristic. “Which variable, domains still full?” is degree. “Which variable, remaining counts differ?” is MRV. “Which color for a chosen variable?” is LCV. A choice that uses degree to pick a color is mixing the two decisions.</p>
+          </article>
+
+          <article class="card">
+            <h3>3. Propagate, then leave the tree</h3>
+            <div class="en">
+              <ul>
+                <li><strong>Assign WA = red and Q = green, and run forward checking.</strong> Dom(NT) and Dom(SA) become {blue}. The branch goes from 3 to 1. MRV’s next pick is SA or NT. Forward checking has not looked at the arc between NT and SA. Both are blue and they are neighbors, so a conflict remains. Arc consistency asks whether every value of SA has a compatible value of NT. Blue has none. The check can be preprocessing or a step after each assignment, and it is repeated until no inconsistency is left.</li>
+                <li><strong>Assign WA = red, Q = green, and V = blue.</strong> Dom(SA) becomes empty. This is the other forward-checking lesson: the partial assignment is inconsistent, so backtrack now.</li>
+                <li><strong>WA = red and NSW = red, then look at NT, SA, and Q.</strong> The two Alldiff constraints leave those domains at {green, blue}. Three variables and two values, and m &gt; n, so the constraint fails. The check does not expand Alldiff into binary pairs first. The size illustration next to the rule is 6 variables and 5 values.</li>
+                <li><strong>Switch formulation.</strong> Start from a complete coloring such as {Q = red, SA = red, NT = blue, NSW = green, …} and change one variable to the color with the fewest conflicts. That is min-conflicts. The running time in the lecture does not depend on the number of queens: a million queens, about 50 steps on average. The same local search is what the lecture keeps for a dynamic environment.</li>
+                <li><strong>Use the graph.</strong> T has no arc, so its color is a separate subproblem and the exponent goes from n to n−1. A tree means at most one path between two variables and a linear algorithm. If the map is not a tree, fix SA, delete colors that clash with that trial, and the remainder is a tree. SA = red is the trial the slide calls very easy, and a wrong trial means another trial. Grouping is the other reduction. A mega-variable such as {WA, SA, NT} is assigned a set of colors, one example being {WA = red, SA = blue, NT = green}, and the slide says there are 6 such sets, some consistent and some not.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              賦值 WA = red、Q = green，並做 forward checking：Dom(NT) 和 Dom(SA) 變成 {blue}。分支從 3 降到 1。MRV 下一步選 SA 或 NT。Forward checking 沒有看 NT 和 SA 之間的弧。兩者都是 blue，而且它們相鄰，所以衝突還在。Arc consistency 問的是 SA 的每個值是否都有一個相容的 NT 值。Blue 沒有。這個檢查可以是預處理，也可以是每次賦值後的一步，並且要重複到沒有不一致為止。再賦值 WA = red、Q = green、V = blue：Dom(SA) 變成空的。這是 forward checking 的另一課：這個部分賦值不一致，所以現在就回溯。WA = red 且 NSW = red，然後看 NT、SA、Q：兩條 Alldiff 把這些 domain 留在 {green, blue}。三個變數、兩個值，而且 m &gt; n，所以約束失敗。這個檢查不會先把 Alldiff 展開成二元對。規則旁邊的大小例子是 6 個變數和 5 個值。換一種表述：從一個完整著色出發，例如 {Q = red, SA = red, NT = blue, NSW = green, …}，把一個變數改成衝突最少的顏色。那就是 min-conflicts。講義裡的執行時間不取決於皇后的個數：百萬皇后，平均約 50 步。同一種 local search 是講義留來處理動態環境的方法。用這張圖：T 沒有弧，所以它的顏色是另一個子問題，指數從 n 變成 n−1。樹的意思是兩個變數之間最多一條路徑，而且有線性時間的演算法。若地圖不是樹，就固定 SA，刪掉與這次嘗試衝突的顏色，剩下的部分是樹。SA = red 是投影片稱為非常容易的那一次嘗試，試錯了就再試一次。分組是另一種縮減。像 {WA, SA, NT} 這樣的 mega-variable 被賦的是一組顏色，例子之一是 {WA = red, SA = blue, NT = green}。投影片說這樣的組有 6 個，有些一致，有些不一致。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> An empty domain is forward checking’s signal to backtrack. Two neighboring domains that both shrank to the same single color can still be inconsistent, and that is the arc-consistency example. Min-conflicts never needs that tree: the state is already complete.</p>
+          </article>
+        </section>
+
+        <section id="mcq" aria-labelledby="mcq-heading">
+          <h2 id="mcq-heading">MCQ Drill</h2>
+          <p class="en">
+            Twenty questions, options a–e, with All Above and None Above. Check a question to record it.
+            A miss is stored in the <a href="practice.html">Wrong Book／錯題本</a>.
+            The bank covers ⟨X, C⟩, map coloring, backtracking, MRV, the degree heuristic, least-constraining value, forward checking, arc consistency, min-conflicts, and the tree structure of a CSP.
+          </p>
+          <p class="zh">二十題，選項 a–e，含 All Above／None Above。按 Check 會計入成績；答錯會進入錯題本。範圍是 ⟨X, C⟩、地圖著色、backtracking、MRV、degree heuristic、LCV、forward checking、arc consistency、min-conflicts，以及 CSP 的樹狀結構。</p>
+          <div id="mcq-root" data-mcq="assets/data/ch5-mcq.json"></div>
+        </section>
+
+        <section id="written" aria-labelledby="written-heading">
+          <h2 id="written-heading">Written</h2>
+          <p class="en">No written question on this chapter page — see Ch6.</p>
+          <p class="zh">本章沒有申論題。書面題在 Ch6 Logical Agents（命題邏輯與一階邏輯的分別，以及為什麼一階邏輯更適合做邏輯代理人）。</p>
+          <p><a href="ch6.html">Open Ch6</a></p>
+        </section>
+
+        <section id="check" aria-labelledby="check-heading">
+          <h2 id="check-heading">Quick Self-Check</h2>
+          <p class="en">Cover the answers and say them aloud. If you hesitate, go back to the card named in the answer.</p>
+          <p class="zh">先自己講答案，再展開。猶豫就回到對應的對照卡。</p>
+
+          <details class="card">
+            <summary>1. Why does the lecture introduce CSP, and what is a solution?</summary>
+            <p class="en">Earlier search is problem-specific. hSLD cannot be reused on another problem. CSP gives states and the goal test a standard, structured, simple representation, so general-purpose algorithms apply and the search does less work. The definition is the pair ⟨X, C⟩: variables with nonempty domains, and constraints that list allowable combinations, such as X1 ≠ X2. An empty domain is the slide’s question, not a legal domain. An assignment may name some or all of the variables. Consistent means no constraint is violated. Complete means every variable has a value. A solution is both. An objective function may then choose an optimal solution.</p>
+            <p class="zh">前面的搜尋依問題而定。hSLD 不能拿到另一個問題重用。CSP 給狀態和目標測試一套標準、有結構、簡單的表示，通用演算法因此用得上，搜尋的工作也較少。定義是 ⟨X, C⟩：變數有非空的 domain，約束列出允許的組合，例如 X1 ≠ X2。空的 domain 是投影片上的疑問，不是合法 domain。賦值可以只替一部分變數給值，也可以全部。一致是沒有違反任何約束。完整是每個變數都有值。解是兩者都成立。目標函數之後可以從解之中挑出最優解。</p>
+          </details>
+
+          <details class="card">
+            <summary>2. State the map-coloring CSP and what the constraint graph changes.</summary>
+            <p class="en">Seven variables: WA, NT, Q, NSW, V, SA, T. Each domain is {R, G, B}. Neighbors must not share a color. Solutions are many. The slide starts one of them as {WA = red, NT = green, …} and does not finish it. The constraint graph (N, A) has variables as nodes and constraints as arcs. The same shape makes the successor function, the goal test, and the heuristics generic. No domain-specific process remains. A binary CSP is this graph. A constraint on three or more variables is a hypergraph.</p>
+            <p class="zh">七個變數：WA、NT、Q、NSW、V、SA、T。每個 domain 是 {R, G, B}。相鄰者不能同色。解有很多。投影片把其中一個起頭寫成 {WA = red, NT = green, …}，沒有寫完。Constraint graph (N, A) 以變數為節點、約束為弧。同一種形狀讓後繼函數、目標測試和 heuristic 都變成通用的。不再有依領域特製的程序。二元 CSP 就是這張圖。涉及三個或更多變數的約束是 hypergraph。</p>
+          </details>
+
+          <details class="card">
+            <summary>3. Give the incremental formulation, and why DFS and optimality are mentioned.</summary>
+            <p class="en">Start from {}. Choose one unassigned variable, randomly or by a heuristic the slide has not named yet, and assign a value that does not conflict with values already chosen. The goal test is a complete assignment. Path cost is constant per step. Every solution appears at depth n, and the search stops at depth n, so DFS becomes complete. That is why DFS is popular for CSPs. The path is not wanted. After the solutions are collected, an objective function can rank them, which is how optimality is obtained.</p>
+            <p class="zh">從 {} 開始。選一個尚未賦值的變數，隨機或用一個投影片還沒有命名的 heuristic，再賦一個不與已選值衝突的值。目標測試是完整賦值。每一步的路徑代價是常數。每個解都出現在深度 n，搜尋也停在深度 n，所以 DFS 變成完整的。這就是 DFS 在 CSP 裡流行的原因。要的不是路徑。解收集齊之後，目標函數可以替它們排序，最優性是這樣得到的。</p>
+          </details>
+
+          <details class="card">
+            <summary>4. What is a complete-state, what is O(d<sup>n</sup>), and how do unary and Alldiff differ from a binary arc?</summary>
+            <p class="en">A complete-state assigns every variable and may violate constraints. (R, G, B, R, B, G, R) is the example. Local search fits. The domains here are discrete and finite: map coloring and 8-queens. With maximum domain size d there are O(d<sup>n</sup>) complete assignments, O(3<sup>7</sup>) for the map. That is exponential in n, and the lecture still says CSP methods handle much larger problems than earlier chapters. A unary constraint such as SA ≠ green is preprocessed by deleting green, leaving {red, blue}, which also reduces O(d<sup>n</sup>). SA ≠ NSW is binary. Alldiff(F, T, U, W, R, O) is higher-order, or a set of binary inequalities. The printed sum is 734 + 734 = 1468. The addition constraints are a figure.</p>
+            <p class="zh">完整狀態替每個變數賦值，而且可以違反約束。(R, G, B, R, B, G, R) 是例子。Local search 適合。這裡的 domain 離散且有限：地圖著色和八皇后。最大 domain 大小為 d 時，完整賦值有 O(d<sup>n</sup>) 個，地圖是 O(3<sup>7</sup>)。這對 n 是指數，講義仍然說 CSP 的方法能處理比前幾章大得多的問題。像 SA ≠ green 這樣的一元約束，預處理時刪掉 green，留下 {red, blue}，O(d<sup>n</sup>) 也變小。SA ≠ NSW 是二元的。Alldiff(F, T, U, W, R, O) 是高階的，也可以寫成一組二元不等式。印出的算式是 734 + 734 = 1468。加法約束是圖。</p>
+          </details>
+
+          <details class="card">
+            <summary>5. Separate plain backtracking, MRV, degree, and LCV using the lecture’s numbers.</summary>
+            <p class="en">Backtracking considers one variable at a node, like PROLOG, and returns when no legal value remains. It is the most suitable CSP search and, while plain, it is uninformed. The three speed-ups named beside it are MRV, FC, and min-conflicts. The questions that supposedly generate them are a figure. MRV picks the fewest legal values. It is most-constrained and fail-first. With WA = red and NT = green, SA has blue only and Q has red and blue, so MRV picks SA. Zero legal values are detected immediately. BT + MRV is about 3 to 3000 times better than BT alone. At the first choice every domain has size 3, so MRV is silent. Degree picks the most constraints on other unassigned variables: SA has degree 5, others 2 or 3, T has 0. That ordering is said to solve this map with no false step. MRV is usually stronger, and degree assists, especially at the start. LCV then picks a value that removes as few neighbor choices as possible. Q = red leaves SA = blue. Q = blue leaves SA empty. Prefer red. Effective in some cases only.</p>
+            <p class="zh">Backtracking 在一個節點考慮一個變數，像 PROLOG，沒有合法值就退回。它是最適合 CSP 的搜尋，而單純的時候它是 uninformed。旁邊點名的三個加速是 MRV、FC、min-conflicts。據說能產生它們的那些問題是圖。MRV 選合法值最少的變數。它是 most-constrained，也是 fail-first。WA = red、NT = green 時，SA 只剩 blue，Q 有 red 和 blue，所以 MRV 選 SA。合法值為零會立刻被發現。BT + MRV 大約比單獨的 BT 好 3 到 3000 倍。第一次選擇時每個 domain 的大小都是 3，MRV 沒有話可說。Degree 選對其他尚未賦值變數約束最多的：SA 的 degree 是 5，其他是 2 或 3，T 是 0。講義說這個順序可以一步不錯地解這張地圖。MRV 通常更強，degree 是助手，尤其在一開始。LCV 接著選一個拿掉鄰居最少選擇的值。Q = red 留下 SA = blue。Q = blue 讓 SA 變空。偏好 red。只在某些情況有效。</p>
+          </details>
+
+          <details class="card">
+            <summary>6. What does forward checking delete, and what does arc consistency add?</summary>
+            <p class="en">After X is assigned, forward checking deletes from each neighbor any value inconsistent with X. WA = red and Q = green reduce NT and SA from 3 colors to blue only, and MRV then picks one of those two. WA = red, Q = green, and V = blue empty Dom(SA), so the assignment is inconsistent and the search backtracks at once. The first of those colorings still hides a conflict: NT and SA are both blue and adjacent. Forward checking does not see that. Arc consistency does. Directed arc (X, Y) is consistent when every x in Dom(X) has some compatible y in Dom(Y). Both domains {blue} fails that test for SA toward NT. Run it before search or after every assignment, and repeat until nothing inconsistent remains.</p>
+            <p class="zh">X 被賦值後，forward checking 從每個鄰居刪掉與 X 不一致的值。WA = red、Q = green 把 NT 和 SA 從 3 種顏色縮成只剩 blue，MRV 接著就選這兩者之一。WA = red、Q = green、V = blue 會讓 Dom(SA) 變空，所以這個賦值不一致，搜尋立刻回溯。前面那個著色仍藏著一個衝突：NT 和 SA 都是 blue 而且相鄰。Forward checking 看不到。Arc consistency 看得到。有向弧 (X, Y) 一致，是指 Dom(X) 的每個 x 都有某個相容的 y 在 Dom(Y)。兩個 domain 都是 {blue} 時，從 SA 指向 NT 的測試失敗。它可以在搜尋前做，也可以在每次賦值後做，並且重複到沒有不一致為止。</p>
+          </details>
+
+          <details class="card">
+            <summary>7. State min-conflicts, the tree facts, and where the written question is.</summary>
+            <p class="en">Local search starts from a complete assignment and changes one variable. The value with the fewest conflicts is min-conflicts. 8-queens is a CSP. The running time is independent of problem size: a million queens, about 50 steps on average. It is also the method for a dynamic environment, where backtracking needs too much time and memory. T is independent, so O(d<sup>n</sup>) becomes O(d<sup>n−1</sup>). The union of solutions of independent subproblems solves the union of those subproblems. The suppose-arithmetic uses n = 7 and c = 3.5, hence 2 subproblems, each at most d<sup>c</sup> steps, total linear in n, compared as 3<sup>3.5</sup> · 7/3.5 against 3<sup>7</sup>. That average is not the size of Tasmania. A tree has at most one path between two variables and is solved in linear time. Most graphs are not trees. Fixing SA, then deleting inconsistent colors, leaves a tree. The color is a trial. SA = red is called very easy. Combining variables makes mega-variables. The three conditions cover every variable, every constrained pair together, and every shared variable along the path. {WA, SA, NT} has 6 sets of values. The written question is Chapter 6 only.</p>
+            <p class="zh">Local search 從完整賦值出發，一次改一個變數。衝突最少的那個值就是 min-conflicts。八皇后是一個 CSP。執行時間與問題大小無關：百萬皇后，平均約 50 步。它也是動態環境用的方法，因為 backtracking 在那裡需要太多時間和記憶體。T 是獨立的，所以 O(d<sup>n</sup>) 變成 O(d<sup>n−1</sup>)。獨立子問題的解的聯集，就是這些子問題聯集的解。假設用的算術是 n = 7、c = 3.5，因此有 2 個子問題，每個最多 d<sup>c</sup> 步，總和對 n 是線性的，比較式是 3<sup>3.5</sup> · 7/3.5 對上 3<sup>7</sup>。那個平均數不是 Tasmania 的大小。樹是兩個變數之間最多一條路徑，並且以線性時間求解。大多數圖不是樹。固定 SA，再刪掉不一致的顏色，剩下的是樹。顏色是一次嘗試。SA = red 被稱為非常容易。把變數合併會得到 mega-variable。三個條件是：每個變數都要出現、每對有約束的變數要一起出現、共享的變數要出現在路徑上的每一個子問題。{WA, SA, NT} 有 6 組值。書面題只在 Ch6。</p>
+          </details>
+        </section>
+      </main>
+    </div>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/mcq.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const root = document.getElementById("mcq-root");
+        if (root) mountMcq(root, root.dataset.mcq);
+      });
+    </script>
+  </body>
+</html>

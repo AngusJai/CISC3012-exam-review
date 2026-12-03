@@ -1,0 +1,725 @@
+{
+  "chapter": 5,
+  "questions": [
+    {
+      "id": "ch5-q01",
+      "stem_en": "Previous chapters search a state space, but the representation, the algorithms, and the heuristics are problem-specific. The lecture’s example is hSLD, which cannot be reused on another problem. CSP is introduced so that:",
+      "stem_zh": "前幾章在狀態空間裡搜尋，但表示、演算法和 heuristic 都依問題而定。講義的例子是 hSLD，它不能拿到另一個問題重用。引入 CSP 是為了：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "States and the goal test share one standard, structured, and simple representation. General-purpose algorithms can then be used, and the search does less computational work",
+          "text_zh": "狀態和目標測試共用一套標準、有結構、而且簡單的表示。通用演算法因此用得上，搜尋的計算量也較少"
+        },
+        {
+          "key": "b",
+          "text_en": "Every new map is given its own straight-line table, and that table replaces hSLD while staying problem-specific",
+          "text_zh": "每張新地圖都有自己的直線距離表，這張表取代 hSLD，而且仍然依問題而定"
+        },
+        {
+          "key": "c",
+          "text_en": "Every CSP is solved by breadth-first search in constant time, so the goal test can be omitted",
+          "text_zh": "每個 CSP 都用 breadth-first search 在常數時間內解完，所以目標測試可以省掉"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The opening slides say earlier search cannot carry its representation or its heuristics, such as hSLD, onto another problem. CSP is proposed for generality: a standard, structured, simple representation of states and of the goal test, general-purpose algorithms, and less computational complexity for the search. That last phrase does not mean constant time, and it does not drop the goal test. A later slide still counts O(d^n) complete assignments. Inventing a fresh straight-line table would stay problem-specific, which is the thing CSP is meant to leave behind.",
+      "explain_zh": "開頭的投影片說，前面的搜尋無法把表示或 heuristic，例如 hSLD，搬到另一個問題。CSP 是為了通用性：狀態和目標測試有一套標準、有結構、簡單的表示，演算法是通用的，搜尋的計算複雜度也較少。最後這句不是常數時間，也不是拿掉目標測試。後面有一頁仍然在數 O(d^n) 個完整賦值。再造一張直線距離表會繼續依問題而定，而那正是 CSP 要離開的做法。",
+      "tags": ["csp", "generality"]
+    },
+    {
+      "id": "ch5-q02",
+      "stem_en": "A CSP is defined by the pair ⟨X, C⟩. Which reading matches the definition slide?",
+      "stem_zh": "CSP 由一對 ⟨X, C⟩ 定義。哪一種讀法符合定義那一頁？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "X is the set of constraints and C is the set of colors. Dom(X2) = {} is printed as a legal domain",
+          "text_zh": "X 是約束的集合，C 是顏色的集合。Dom(X2) = {} 被印成一個合法的 domain"
+        },
+        {
+          "key": "b",
+          "text_en": "X = {X1, …, Xn} are the variables. Each Xi has a nonempty domain Di, for example Dom(X1) = {1, 2, 3}. C = {C1, …, Cm} are the constraints. A constraint names allowable combinations, for example C1: X1 ≠ X2. The slide’s “Dom(X2) = {}?” is a question, not a legal domain",
+          "text_zh": "X = {X1, …, Xn} 是變數。每個 Xi 有一個非空的 domain Di，例如 Dom(X1) = {1, 2, 3}。C = {C1, …, Cm} 是約束。約束寫出允許的組合，例如 C1：X1 ≠ X2。投影片上的「Dom(X2) = {}?」是疑問，不是合法的 domain"
+        },
+        {
+          "key": "c",
+          "text_en": "⟨X, C⟩ means the path cost X and the f-cost cutoff C used by IDA*",
+          "text_zh": "⟨X, C⟩ 的意思是路徑代價 X，以及 IDA* 使用的 f 代價截止值 C"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The definition slide sets X as the variables X1 through Xn and C as the constraints C1 through Cm. Each variable has a nonempty domain. The worked domain is {1, 2, 3}. A constraint involves some of the variables and specifies allowable combinations. X1 ≠ X2 is the example. The empty-domain line is written with a question mark, against the nonempty requirement. Path cost and an f-cost cutoff are Chapter 4, not this pair.",
+      "explain_zh": "定義那一頁把 X 設成變數 X1 到 Xn，把 C 設成約束 C1 到 Cm。每個變數有一個非空的 domain。演練用的 domain 是 {1, 2, 3}。一條約束涉及其中一些變數，並規定允許的組合。例子是 X1 ≠ X2。空 domain 那一行帶著問號，對著「必須非空」這個要求。路徑代價和 f 代價的截止值是 Ch4，不是這一對。",
+      "tags": ["csp", "domain", "constraint"]
+    },
+    {
+      "id": "ch5-q03",
+      "stem_en": "An assignment such as {X1 = 1, X3 = 4, X7 = …} gives values to some or all of the variables. The lecture’s three names line up as follows:",
+      "stem_zh": "像 {X1 = 1, X3 = 4, X7 = …} 這樣的賦值，替一部分或全部變數給值。講義的三個名稱對應如下：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Consistent means every variable has a value, even if some constraint Ci is broken. Any consistent assignment is a solution",
+          "text_zh": "一致的意思是每個變數都有值，即使某條約束 Ci 被破壞。任何一致的賦值都是解"
+        },
+        {
+          "key": "b",
+          "text_en": "Complete means no constraint is violated, even if some variables are still blank. An objective function is never used",
+          "text_zh": "完整的意思是沒有違反任何約束，即使有些變數仍是空的。目標函數從不被使用"
+        },
+        {
+          "key": "c",
+          "text_en": "Consistent means the values violate no Ci. Complete means every variable has a value. A solution is an assignment that is both. For optimization, an objective function may pick an optimal solution",
+          "text_zh": "一致是這些值沒有違反任何 Ci。完整是每個變數都有值。解是兩者都成立的賦值。若要最佳化，目標函數可以挑出一個最優解"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The assignment slide separates the two tests. Consistent: the combination violates no constraint. Complete: every variable is assigned. A solution needs both, so a legal partial assignment is not yet a solution, and a full assignment that breaks a constraint is not one either. The same slide says an objective function may be used when an optimal solution is wanted. Swapping the two words is the trap.",
+      "explain_zh": "賦值那一頁把兩個測試分開。一致：這個組合沒有違反任何約束。完整：每個變數都已賦值。解需要兩者，所以一個合法的部分賦值還不是解，一個破壞了約束的完整賦值也不是。同一頁說，若要最優解，可以使用目標函數。把這兩個詞對調就是陷阱。",
+      "tags": ["assignment", "solution"]
+    },
+    {
+      "id": "ch5-q04",
+      "stem_en": "The map-coloring CSP in this lecture is which of the following?",
+      "stem_zh": "本章講義裡的地圖著色 CSP 是下列哪一個？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Seven variables: WA, NT, Q, NSW, V, SA, and T. Each domain is {R, G, B}. Neighboring regions must not share a color. There are many solutions, and one shape the slide starts is {WA = red, NT = green, …}",
+          "text_zh": "七個變數：WA、NT、Q、NSW、V、SA、T。每個 domain 是 {R, G, B}。相鄰區域不能同色。解有很多，投影片起頭的一種形狀是 {WA = red, NT = green, …}"
+        },
+        {
+          "key": "b",
+          "text_en": "Seven variables whose domains are the seven region names, with the single constraint that every region is red",
+          "text_zh": "七個變數的 domain 是七個區域的名字，唯一的約束是每個區域都是紅色"
+        },
+        {
+          "key": "c",
+          "text_en": "Two variables, the start and the goal, with hSLD as the only constraint",
+          "text_zh": "兩個變數，起點和目標，唯一的約束是 hSLD"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The map slide names exactly those seven regions, the domain {R, G, B} for each, and the neighbor inequality. It says there are many solutions and writes the start of one, {WA = red, NT = green, …}. The rest of that tuple is not in the text, so it is not something to invent. The domains are colors, not region names. hSLD belongs to the previous chapter and is the example of a heuristic that does not transfer.",
+      "explain_zh": "地圖那一頁正好點名這七個區域，每個 domain 都是 {R, G, B}，以及相鄰不能同色。它說解有很多，並寫下其中一個的開頭 {WA = red, NT = green, …}。這個元組的其餘部分不在文字裡，所以不要編造。Domain 是顏色，不是區域的名字。hSLD 屬於前一章，而且是「不能搬到別的問題」的那個 heuristic 例子。",
+      "tags": ["map-coloring"]
+    },
+    {
+      "id": "ch5-q05",
+      "stem_en": "The lecture treats a CSP as a constraint graph (N, A). What do N and A stand for, and what does the graph change?",
+      "stem_zh": "講義把 CSP 看成一張 constraint graph (N, A)。N 和 A 代表什麼，這張圖又改變了什麼？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "N is the number of colors and A is a table of road distances. Heuristics stay problem-specific, as hSLD did",
+          "text_zh": "N 是顏色的數目，A 是道路距離表。Heuristic 仍然依問題而定，和 hSLD 一樣"
+        },
+        {
+          "key": "b",
+          "text_en": "N, the nodes, is the set of variables. A, the arcs, is the set of constraints. Successor function and goal test can be written generically, and the heuristics are general-purpose. No domain-specific process is involved",
+          "text_zh": "N，節點，是變數的集合。A，弧，是約束的集合。後繼函數和目標測試可以用通用的方式寫，heuristic 是通用的。沒有依領域特製的程序"
+        },
+        {
+          "key": "c",
+          "text_en": "N is the solution depth and A is the constant path cost. The graph is only a drawing of uniform-cost search",
+          "text_zh": "N 是解的深度，A 是常數路徑代價。這張圖只是 uniform-cost search 的示意圖"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The graph slides set N as the variables and A as the constraints. The point of one representation is that the successor function, the goal test, and the heuristics no longer depend on the particular problem. Road distances and hSLD are the previous chapter. Depth n and a constant path cost do appear, but they are facts about the incremental tree, not the meanings of N and A.",
+      "explain_zh": "圖的那幾頁把 N 設成變數、把 A 設成約束。只用一種表示的用意是：後繼函數、目標測試和 heuristic 不再依個別問題而變。道路距離和 hSLD 是前一章的內容。深度 n 和常數路徑代價確實會出現，但它們是增量樹的事實，不是 N 和 A 的意思。",
+      "tags": ["constraint-graph"]
+    },
+    {
+      "id": "ch5-q06",
+      "stem_en": "The incremental formulation is similar to a search tree. Which line is the lecture’s?",
+      "stem_zh": "增量表述類似一棵搜尋樹。哪一句是講義的說法？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The initial state is a random complete coloring. The successor assigns every remaining variable at once. The goal test demands a shortest path. Path cost is g(n) + h(n)",
+          "text_zh": "初始狀態是一個隨機的完整著色。後繼一次賦完所有剩下的變數。目標測試要求最短路徑。路徑代價是 g(n) + h(n)"
+        },
+        {
+          "key": "b",
+          "text_en": "The initial state is a finished coloring. Search proceeds by deleting variables. Path cost is zero only at depth 0",
+          "text_zh": "初始狀態是一個完成的著色。搜尋靠刪除變數來進行。只有在深度 0 時路徑代價才是零"
+        },
+        {
+          "key": "c",
+          "text_en": "The initial state is the empty assignment {}. A successor chooses one unassigned variable and a value that does not conflict with variables already assigned. The goal test is that the assignment is complete. Path cost is a constant for every step",
+          "text_zh": "初始狀態是空賦值 {}。後繼選一個尚未賦值的變數，以及一個不與已賦值變數衝突的值。目標測試是賦值已經完整。每一步的路徑代價是常數"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The incremental slide starts at {}, chooses one unassigned variable, and the slide itself asks whether that choice is random or heuristic without answering yet. The value must not conflict with assignments already made. The goal test is completeness: every variable is used. Path cost is constant on every step. A random complete coloring is the later, complete-state formulation. g + h is A* from Chapter 4.",
+      "explain_zh": "增量那一頁從 {} 開始，選一個尚未賦值的變數，而且投影片自己問這個選擇是隨機還是用 heuristic，這裡還沒有回答。值不能與已經做過的賦值衝突。目標測試是完整性：每個變數都被使用。每一步的路徑代價是常數。隨機的完整著色是後面的完整狀態表述。g + h 是 Ch4 的 A*。",
+      "tags": ["incremental", "path-cost"]
+    },
+    {
+      "id": "ch5-q07",
+      "stem_en": "Every solution of an incremental CSP is a complete assignment of n variables. Which consequences does the lecture draw?",
+      "stem_zh": "增量式 CSP 的每個解都是 n 個變數的完整賦值。講義推出哪些結果？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A solution appears at depth n, and the search extends only to depth n, so depth-first search becomes complete. That is why DFS is popular in CSPs",
+          "text_zh": "解出現在深度 n，搜尋也只延伸到深度 n，所以 depth-first search 變成完整的。這就是 DFS 在 CSP 裡流行的原因"
+        },
+        {
+          "key": "b",
+          "text_en": "The path is irrelevant. What is wanted is the combination, not how it was reached",
+          "text_zh": "路徑無關。要的是那個組合，不是它是怎麼到達的"
+        },
+        {
+          "key": "c",
+          "text_en": "After the solutions have been found, an objective function can compare them and choose the best, so optimality can be obtained too",
+          "text_zh": "解找到之後，目標函數可以比較它們並選出最好的，所以最優性也可以得到"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three sentences are on the slide that follows the incremental formulation. Depth is exactly n because only a complete assignment is a solution, and the search is not extended past that depth, so DFS becomes complete. The path is then set aside: the combination is the answer. Optimality is not claimed for the DFS path cost. It is claimed for a later comparison of solutions by an objective function. Dropping any one of the three makes All Above the wrong choice, but the slide includes each of them.",
+      "explain_zh": "三句都在增量表述後面的那一頁。深度正好是 n，因為只有完整賦值才是解，而且搜尋不超過那個深度，所以 DFS 變成完整的。路徑接著被放到一邊：組合才是答案。最優性不是對 DFS 的路徑代價說的。它是對稍後用目標函數比較各個解來說的。漏掉任何一句，All Above 就會選錯，但投影片三句都有。",
+      "tags": ["dfs", "optimality", "depth"]
+    },
+    {
+      "id": "ch5-q08",
+      "stem_en": "Which claim about the complete-state formulation, or about complexity, matches the lecture?",
+      "stem_zh": "關於完整狀態表述，或關於複雜度，哪一句符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A complete-state assigns only one variable, so local search cannot be used on it",
+          "text_zh": "完整狀態只替一個變數賦值，所以 local search 不能用在它上面"
+        },
+        {
+          "key": "b",
+          "text_en": "Map coloring has domain size 3 and 7 variables, so the number of complete assignments is O(7^3)",
+          "text_zh": "地圖著色的 domain 大小是 3，變數有 7 個，所以完整賦值的個數是 O(7^3)"
+        },
+        {
+          "key": "c",
+          "text_en": "Because the count is exponential, a CSP is slower than the methods of the previous chapters on every problem and cannot be used",
+          "text_zh": "因為這個數量是指數，CSP 在每個問題上都比前幾章的方法慢，而且不能使用"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "e",
+      "explain_en": "None of the three is the lecture’s account. A complete-state assigns every variable. The example (R, G, B, R, B, G, R) may or may not satisfy the constraints, and local search is exactly what the slide says can work well there. Domains of this kind are discrete and finite. Map coloring and 8-queens are the examples. If the largest domain has size d, there are O(d^n) complete assignments, which the slide also calls the number of paths in the tree. For the map that is O(3^7), not O(7^3). The complexity is exponential in the number of variables, and the same slide says a CSP can still solve the problem efficiently and, in general, can solve much larger problems than the methods of the previous chapters.",
+      "explain_zh": "三句都不是講義的說法。完整狀態替每個變數賦值。例子 (R, G, B, R, B, G, R) 可能滿足約束，也可能不滿足，而 local search 正是投影片說在那裡可以表現好的方法。這種 domain 是離散且有限的。例子是地圖著色和八皇后。若最大的 domain 大小是 d，完整賦值有 O(d^n) 個，投影片也把這個數稱為樹的路徑數。地圖是 O(3^7)，不是 O(7^3)。複雜度對變數個數是指數，而同一頁說 CSP 仍然可以有效率地解這個問題，而且一般來說能解比前幾章方法大得多的問題。",
+      "tags": ["complete-state", "complexity"]
+    },
+    {
+      "id": "ch5-q09",
+      "stem_en": "SA ≠ green is a unary constraint. What does the lecture do with it before search, and what is a binary constraint by contrast?",
+      "stem_zh": "SA ≠ green 是一元約束。搜尋之前講義怎麼處理它，二元約束又是什麼？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Preprocess it (預處理) by deleting green from the domain, leaving DSA = {red, blue}. That removal also reduces O(d^n). A binary constraint involves two variables, for example SA ≠ NSW",
+          "text_zh": "預處理：把 green 從 domain 刪掉，留下 DSA = {red, blue}。這個刪除也讓 O(d^n) 變小。二元約束涉及兩個變數，例如 SA ≠ NSW"
+        },
+        {
+          "key": "b",
+          "text_en": "Add green to every other region so that SA is forced to be green during search",
+          "text_zh": "把 green 加進其他每個區域，好讓 SA 在搜尋時被迫是綠色"
+        },
+        {
+          "key": "c",
+          "text_en": "Replace the unary constraint by an admissible heuristic h(n), and leave the domain unchanged",
+          "text_zh": "用一個 admissible 的 heuristic h(n) 取代這條一元約束，domain 保持不變"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "A unary constraint involves one variable. The lecture’s preprocessing deletes the forbidden value from that variable’s domain, so green is gone and only red and blue remain. The assigned value is thereby prevented, and the O(d^n) count is reduced. A binary constraint involves two variables. SA ≠ NSW is the example. Adding green, or swapping the constraint for a heuristic from Chapter 4, is not this slide.",
+      "explain_zh": "一元約束只涉及一個變數。講義的預處理是從該變數的 domain 刪掉被禁止的值，所以 green 消失，只剩 red 和 blue。這個值就不會被賦上去，O(d^n) 也變小。二元約束涉及兩個變數。例子是 SA ≠ NSW。把 green 加進去，或用 Ch4 的 heuristic 換掉這條約束，都不是這一頁。",
+      "tags": ["unary", "binary"]
+    },
+    {
+      "id": "ch5-q10",
+      "stem_en": "A binary CSP, constraints on two variables only, is drawn as a constraint graph. A higher-order constraint involves three or more variables. The cryptarithmetic slides then say:",
+      "stem_zh": "二元 CSP，也就是約束只落在兩個變數上，畫成一張 constraint graph。高階約束涉及三個或更多變數。Cryptarithmetic 那幾頁接著說：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Alldiff cannot be written down, and the only numeric example is 2 + 2 = 4 with no letters",
+          "text_zh": "Alldiff 無法寫下來，唯一的數字例子是 2 + 2 = 4，而且沒有字母"
+        },
+        {
+          "key": "b",
+          "text_en": "The letters are all different, written Alldiff(F, T, U, W, R, O). The same constraint can be a collection of binary inequalities such as F ≠ T and F ≠ U. The printed numeric line is 734 + 734 = 1468. The addition constraints are a figure, not extracted as text. A higher-order constraint is a hypergraph, not a single binary arc",
+          "text_zh": "這些字母全都不同，寫成 Alldiff(F, T, U, W, R, O)。同一條約束可以是一組二元不等式，例如 F ≠ T 和 F ≠ U。印出的數字行是 734 + 734 = 1468。加法約束是圖，沒有以文字抽出。高階約束是 hypergraph，不是單一條二元弧"
+        },
+        {
+          "key": "c",
+          "text_en": "A higher-order constraint is stored as one arc between two nodes, exactly like SA ≠ NSW",
+          "text_zh": "高階約束存成兩個節點之間的一條弧，和 SA ≠ NSW 完全一樣"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The lecture says a binary CSP is the constraint graph, and a higher-order constraint needs a hypergraph. Cryptarithmetic gives each letter a different digit. The sum printed on the slide is 734 + 734 = 1468. The words of the puzzle are not in the text extract, so they are not part of the answer. The next slide writes Alldiff(F, T, U, W, R, O) and says the alternative is a collection of binary inequalities. It then announces the addition constraints and does not print them as text. Treating Alldiff as one ordinary arc would make it binary, which is the representation the slide says a higher-order constraint does not have until it is rewritten.",
+      "explain_zh": "講義說二元 CSP 就是那張 constraint graph，高階約束則需要 hypergraph。Cryptarithmetic 讓每個字母代表不同的數字。投影片印出的算式是 734 + 734 = 1468。謎題的英文單字不在文字稿裡，所以不是答案的一部分。下一頁寫下 Alldiff(F, T, U, W, R, O)，並說另一種寫法是一組二元不等式。它接著點名加法約束，但沒有把它們印成文字。把 Alldiff 當成一條普通的弧，就會把它變成二元的，而那正是投影片說高階約束在改寫之前所沒有的表示。",
+      "tags": ["alldiff", "higher-order"]
+    },
+    {
+      "id": "ch5-q11",
+      "stem_en": "Backtracking search for a CSP, which the lecture compares to PROLOG, is described as:",
+      "stem_zh": "CSP 的 backtracking search，講義把它比作 PROLOG，被描述成：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Assign every variable at once, and on a conflict restart from a new random complete coloring",
+          "text_zh": "一次賦完所有變數，一發生衝突就從一個新的隨機完整著色重新開始"
+        },
+        {
+          "key": "b",
+          "text_en": "An informed search by itself. The two heuristics it lists for a CSP are A* and hSLD",
+          "text_zh": "它本身就是 informed search。它為 CSP 列出的兩個 heuristic 是 A* 和 hSLD"
+        },
+        {
+          "key": "c",
+          "text_en": "Choose a value for one variable at a time, and backtrack when a variable has no legal value left. The one-at-a-time method is strictly used. Plain backtracking is uninformed and less efficient. The general-purpose speed-ups named on that slide are MRV, FC, and min-conflicts",
+          "text_zh": "一次替一個變數選值，當某個變數沒有合法值可賦時就回溯。一次一個的做法被嚴格使用。單純的 backtracking 是 uninformed，效率較差。那一頁點名的通用加速是 MRV、FC 和 min-conflicts"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "Incremental backtracking generates successors like a tree, considers one variable at a node, and checks the assignment. The lecture calls this PROLOG-style search and the most suitable search for a CSP. It also calls plain backtracking uninformed, hence less efficient. The three names on that slide are MRV, FC, and min-conflicts. The next slide says those methods come from answering questions, but the question text is a figure and is not reproduced. Assigning every variable at once is the complete-state formulation. A* and hSLD are Chapter 4. Degree and least-constraining value are real heuristics later in this chapter. They are not the three names on the backtracking slide.",
+      "explain_zh": "增量式的 backtracking 像樹一樣生成後繼，一個節點考慮一個變數，並檢查賦值。講義稱這是 PROLOG 式的搜尋，也是最適合 CSP 的搜尋。它也稱單純的 backtracking 是 uninformed，因此效率較差。那一頁的三個名字是 MRV、FC、min-conflicts。下一頁說這些方法來自回答問題，但問題的文字是圖，這裡不重現。一次賦完所有變數是完整狀態表述。A* 和 hSLD 是 Ch4。Degree 和 LCV 是本章後面真正的 heuristic。它們不是 backtracking 那一頁上的三個名字。",
+      "tags": ["backtracking"]
+    },
+    {
+      "id": "ch5-q12",
+      "stem_en": "WA = red and NT = green are already assigned. SA has one legal value left, blue. Q has two, red and blue. What does MRV say, and what else does the lecture attach to that rule?",
+      "stem_zh": "WA = red、NT = green 已經賦值。SA 只剩一個合法值 blue。Q 有兩個，red 和 blue。MRV 怎麼說，講義還把什麼接到這條規則上？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Select SA, the variable with the fewest legal values. MRV is also the most constrained variable and the fail-first heuristic: it picks the variable most likely to fail soon and so prunes the tree. A variable with zero legal values is selected at once. BT + MRV is about 3 to 3000 times better than BT alone",
+          "text_zh": "選 SA，也就是合法值最少的變數。MRV 也是 most constrained variable，也是 fail-first heuristic：它挑最可能很快失敗的變數，樹因而被修剪。合法值為零的變數會立刻被選中。BT + MRV 大約比單獨的 BT 好 3 到 3000 倍"
+        },
+        {
+          "key": "b",
+          "text_en": "Select Q, because a larger number of remaining values makes the search more informed",
+          "text_zh": "選 Q，因為剩下的值較多會讓搜尋更 informed"
+        },
+        {
+          "key": "c",
+          "text_en": "MRV is used only for the first variable, while every domain is still {R, G, B}",
+          "text_zh": "MRV 只用在第一個變數，那時每個 domain 都還是 {R, G, B}"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The ordering slide uses this exact map fragment: one legal color for SA, two for Q, so SA is the MRV choice. The following slide names the same rule most constrained variable and fail-first, because an early failure prunes the tree. Zero remaining values are the extreme case: select that variable and fail immediately rather than wander. The printed speed-up is 3 to 3000 times against plain backtracking. Choosing the variable with more values reverses the rule. The case where every domain still has three values is the next slide, and there MRV does not help. That is the degree heuristic’s moment, not a restriction of MRV to the first variable.",
+      "explain_zh": "排序那一頁用的就是這段地圖：SA 只剩一種合法顏色，Q 有兩種，所以 MRV 選 SA。下一頁把同一條規則叫做 most constrained variable 和 fail-first，因為提早的失敗會修剪樹。剩下零個值是極端情況：選那個變數，立刻失敗，而不是先去別處。印出的加速是相對單純 backtracking 的 3 到 3000 倍。選剩下值較多的變數是把規則反過來。每個 domain 都還有三個值的情況在再下一頁，那裡 MRV 幫不上忙。那是 degree heuristic 的時刻，不是把 MRV 限制成只能用在第一個變數。",
+      "tags": ["mrv", "fail-first"]
+    },
+    {
+      "id": "ch5-q13",
+      "stem_en": "At the first variable, every region still has the three colors R, G, and B, so MRV does not distinguish them. The degree heuristic:",
+      "stem_zh": "選第一個變數時，每個區域都還有 R、G、B 三種顏色，MRV 無法分辨。Degree heuristic：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Selects T, because degree 0 means the variable is the hardest",
+          "text_zh": "選 T，因為 degree 0 表示這個變數最難"
+        },
+        {
+          "key": "b",
+          "text_en": "Selects the variable with the largest number of constraints on other unassigned variables. SA has degree 5, the others have 2 or 3, and T has 0. On this map that ordering can solve the problem with no false step and no backtracking. MRV is usually more powerful, and degree assists, in particular at this first step",
+          "text_zh": "選對其他尚未賦值變數約束數最多的變數。SA 的 degree 是 5，其他是 2 或 3，T 是 0。在這張地圖上，這個順序可以一步不錯、完全不用 backtracking 就把問題解掉。MRV 通常更強，degree 是助手，尤其是在這第一步"
+        },
+        {
+          "key": "c",
+          "text_en": "Orders values rather than variables, and chooses blue for every region",
+          "text_zh": "它排列的是值而不是變數，而且每個區域都選 blue"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "Degree counts constraints that touch other variables which are still unassigned. The map’s numbers are SA = 5, the other regions 2 or 3, and Tasmania = 0, so SA is selected and T is the last variable this rule would want. The lecture says applying it solves this problem with no false step. The next sentence limits the claim: MRV is usually more powerful, and degree is an assistant for the first step. Choosing a color is a later decision, least-constraining value, not degree.",
+      "explain_zh": "Degree 數的是連到其他尚未賦值變數的約束。地圖上的數字是 SA = 5，其他區域是 2 或 3，Tasmania = 0，所以選 SA，而 T 是這條規則最不想先選的。講義說用它來解這個問題可以一步不錯。下一句把這個說法限縮了：MRV 通常更強，degree 是第一步的助手。選顏色是更後面的決定，那是 LCV，不是 degree。",
+      "tags": ["degree"]
+    },
+    {
+      "id": "ch5-q14",
+      "stem_en": "Least-constraining value is effective in some cases only. With {WA = red, NT = green} already set, and Q chosen as the next variable, the lecture prefers:",
+      "stem_zh": "LCV 只在某些情況有效。{WA = red, NT = green} 已經設好，而且下一個變數選的是 Q。講義偏好：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Q = blue, because leaving SA with no value finishes the search sooner",
+          "text_zh": "Q = blue，因為讓 SA 沒有值可以讓搜尋更快結束"
+        },
+        {
+          "key": "b",
+          "text_en": "Either color, because LCV compares the degree of Q, which does not change with the color",
+          "text_zh": "兩種顏色都可以，因為 LCV 比較的是 Q 的 degree，而 degree 不隨顏色改變"
+        },
+        {
+          "key": "c",
+          "text_en": "Q = red. Blue would leave SA with no value. Red leaves SA = blue. The rule tries to keep the maximum number of choices for the assignments that follow",
+          "text_zh": "Q = red。Blue 會讓 SA 沒有值。Red 留下 SA = blue。這條規則想替後面的賦值保留最多的選擇"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "LCV orders values after the variable is chosen. It prefers the value that removes as few choices as possible from neighboring variables. In the example, Q = blue empties SA, and Q = red leaves SA = blue, so red is preferred. The general aim is maximum flexibility, the number of choices, for later assignments. The lecture also says the rule is effective in some cases only. Degree is a variable-ordering rule and does not choose the color. Emptying the neighbor is the outcome LCV is trying to avoid.",
+      "explain_zh": "LCV 在變數已經選好之後排列值。它偏好那個從鄰居變數身上拿掉最少選擇的值。在例子裡，Q = blue 會讓 SA 變空，Q = red 留下 SA = blue，所以偏好 red。一般的目標是替後面的賦值留下最大的彈性，也就是選擇的個數。講義也說這條規則只在某些情況有效。Degree 是變數排序的規則，它不選顏色。把鄰居清空是 LCV 想避開的結果。",
+      "tags": ["lcv"]
+    },
+    {
+      "id": "ch5-q15",
+      "stem_en": "Forward checking propagates from an assignment into neighboring domains. Which of these does the lecture say?",
+      "stem_zh": "Forward checking 把一次賦值傳播到鄰居的 domain。講義說了哪些？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "When X is assigned, FC deletes from every neighbor Y any value inconsistent with the value chosen for X",
+          "text_zh": "當 X 被賦值，FC 從每個鄰居 Y 刪掉與 X 所選值不一致的值"
+        },
+        {
+          "key": "b",
+          "text_en": "After WA = red and Q = green, Dom(NT) and Dom(SA) each shrink to blue, so the branching factor goes from 3 to 1. MRV is the partner and will pick SA or NT next",
+          "text_zh": "WA = red 且 Q = green 之後，Dom(NT) 和 Dom(SA) 都縮成 blue，分支因子從 3 變成 1。MRV 是搭檔，下一步會選 SA 或 NT"
+        },
+        {
+          "key": "c",
+          "text_en": "After WA = red, Q = green, and V = blue, Dom(SA) is empty. FC has found the assignment inconsistent and backtracks immediately",
+          "text_zh": "WA = red、Q = green、V = blue 之後，Dom(SA) 是空的。FC 已發現這個賦值不一致，並立刻回溯"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three are the forward-checking slides. The operation is deletion in the domains of variables connected to the one just assigned. The first Australia fragment reduces NT and SA from three colors to blue and cuts the branching factor from 3 to 1, which is why MRV and FC are called partners. The second fragment adds V = blue, empties SA, and is the lecture’s reason to backtrack at once rather than continue a hopeless branch. The next topic, that FC still misses the NT–SA conflict, is true and is not one of these three sentences. It does not make any of them false.",
+      "explain_zh": "三句都是 forward checking 那幾頁。操作是在剛被賦值的變數所連到的那些 domain 裡刪值。第一段澳洲的例子把 NT 和 SA 從三種顏色縮成 blue，分支因子從 3 降到 1，這就是 MRV 和 FC 被稱為搭檔的原因。第二段加上 V = blue，讓 SA 變空，這是講義要立刻回溯、而不要繼續一條沒有希望的分支的理由。下一個主題是 FC 仍然會漏掉 NT 與 SA 的衝突。那是真的，而且不在這三句裡。它不會讓這三句變假。",
+      "tags": ["forward-checking", "mrv"]
+    },
+    {
+      "id": "ch5-q16",
+      "stem_en": "After WA = red and Q = green, forward checking forces both NT and SA to blue. They are adjacent, so they cannot be equal. What does the lecture add?",
+      "stem_zh": "WA = red、Q = green 之後，forward checking 把 NT 和 SA 都逼成 blue。它們相鄰，所以不能相等。講義還補了什麼？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Forward checking already inspects the constraint between NT and SA, so no further propagation is required",
+          "text_zh": "Forward checking 已經檢查了 NT 和 SA 之間的約束，所以不需要再傳播"
+        },
+        {
+          "key": "b",
+          "text_en": "Forward checking does not detect every inconsistency. The conflict is on the constraint between NT and SA. Arc consistency is stronger: directed arc (X, Y) is consistent when every x in Dom(X) has some y in Dom(Y) consistent with x. With both domains equal to {blue}, blue has no partner under the inequality. The process is repeated until nothing inconsistent remains, either as preprocessing or after every assignment",
+          "text_zh": "Forward checking 偵測不到每一次不一致。衝突在 NT 和 SA 之間的約束上。Arc consistency 更強：有向弧 (X, Y) 一致，是指 Dom(X) 的每個 x 都能在 Dom(Y) 找到某個與 x 一致的 y。兩個 domain 都是 {blue} 時，在不相等的約束下 blue 沒有搭檔。這個過程要重複到沒有不一致為止，可以當預處理，也可以在每次賦值之後"
+        },
+        {
+          "key": "c",
+          "text_en": "Arc consistency means h(n) never overestimates, the same condition as an admissible heuristic",
+          "text_zh": "Arc consistency 的意思是 h(n) 永不高估，和 admissible heuristic 是同一個條件"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The lecture’s point is that forward checking moved information from WA and Q into the two domains and stopped. NT and SA are neighbors, so equal blues are illegal, and the constraint between them has to be propagated as well. Arc consistency is defined on a directed arc: every value on the tail has at least one compatible value on the head. The slide sets both domains to {blue}. Under “neighbors differ,” that pair fails. The definition is not “every x matches every y,” and it is not “the domains are equal.” The same idea may run before search or after each assignment, and it must be repeated until no inconsistency remains. The lecture does not print an AC-3 queue. Admissibility is a Chapter 4 property of h(n).",
+      "explain_zh": "講義的重點是，forward checking 把資訊從 WA 和 Q 送進這兩個 domain 之後就停了。NT 和 SA 是鄰居，所以兩個 blue 是不合法的，它們之間的約束也必須被傳播。Arc consistency 定義在一條有向弧上：弧尾的每個值在弧頭至少有一個相容的值。投影片把兩個 domain 都設成 {blue}。在「鄰居不同色」之下，這一對失敗。定義不是「每個 x 都對上每個 y」，也不是「兩個 domain 相等」。同一個想法可以在搜尋前做，也可以在每次賦值後做，而且必須重複到沒有不一致為止。講義沒有印出 AC-3 的佇列。Admissibility 是 Ch4 裡 h(n) 的性質。",
+      "tags": ["arc-consistency", "forward-checking"]
+    },
+    {
+      "id": "ch5-q17",
+      "stem_en": "Rewriting a higher-order constraint as binary constraints takes time. The lecture’s shortcut says:",
+      "stem_zh": "把高階約束改寫成二元約束要花時間。講義的捷徑是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "If there are more distinct values than variables, the constraint is immediately false",
+          "text_zh": "若相異值比變數多，約束立刻為假"
+        },
+        {
+          "key": "b",
+          "text_en": "Alldiff on three variables is always satisfiable once two of the regions have been colored red",
+          "text_zh": "一旦有兩個區域著成紅色，三個變數上的 Alldiff 就一定可以滿足"
+        },
+        {
+          "key": "c",
+          "text_en": "If one constraint mentions m variables and only n distinct values remain, with m > n, it cannot be satisfied. The size example is 6 variables and 5 values. After WA = red and NSW = red, NT, SA, and Q are left with {green, blue}: 3 variables and 2 values, so the constraint is violated. The check is done directly, without first converting the constraint into binary inequalities",
+          "text_zh": "若一條約束提到 m 個變數，剩下的相異值只有 n 個，而且 m > n，它就無法滿足。大小例子是 6 個變數和 5 個值。WA = red 且 NSW = red 之後，NT、SA、Q 只剩 {green, blue}：3 個變數和 2 個值，所以約束被違反。檢查是直接做的，沒有先把約束改成二元不等式"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The shortcut is the comparison m > n inside one constraint: more variables than distinct remaining values means the constraint cannot be satisfied. Six and five is the size example. The coloring example assigns red to WA and to NSW, reduces the related domains through the two Alldiff constraints to {green, blue}, and then has NT, SA, and Q against only two colors. That violates the constraint. The slide’s point in doing the check this way is that the higher-order constraint is not expanded into binary pairs. The opposite inequality, more values than variables, is not a failure by this rule. Two reds are what create the shortage. They do not make the Alldiff easy to satisfy.",
+      "explain_zh": "捷徑是在同一條約束裡比較 m > n：變數比剩下的相異值還多，約束就無法滿足。六和五是大小例子。著色例子把 WA 和 NSW 都著成 red，經由兩條 Alldiff 把相關的 domain 縮成 {green, blue}，然後 NT、SA、Q 只面對兩種顏色。約束因此被違反。用這種方式檢查的重點是，高階約束沒有被展開成二元對。相反的不等式，值比變數多，依這條規則並不是失敗。兩個 red 造成了值不夠。它們不會讓 Alldiff 變得容易滿足。",
+      "tags": ["alldiff", "m-greater-than-n"]
+    },
+    {
+      "id": "ch5-q18",
+      "stem_en": "Local search on a CSP uses the complete-state formulation. Which claims match the slides?",
+      "stem_zh": "CSP 上的 local search 使用完整狀態表述。哪些說法符合投影片？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The initial state assigns every variable, for example {Q = red, SA = red, NT = blue, NSW = green, …}. A successor changes one variable. 8-queens is a CSP",
+          "text_zh": "初始狀態替每個變數賦值，例如 {Q = red, SA = red, NT = blue, NSW = green, …}。後繼改變一個變數。八皇后是一個 CSP"
+        },
+        {
+          "key": "b",
+          "text_en": "The obvious heuristic is min-conflicts: choose a value that minimizes the number of conflicts with the other variables",
+          "text_zh": "最明顯的 heuristic 是 min-conflicts：選一個與其他變數衝突數最少的值"
+        },
+        {
+          "key": "c",
+          "text_en": "The running time is independent of problem size. Min-conflicts solves the million-queens problem in about 50 steps on average. Local search also suits a dynamic environment, where backtracking is very poor or impossible because of time and memory",
+          "text_zh": "執行時間與問題大小無關。Min-conflicts 平均約 50 步就能解百萬皇后。Local search 也適合動態環境；在那裡 backtracking 因為時間和記憶體而很差，甚至不可能"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three match the local-search slides. The state is complete at the start, and a move edits one variable. The example tuple begins {Q = red, SA = red, NT = blue, NSW = green, …}. Min-conflicts is named as the obvious way to pick the new value. The running time is independent of problem size, with the million-queens figure given as an average of 50 steps, not as a worst case. The other advantage is a dynamic environment, where backtracking needs too much time and memory. One slide in this stretch has no extracted text, so no further numeric rule is added. Min-conflicts is not MRV: MRV picks the next variable in the incremental tree.",
+      "explain_zh": "三句都符合 local search 那幾頁。一開始狀態就是完整的，一步只改一個變數。例子的元組從 {Q = red, SA = red, NT = blue, NSW = green, …} 開始。Min-conflicts 被稱為挑選新值的那個最明顯的方法。執行時間與問題大小無關，百萬皇后的數字是平均 50 步，不是最壞情況。另一個優點是動態環境，backtracking 在那裡需要太多時間和記憶體。這一段有一頁沒有抽出文字，所以不再加別的數字規則。Min-conflicts 不是 MRV：MRV 是在增量樹裡挑下一個變數。",
+      "tags": ["min-conflicts", "local-search"]
+    },
+    {
+      "id": "ch5-q19",
+      "stem_en": "Tasmania (T) has no constraint arc to the other regions. Which structural claim matches the lecture?",
+      "stem_zh": "Tasmania（T）和其他區域之間沒有約束弧。哪一句結構上的說法符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "T is independent: its color does not affect the others, so the map splits into two subproblems and the complexity goes from O(d^n) to O(d^{n−1}). Independence is read off the constraint graph. If each Si solves CSPi, the union of the Si solves the union of the CSPi. Separately, the lecture’s general count supposes n = 7 and an average of c = 3.5 variables per subproblem, hence n/c = 2 subproblems, each at most d^c steps, total O(d^c · n/c), linear in n. The printed comparison is 3^{3.5} · 7/3.5 against 3^7. That average is not the size of Tasmania",
+          "text_zh": "T 是獨立的：它的顏色不影響其他變數，所以地圖分成兩個子問題，複雜度從 O(d^n) 變成 O(d^{n−1})。獨立性由 constraint graph 的連線看出。若每個 Si 是 CSPi 的解，所有 Si 的聯集就是所有 CSPi 的聯集的解。另外，講義的一般計數假設 n = 7，每個子問題平均 c = 3.5 個變數，因此 n/c = 2 個子問題，每個最多 d^c 步，總和是 O(d^c · n/c)，對 n 是線性的。印出的比較是 3^{3.5} · 7/3.5 對上 3^7。那個平均數不是 Tasmania 的大小"
+        },
+        {
+          "key": "b",
+          "text_en": "T must be colored before SA, and removing it raises the complexity from O(d^n) to O(d^{n+1})",
+          "text_zh": "T 必須在 SA 之前著色，拿掉它會把複雜度從 O(d^n) 提高到 O(d^{n+1})"
+        },
+        {
+          "key": "c",
+          "text_en": "Independence means every variable has the same domain, so the constraint graph is complete",
+          "text_zh": "獨立的意思是每個變數的 domain 都相同，所以 constraint graph 是完全圖"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The structure slides start from divide and conquer. T has no effect on the other variables, so it is its own subproblem, and the exponent drops by one: O(d^n) becomes O(d^{n−1}). Connections in the constraint graph are how independence is seen. Solutions combine by union. The next slide is a separate calculation that happens to use n = 7: average subproblem size c = 3.5, two subproblems, at most d^c steps each, total linear in n, set against the exponential O(d^n). The numbers written are 3^{3.5} · 7/3.5 versus 3^7. Reading c = 3.5 as “Tasmania has 3.5 variables” mixes the two slides. Coloring T first is not required, and removing it does not increase the exponent. A complete graph is the opposite of an independent piece.",
+      "explain_zh": "結構那幾頁從 divide and conquer 開始。T 不影響其他變數，所以它自己是一個子問題，指數少 1：O(d^n) 變成 O(d^{n−1})。Constraint graph 的連線就是看出獨立性的方法。解用聯集合併。下一頁是另一段計算，恰好用 n = 7：子問題平均大小 c = 3.5，兩個子問題，每個最多 d^c 步，總和對 n 是線性的，對照指數的 O(d^n)。寫出來的數字是 3^{3.5} · 7/3.5 對上 3^7。把 c = 3.5 讀成「Tasmania 有 3.5 個變數」是把兩頁混在一起。並沒有要求先著色 T，拿掉它也不會讓指數變大。完全圖和「有一塊是獨立的」相反。",
+      "tags": ["independence", "decomposition"]
+    },
+    {
+      "id": "ch5-q20",
+      "stem_en": "The simplest CSP has a tree-shaped constraint graph: any two variables are joined by at most one path, and the CSP is solved in time linear in the number of variables. Most CSPs are not trees. Which claim about turning a graph into a tree matches the lecture?",
+      "stem_zh": "最簡單的 CSP，其 constraint graph 是樹：任意兩個變數之間最多一條路徑，而且可以在變數個數的線性時間內解出。大多數 CSP 不是樹。關於把圖收成樹，哪一句符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "There is only one method: run min-conflicts, which always returns a tree",
+          "text_zh": "只有一種方法：執行 min-conflicts，它一定回傳一棵樹"
+        },
+        {
+          "key": "b",
+          "text_en": "SA is deleted from the map with no color tried, and the remaining graph stays as dense as before",
+          "text_zh": "SA 從地圖上刪掉，不嘗試任何顏色，剩下的圖和原來一樣密"
+        },
+        {
+          "key": "c",
+          "text_en": "A tree decomposition may omit some original variables. A variable that appears in two subproblems must be absent from every subproblem on the path between them. A mega-variable stores one color, not a set of assignments",
+          "text_zh": "Tree decomposition 可以漏掉某些原來的變數。出現在兩個子問題裡的變數，必須在連接它們的路徑上的每個子問題裡都不出現。Mega-variable 只存一種顏色，不是一組賦值"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "e",
+      "explain_en": "None of the three is the lecture’s reduction. There are two ways: remove nodes, or combine nodes. Removing nodes assigns a trial value so the remainder is a tree. On the map, SA is fixed and the values that clash with that choice are deleted from the other domains. The trial may be wrong, so several trials may be needed. SA = red is the case the slide calls very easy. Combining nodes builds a tree decomposition. The figure shows 5 subproblems, and their membership is not printed as text. Three conditions hold: every original variable appears in at least one subproblem; a constrained pair appears together in some subproblem, along with the constraint; a variable that occurs in two subproblems occurs in every subproblem on the path between them. Each tree node is a mega-variable, for example {W, SA, NT}, with W standing for WA. It has 6 different sets of values. One written set is {WA = red, SA = blue, NT = green}. Some sets are consistent and some are not. The tree algorithm fixes a set of values for the mega-variable, not one color of one variable. Min-conflicts is a local-search heuristic. It is not a procedure that outputs a tree.",
+      "explain_zh": "三句都不是講義的縮減方法。方法有兩種：移除節點，或合併節點。移除節點是先賦一個嘗試值，讓剩下的部分成為樹。在地圖上，SA 被固定，與這個選擇衝突的值再從其他 domain 刪掉。這次嘗試可能是錯的，所以可能要試好幾次。SA = red 是投影片稱為非常容易的情況。合併節點是建立 tree decomposition。圖上有 5 個子問題，它們各自包含哪些變數沒有印成文字。三個條件是：原來的每個變數至少出現在一個子問題裡；有約束的一對變數要在某個子問題裡一起出現，約束也跟著出現；出現在兩個子問題裡的變數，要出現在連接它們的路徑上的每一個子問題裡。樹的每個節點是 mega-variable，例如 {W, SA, NT}，W 就是 WA。它有 6 組不同的值。寫出來的一組是 {WA = red, SA = blue, NT = green}。有些組一致，有些不一致。樹的演算法固定的是 mega-variable 的一組值，不是單一變數的一種顏色。Min-conflicts 是 local search 的 heuristic。它不是一個會輸出樹的程序。",
+      "tags": ["tree", "tree-decomposition", "cutset"]
+    }
+  ]
+}
