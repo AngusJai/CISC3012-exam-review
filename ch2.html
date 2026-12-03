@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ch2 — Intelligent Agents · CISC3012 Review</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="index.html">CISC3012 Review</a>
+        <nav>
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="ch1.html">Ch1</a>
+          <a data-nav href="ch2.html">Ch2</a>
+          <a data-nav href="ch3.html">Ch3</a>
+          <a data-nav href="ch4.html">Ch4</a>
+          <a data-nav href="ch5.html">Ch5</a>
+          <a data-nav href="ch6.html">Ch6</a>
+          <a data-nav href="practice.html">Wrong Book／錯題本</a>
+        </nav>
+      </header>
+
+      <nav class="subnav" aria-label="Chapter sections">
+        <a href="#glance">Glance</a>
+        <a href="#keywords">Keywords</a>
+        <a href="#ppt">PPT對照</a>
+        <a href="#examples">Examples</a>
+        <a href="#mcq">MCQ</a>
+        <a href="#written">Written</a>
+        <a href="#check">Self-check</a>
+      </nav>
+
+      <main>
+        <h1>Chapter 2 — Intelligent Agents</h1>
+        <p class="en">
+          Chapter 1 named the rational agent and stopped at Facts → Actions.
+          This chapter fills in the agent: sensors in, actuators out, and a performance measure that decides whether those actions count as rational.
+          The vacuum cleaner is the running example. The automated taxi is the PEAS example.
+        </p>
+        <p class="zh">
+          Ch1 把 rational agent 停在 Facts → Actions。本章補上代理人本身：傳感器輸入、執行器輸出，再用 performance measure 判斷行動算不算理性。貫穿例子是吸塵機；PEAS 的例子是自動計程車。
+        </p>
+
+        <section id="glance" aria-labelledby="glance-heading">
+          <h2 id="glance-heading">Chapter at a Glance</h2>
+          <p class="en">
+            Read this section even if you also read every card. The walkthrough repeats the same argument with the slide’s numbers and lists filled in.
+            Chapter 3 will take the goal-based agent and turn “reach the goal” into a search problem. This chapter stops at the agent program types.
+          </p>
+          <p class="zh">先記住這張地圖。Ch3 才把 goal-based agent 寫成搜尋問題。本章停在代理人程式的五種類型。</p>
+
+          <h3>What you must be able to explain</h3>
+          <div class="en">
+            <ol>
+              <li>
+                <strong>Agent, vacuum world, and why a lookup table fails.</strong>
+                An agent is anything (human or robot) that perceives its environment through sensors (input) and acts on that environment through actuators (output).
+                AI fills the processing in between. In the vacuum world the percepts are square A or B, and Clean or Dirty; the actions are Left, Right, Suck, and NoOp.
+                A lookup table from every percept sequence to an action never ends, so the processing is an agent program instead.
+              </li>
+              <li>
+                <strong>Rationality is four items, scored by a performance measure.</strong>
+                The lecture wants the “?” to perform correct actions. The AI may have found the algorithm, so correctness is checked on the results: Score = P(Result).
+                The four items are the performance measure, prior knowledge of the environment, the actions the agent can perform, and the percept sequence so far.
+              </li>
+              <li>
+                <strong>PEAS, six environment pairs, and five agent programs.</strong>
+                Specify the task environment as Performance, Environment, Actuators, Sensors.
+                Then place it on fully/partially observable, deterministic/stochastic, episodic/sequential, static/dynamic, discrete/continuous, and single/multiagent.
+                The programs are simple reflex, model-based reflex, goal-based, utility-based, and learning.
+              </li>
+            </ol>
+          </div>
+          <p class="zh">
+            三條主線：代理人定義、吸塵機的感知與四個動作、以及為什麼對照表做不出來；理性的四個項目，用 performance measure 給結果打分；然後是 PEAS、六對環境性質，和五種 agent program。
+          </p>
+
+          <h3>The four items rationality depends on</h3>
+          <p class="en">
+            The slide lists these four and then applies them to the vacuum cleaner. A later question that says “which is NOT” is asking you to notice an outsider, such as the lookup table or a proof that the code is correct.
+          </p>
+          <p class="zh">投影片先列這四項，再套到吸塵機。NOT 題就是要你認出外來的東西，例如那張做不完的 lookup table，或「程式已被證明正確」。</p>
+          <div class="scope-map">
+            <article class="card">
+              <h3>1. Performance measure</h3>
+              <p class="en">P defines success. Vacuum formal measure: 10,000 steps, 1 point per clean square each step, two squares, highest score 20,000.</p>
+              <p class="zh">P 定義成功。吸塵機：10,000 步，每步每個乾淨格子 1 分，兩格，最高 20,000。</p>
+            </article>
+            <article class="card">
+              <h3>2. Prior knowledge</h3>
+              <p class="en">What the agent already knows about the environment, including which percepts are possible. Vacuum: the geography is two squares; percepts are location, and clean or dirty.</p>
+              <p class="zh">對環境的先備知識，包括可能有哪些 percept。吸塵機：只有兩格；感知是位置，以及乾淨或髒。</p>
+            </article>
+            <article class="card">
+              <h3>3. Actions</h3>
+              <p class="en">What the agent can do, and what those actions change. Vacuum: Left, Right, Suck, NoOp.</p>
+              <p class="zh">代理人做得到的行動，以及行動的效果。吸塵機：Left、Right、Suck、NoOp。</p>
+            </article>
+            <article class="card">
+              <h3>4. Percept sequence</h3>
+              <p class="en">Everything perceived so far (memory). Vacuum: NoOp once both squares have been clean for some time.</p>
+              <p class="zh">到目前為止的感知序列（記憶）。兩格都乾淨一段時間後，才選 NoOp。</p>
+            </article>
+          </div>
+
+          <h3>How the exam uses this chapter</h3>
+          <div class="en">
+            <ul>
+              <li>Sensors are the inputs. Actuators are the outputs. The performance measure scores results; it is a third thing, not a third channel into the world.</li>
+              <li>Vacuum actions are Left, Right, Suck, and NoOp. “Do nothing” is NoOp, and it is on the list. Anything else (move up, drop dirt, empty the bag into the other square) is the NOT option.</li>
+              <li>Rationality is judged by the performance measure on the results. The lecture’s own example of such a measure is the Turing Test, used there only to check the output. A traditional program was rational because its algorithm was correct. An agent program may not come with that proof.</li>
+              <li>Keep the six environment pairs separate. “Cannot see the other square” is partially observable. “Next state is not fixed” is stochastic. “This episode ignores earlier episodes” is episodic. “Two squares, dirt or not” is discrete.</li>
+              <li>Simple reflex rules need a fully observable environment. Partial observation is the reason for a model-based internal state. A goal says success or not. Utility says how much success, as a real number on a state.</li>
+            </ul>
+          </div>
+          <p class="zh">
+            傳感器是輸入，執行器是輸出，performance measure 是給結果打分。吸塵機的動作只有 Left、Right、Suck、NoOp。理性看結果的分數，不看演算法有沒有先被證明。六對環境性質不要互相替代。Simple reflex 要完全可觀察；utility 是成功的程度，不是目標的另一個名字。
+          </p>
+        </section>
+
+        <section id="keywords" aria-labelledby="keywords-heading">
+          <h2 id="keywords-heading">Must-know Keywords</h2>
+          <p class="en">Learn the English term. The Chinese line is the lecture’s own gloss, so the slide still looks familiar.</p>
+          <p class="zh">關鍵詞用英文。中文用來對上投影片的說法。</p>
+          <ul>
+            <li>
+              <strong>Agent</strong> — anything, human or robot, that perceives through sensors and acts through actuators.
+              <span class="zh">任何東西（人／機械人）：用 sensors 感知環境，用 actuators 對環境行動。</span>
+            </li>
+            <li>
+              <strong>Sensor</strong> — the input side. Percepts are what the sensors deliver.
+              <span class="zh">輸入。Percepts 就是傳感器送來的內容。</span>
+            </li>
+            <li>
+              <strong>Actuator</strong> — the output side. Actions are what the actuators do to the environment.
+              <span class="zh">輸出。Actions 就是執行器對環境做出的事。</span>
+            </li>
+            <li>
+              <strong>Agent program</strong> — the practical replacement for the lookup table: an algorithm, written as program code, that implements the “?”.
+              <span class="zh">用來取代 lookup table 的做法：演算法，寫成程式，實現中間的「？」。</span>
+            </li>
+            <li>
+              <strong>Performance measure</strong> — a function P on the results. Score = P(Result), Result = action(Env). High scores mean the actions are desirable.
+              <span class="zh">對結果的函數 P。分數高，行動才算可取，代理人就算做對了／理性。</span>
+            </li>
+            <li>
+              <strong>Rationality</strong> — the “?” performs correct actions. It depends on P, prior knowledge, the action set, and the percept sequence so far.
+              <span class="zh">「？」持續做出正確行動。取決於 P、先備知識、可執行的行動、以及至今的感知序列。</span>
+            </li>
+            <li>
+              <strong>Percept sequence</strong> — the history of percepts. The lecture calls this memory. It is item 4, and it is also why the lookup table is infinite.
+              <span class="zh">感知的歷史。講義叫它 memory。它是理性的第 4 項，也是對照表永遠寫不完的原因。</span>
+            </li>
+            <li>
+              <strong>PEAS</strong> — Performance measure, Environment, Actuators, Sensors. The lecture’s description of a task environment.
+              <span class="zh">任務環境的寫法：性能量度、環境、執行器、傳感器。</span>
+            </li>
+            <li>
+              <strong>Simple reflex</strong> — condition-action rules, “if … then …”. The lecture says they work only when the environment is fully observable.
+              <span class="zh">條件—行動規則（if … then …）。講義說只在環境完全可觀察時才管用。</span>
+            </li>
+            <li>
+              <strong>Model-based reflex</strong> — an internal state from the percept history, for a partially observable world, plus two kinds of knowledge about how the world changes.
+              <span class="zh">用感知歷史維持內部狀態，應付部分可觀察的世界，並要兩種關於世界如何變化的知識。</span>
+            </li>
+            <li>
+              <strong>Utility</strong> — the degree of success. A function from a state to a real number. A goal only marks success.
+              <span class="zh">成功的程度。把狀態映到一個實數。目標只表示成功與否。</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="ppt" aria-labelledby="ppt-heading">
+          <h2 id="ppt-heading">PPT對照 Walkthrough</h2>
+          <p class="en">
+            Twelve topic groups, in lecture order. Each card restates the slides. Read the English bullets as the exam wording. Use the Chinese line to check the point.
+          </p>
+          <p class="zh">十二張主題卡，按講義順序。英文是考試用語，中文用來確認你看懂。本頁不提供 PPT 下載。</p>
+
+          <article class="ppt-card">
+            <h3>What an agent is <span class="zh">傳感器入、執行器出</span></h3>
+            <div class="en">
+              <ul>
+                <li>An agent is anything, a human or a robot, that perceives its environment through <strong>sensors</strong> and acts on that environment through <strong>actuators</strong>.</li>
+                <li>Sensors are the input. Actuators are the output.</li>
+                <li>The diagram asks what AI should fill. The labels are Input, Output, and Processing. The blank in the middle is the processing, later called “?”.</li>
+                <li>Chapter 1’s picture, Facts → Actions, is this same loop. This chapter names the two ends and then studies the middle.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Agent 可以是人或機械人：透過 sensors 感知環境（輸入），透過 actuators 對環境行動（輸出）。圖上要 AI 填的是中間的 Processing。Ch1 的 Facts → Actions 就是這個迴路。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> A choice that says the agent perceives through actuators has the two ends swapped. The performance measure is not a sensor and not an actuator.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Vacuum-cleaner world <span class="zh">真空吸塵機</span></h3>
+            <div class="en">
+              <ul>
+                <li>The vacuum world is the example used to build an “intelligent agent.” The slide’s Chinese heading is 真空吸塵機.</li>
+                <li><strong>Percepts</strong> (inputs): which square it is in, A or B; whether the current square is Clean or Dirty.</li>
+                <li><strong>Actions</strong>: move left, move right, suck, do nothing.</li>
+                <li>The later rationality slide writes the same actions as <strong>Left, Right, Suck, and NoOp</strong>, abbreviated L, R, S, N. NoOp is “do nothing.”</li>
+              </ul>
+            </div>
+            <p class="zh">
+              吸塵機是用來做「智能代理人」的例子。感知：在 A 還是 B；當前格子是 Clean 還是 Dirty。動作：向左、向右、吸塵、什麼都不做。後面寫成 Left、Right、Suck、NoOp（L, R, S, N）。NoOp 就是 do nothing。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The NOT-an-action option is whatever is outside those four. NoOp belongs on the list. The percept is the current square’s status, not a report about every square.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Lookup table, then an agent program <span class="zh">「？」怎麼實現</span></h3>
+            <div class="en">
+              <ul>
+                <li>“?” is the agent’s processing.</li>
+                <li>The simplest “?” is a <strong>lookup table</strong>: every possible percept sequence, of infinite length, maps to an action.</li>
+                <li>The table never ends, so it is impossible to construct. That is why the lecture calls it infeasible.</li>
+                <li>In practice “?” is an <strong>agent program</strong>: an algorithm, as program code, that replaces the table.</li>
+                <li>Before writing that program, the lecture pauses for three issues: rationality, the performance measure, and the task environment.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              「？」是代理人的處理。最簡單的做法是 lookup table：每條可能的感知序列（長度可以無限）對應一個行動。表永遠寫不完，所以不可行。實務上用 agent program（演算法、程式碼）取代這張表。寫程式之前先討論三件事：理性、performance measure、任務環境。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The lookup table is the rejected implementation. It is not one of the four rationality items, and it is not an action in the vacuum world.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Rationality and the performance measure <span class="zh">只檢查輸出</span></h3>
+            <div class="en">
+              <ul>
+                <li>The goal is a rational agent: the “?” always performs correct actions.</li>
+                <li>In a traditional program, a correct algorithm produces correct actions.</li>
+                <li>In an agent program the algorithm is found by the AI, so we may not be sure the algorithm is correct.</li>
+                <li>The lecture’s answer is a <strong>performance measure</strong> that checks the output only. The example named on that slide is the Turing Test.</li>
+                <li>If the actions are correct, the agent is rational.</li>
+                <li>For the vacuum cleaner, the objective is a clean floor. The agent is rational only if the floor is finally clean, no matter how it behaved on the way.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              要做的是理性代理人：「？」一直做出正確行動。傳統程式靠正確演算法得到正確行動。Agent 程式的演算法是 AI 找出來的，我們未必能先確定演算法正確。講義的辦法是用 performance measure 只檢查輸出，那一頁舉的例子是 Turing Test。行動正確，代理人就是理性的。吸塵機的目標是地板乾淨：不管過程如何，最後地板乾淨才算理性。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “We proved the code first” describes the traditional program. The agent case is the performance measure on results. On this slide the Turing Test is an example of that measure, which is a different job from the Chapter 1 definition of acting humanly.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>What P actually computes <span class="zh">Score = P(Result)</span></h3>
+            <div class="en">
+              <ul>
+                <li>P is a function that, from the results, says how successfully the agent did. The slide’s question is “90% or 30%?”</li>
+                <li>The chain is: percepts → the agent (“?”) → actions → results in the environment, carrying scores.</li>
+                <li>High scores mean the actions are desirable, which means the agent is performing correctly / rationally.</li>
+                <li>P is designed from the application objective.</li>
+                <li>The two equations on the slide: <strong>Score = P(Result)</strong> and <strong>Result = action(Env)</strong>.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              P 根據結果判斷代理人有多成功（投影片問 90% 還是 30%）。鏈條是：感知 → 代理人 → 行動 → 帶分數的環境結果。分數高，行動就可取，也就是做得正確／理性。P 按應用目標來設計。兩條式：Score = P(Result)，Result = action(Env)。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The score is on the result, after the action has changed the environment. It is not the length of the percept sequence, and it is not a mark for imitating a human.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Four items, then the 20,000-point vacuum <span class="zh">怎樣才算一個理性例子</span></h3>
+            <div class="en">
+              <ul>
+                <li>Rationality depends on four items: the performance measure P; the agent’s prior knowledge of the environment (what percepts are possible); the actions it can perform; the percept sequence up to now (memory).</li>
+                <li><strong>P, vacuum version.</strong> Run 10,000 time steps. Each step awards 1 point for each clean square. Two squares, so the highest score is 10,000 × 2 = <strong>20,000</strong>.</li>
+                <li><strong>Prior knowledge.</strong> The geography: only two squares. Possible percepts: location, and clean or dirty.</li>
+                <li><strong>Actions.</strong> Left, Right, Suck, and NoOp, together with the effect of each action.</li>
+                <li><strong>Percept sequence.</strong> Where the agent is, and whether that square contains dirt. Memory selects NoOp when both squares have been clean for some time.</li>
+                <li>With these four items in place, the lecture calls the agent / the performance measure rational.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              理性取決於四項：P、對環境的先備知識（可能的感知）、做得到的行動、至今的感知序列（記憶）。吸塵機的 P：跑 10,000 步，每步每個乾淨格子 1 分，兩格，最高 10,000 × 2 = 20,000。先備知識：只有兩格；感知是位置與乾淨／髒。行動是 Left、Right、Suck、NoOp。記憶：兩格都乾淨一段時間就 NoOp。四項齊了，講義才說這個代理人／這個 performance measure 是理性的。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> 20,000 is the highest score, not the number of steps and not the number of squares. NoOp comes from memory of the percept sequence. Slide 8’s sentence “rational only if the floor is finally clean” is the plain objective; slides 10–11 are the scored version of P.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>PEAS <span class="zh">任務環境怎麼寫</span></h3>
+            <div class="en">
+              <ul>
+                <li>The rational agent is designed for a task environment. The lecture specifies that environment with <strong>PEAS</strong>.</li>
+                <li><strong>P</strong> — performance measure, the objective.</li>
+                <li><strong>E</strong> — environment, the domain knowledge.</li>
+                <li><strong>A</strong> — actuators, the actions.</li>
+                <li><strong>S</strong> — sensors, the percepts.</li>
+                <li>The worked example is an automated taxi driver. The same Score = P(Result) line is repeated here, because P is the first letter.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              理性代理人是為任務環境設計的。講義用 PEAS 描述環境：Performance measure（目標）、Environment（領域知識）、Actuators（行動）、Sensors（感知）。例子是自動計程車。Score = P(Result) 在這裡再次出現，因為 P 就是第一個字母。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> PEAS is four names, in that order. “Percepts, episodes, actions, states” reuses real words and is still the wrong expansion.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>The taxi, cell by cell <span class="zh">每一格放什麼</span></h3>
+            <div class="en">
+              <ul>
+                <li><strong>Performance.</strong> Reach the correct destination; minimize fuel; minimize trip time and/or cost; minimize traffic-law violations; maximize safety and comfort.</li>
+                <li><strong>Environment.</strong> Many kinds of roads; traffic lights, other vehicles, pedestrians, stray animals, road works, police cars; customers who use different languages.</li>
+                <li><strong>Actuators.</strong> Accelerator, steering (the slide’s Chinese is 轉向), and braking; a display for talking to customers.</li>
+                <li><strong>Sensors.</strong> Other vehicles and the road situation; GPS, so the taxi knows where it is; interaction with the customer; many further devices.</li>
+                <li>After the sketch, the lecture says there are 6 pairs, 12 types, of environment properties.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              性能：到達正確目的地；減少燃油、行程時間或費用、違規；提高安全與舒適。環境：各種道路、燈號、其他車輛、行人、走失的動物、道路工程、警車，以及說不同語言的乘客。執行器：油門、轉向、煞車，以及對乘客的顯示。傳感器：其他車輛與路況、GPS、與乘客的互動，還有很多裝置。接著講義說環境性質有 6 對、共 12 種。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> GPS is a sensor. Steering is an actuator. “Customers with different languages” is environment. Safety and comfort are maximized; fuel, time, cost, and violations are minimized.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Observable, deterministic, episodic <span class="zh">前三對</span></h3>
+            <div class="en">
+              <ul>
+                <li><strong>Fully observable.</strong> The sensors access the complete state of the world. The vacuum illustration is “all the 2 squares.”</li>
+                <li><strong>Partially observable.</strong> A local dirt sensor cannot tell whether the other squares are clean. The slide’s shorthand is “Location?; Clean?”.</li>
+                <li><strong>Deterministic.</strong> The next state is completely determined by the current state and the agent’s action.</li>
+                <li><strong>Stochastic.</strong> The taxi is the example, because some aspects are unobservable, noisy, or unknown.</li>
+                <li><strong>Episodic (獨立事件).</strong> An episode is one perception–action pair. The quality of this action does not depend on other episodes. Episodic environments are simpler.</li>
+                <li><strong>Sequential.</strong> The current action may affect every future decision. The examples are chess, games, and assembly.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              完全可觀察：傳感器看得到完整狀態（兩格都看得到）。部分可觀察：局部灰塵傳感器不知道其他格子乾不乾淨。確定性：下一狀態完全由當前狀態和行動決定。計程車是隨機的，因為有觀察不到的部分、雜訊或未知。Episodic（獨立事件）：一個 episode 是一對感知與行動，這次行動的好壞不依賴其他 episode，這種環境比較簡單。Sequential：當前行動可以影響之後所有決定。例子是棋、遊戲、裝配。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Partial observability and stochastic are different pairs. The local dirt sensor is the first. The taxi’s noise and unknowns are the second. Episodic is about independence of episodes, not about how many agents there are.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Static, discrete, one agent or many <span class="zh">後三對</span></h3>
+            <div class="en">
+              <ul>
+                <li><strong>Dynamic.</strong> The environment keeps changing over time. <strong>Static.</strong> It does not.</li>
+                <li><strong>Discrete.</strong> A limited number of distinct, clearly defined percepts and actions. The example is two squares, dirt or not.</li>
+                <li><strong>Continuous.</strong> Values such as the real numbers between 0 and 1.</li>
+                <li><strong>Single agent.</strong> A crossword puzzle.</li>
+                <li><strong>Competitive multiagent (競爭式).</strong> Chess, two agents.</li>
+                <li><strong>Cooperative multiagent (合作式).</strong> The automated taxi, avoiding collisions.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Dynamic：環境一直隨時間變。Static：不變。Discrete：感知和行動的種類有限且界線清楚，例子是兩格、有沒有灰塵。Continuous：0 到 1 之間可以是實數。Crossword 是單一代理人。下棋是兩個代理人，而且是競爭式。自動計程車避撞是合作式。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Two squares, each clean or dirty, is the discrete example. The number 20,000 is a score, and it does not move the vacuum world onto the continuous side. Chess is used more than once: sequential on the previous card, competitive here, and a fully observable board on the reflex card. Answer the pair the stem names.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Simple reflex and model-based reflex <span class="zh">五種程式的前兩種</span></h3>
+            <div class="en">
+              <ul>
+                <li>The lecture names five agent programs: simple reflex, model-based reflex, goal-based, utility-based, learning.</li>
+                <li><strong>Simple reflex</strong> uses condition-action rules, “if … then …”. They are efficient, and the range is narrow, because the rules sometimes cannot be stated explicitly.</li>
+                <li>They work only if the environment is fully observable. The example is a chess board. The diagram note is percept → internal representation.</li>
+                <li><strong>Model-based reflex</strong> is for a partially observable world. The agent keeps an internal state that depends on the percept history, so some unobserved part is still reflected in the current percept.</li>
+                <li>That state needs two kinds of knowledge: how the world evolves on its own, and how the agent’s actions affect the world.</li>
+                <li>In short, the agent has knowledge / memory. The slide labels that piece Model / System / Human Brain?</li>
+              </ul>
+            </div>
+            <p class="zh">
+              五種：simple reflex、model-based reflex、goal-based、utility-based、learning。Simple reflex 用 if … then … 的條件—行動規則，效率高但應用窄，因為規則有時寫不明確；只在完全可觀察時才工作，例子是棋盤。Model-based 用於部分可觀察：用感知歷史維持內部狀態，反映目前沒看到的部分。需要兩種知識：世界自己如何演變，以及行動如何改變世界。講義把這塊標成 Model／System／Human Brain?，意思是代理人有知識／記憶。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> “Keeps a percept history” is the model-based agent. A simple reflex agent that only matches the current percept is the one restricted to fully observable worlds.</p>
+          </article>
+
+          <article class="ppt-card">
+            <h3>Goals, utility, and learning <span class="zh">成功、成功的程度、事後修正</span></h3>
+            <div class="en">
+              <ul>
+                <li><strong>Goal-based.</strong> Actions are chosen toward a goal, using the current internal state and the current percept. The goal is also how rationality / correctness is judged. These agents are less efficient: many states are checked, especially when many actions are available.</li>
+                <li><strong>Utility-based.</strong> A goal is not enough for high-quality actions. The canteen story: the goal is to fill the stomach, and many sequences reach it. Some are better.</li>
+                <li>If a goal means success, utility means the degree of success. Utility maps a state to a real number. The figure marks paths 0.7, 0.4, and 0.6, and repeats Score = P(Result).</li>
+                <li>Conflicting goals: a canteen meal is cheap but yucky (難吃); a hotel meal is expensive but delicious (好味道). Utility is the trade-off, using the money in the wallet.</li>
+                <li>When several goals are uncertain, utility is how the agent decides: choose the higher utility. The slide’s parenthesis says “higher (cheaper).” The closing line is that this makes us happier.</li>
+                <li><strong>Learning.</strong> A freshly programmed agent may act wrongly. Feedback from the environment adjusts the decision, so the same problem goes better later. This is harder, because that ability has to be programmed, using machine learning.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              Goal-based：依當前內部狀態和當前感知，選朝向目標的行動；要檢查很多狀態，尤其行動很多時，所以效率較低。Utility：目標不足以產生高品質行動。食堂例子的目標只是吃飽，很多行動序列都達得到，有好有壞。目標表示成功，utility 表示成功的程度，是把狀態映到實數（圖上是 0.7、0.4、0.6）。目標互相衝突時（食堂便宜但難吃，酒店貴但好味道），utility 按錢包裡的錢做取捨。多個目標都不確定時，選 utility 較高的那個；投影片括號寫 higher (cheaper)。Learning agent：剛寫好可能會做錯，靠環境回饋調整，以後同一個問題做得更好。它更難，因為必須用機器學習把這個能力寫進程式。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Goal = success or failure. Utility = how successful, a real number. A learning agent is not “perfect on the first run.” The five-type list has no separate “search agent” and no separate “neural agent.” Search is how Chapter 3 implements a goal. A neural network was a Chapter 1 implementation remark.</p>
+          </article>
+        </section>
+
+        <section id="examples" aria-labelledby="examples-heading">
+          <h2 id="examples-heading">Worked Mini-Examples</h2>
+          <p class="en">Three short problems in the lecture’s terms. The label on the slide matters more than a textbook name for the same idea.</p>
+          <p class="zh">三個小例子都用講義的分類。先對上投影片的用語。</p>
+
+          <article class="card">
+            <h3>1. One vacuum run, two different sentences about “rational”</h3>
+            <div class="en">
+              <p>Two squares, A and B, both dirty. The cleaner senses A and Dirty, then: Suck, Right, Suck. Both squares are now clean. It later senses a run of clean squares and selects NoOp.</p>
+              <ul>
+                <li><strong>Slide 8’s sentence.</strong> The objective is a clean floor. The agent is rational only if the floor is finally clean, no matter how it behaved. This run meets that sentence.</li>
+                <li><strong>Slides 10–11’s measure.</strong> Score each of 10,000 steps by how many squares are clean. The highest total is 20,000. A cleaner that finishes on step 2 and then stays clean outscores a cleaner that wanders and finishes on step 9,000. Both can satisfy “finally clean.” The points still differ.</li>
+                <li><strong>The four items, on this same run.</strong> P is the 20,000-point rule. Prior knowledge is “only two squares” and the percept vocabulary. The actions used are inside {Left, Right, Suck, NoOp}. The percept sequence is what licenses NoOp: both squares have been clean for some time. Dropping dirt on B is outside the action list, so it never appears in item 3.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              兩格都髒。感知到 A 且 Dirty 之後：Suck、Right、Suck，然後在兩格都乾淨一段時間後 NoOp。若考的是「最後地板乾淨」，這次符合。若考的是 10,000 步、每步每個乾淨格子 1 分，最高 20,000，那麼早點吸乾並保持乾淨的分數更高。四項都對得上：P、兩格的先備知識、四個合法動作、以及支持 NoOp 的感知序列。往另一格倒灰塵不在動作表裡。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> Quote the sentence the stem quotes. “Finally clean, no matter how” and “20,000” are both in the lecture. They answer different wordings.</p>
+          </article>
+
+          <article class="card">
+            <h3>2. File the taxi, then name the property</h3>
+            <div class="en">
+              <p>Sort each fact into one PEAS cell, then answer the property question underneath.</p>
+              <ul>
+                <li><strong>GPS.</strong> Sensor. It tells the taxi where it is. It does not steer, brake, or accelerate.</li>
+                <li><strong>Steering, accelerator, brake, customer display.</strong> Actuators. Steering is 轉向.</li>
+                <li><strong>Pedestrians, stray animals, road works, police cars, customers using different languages.</strong> Environment.</li>
+                <li><strong>“Few traffic tickets, short trip, passengers comfortable.”</strong> Performance measure. Tickets and time are minimized; comfort is maximized.</li>
+                <li><strong>Property.</strong> A pedestrian steps out from behind a van the sensors never fully saw. The next state was not fixed by the current state plus the braking action. That is the lecture’s reason for calling the taxi <strong>stochastic</strong>: unobservable aspects, noise, or unknown factors. It is a separate fact from “the dirt sensor cannot see the other square,” which is partial observability in the vacuum example.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              GPS 是傳感器。轉向、油門、煞車、乘客顯示是執行器。行人、走失的動物、道路工程、警車、不同語言的乘客是環境。少違規、行程短、乘客舒適是 performance measure。行人從傳感器沒看全的貨車後面走出，下一狀態不能由「當前狀態 + 煞車」完全決定，這就是講義把計程車稱為 stochastic 的理由。吸塵機「看不到另一格」是另一對性質：部分可觀察。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> A domain can carry several labels. The taxi is the stochastic example and the cooperative-multiagent example (avoiding collisions). Those labels come from different pairs. Use the pair the question names.</p>
+          </article>
+
+          <article class="card">
+            <h3>3. Which of the five programs is this?</h3>
+            <div class="en">
+              <ul>
+                <li><strong>“If the current square is dirty, Suck. The board is fully visible.”</strong> Simple reflex. The rule is if–then, and the lecture allows that only when the environment is fully observable. A chess board is the slide’s example of that case.</li>
+                <li><strong>“The dirt sensor sees only the current square, so remember which squares were cleaned.”</strong> Model-based reflex. The internal state is the percept history, standing in for the square that is currently unseen. It needs how the world changes by itself and how Suck / Left / Right change it.</li>
+                <li><strong>“Reach the state where both squares are clean, and check the sequences that might get there.”</strong> Goal-based. The goal judges correctness. Checking many sequences is why the lecture calls this less efficient.</li>
+                <li><strong>“Both of these sequences end clean. Prefer the one whose states score 0.7 rather than 0.4.”</strong> Utility-based. The goal is success; 0.7 and 0.4 are degrees of success. The canteen/hotel pair is the same idea with money as the trade-off.</li>
+                <li><strong>“The first version bumps the same wall; after those outcomes it edits the rule and bumps that wall less.”</strong> Learning. Feedback adjusts a weak program. The lecture calls this harder, because the learning ability itself has to be programmed with machine learning.</li>
+              </ul>
+            </div>
+            <p class="zh">
+              看得到整個棋盤再用 if–then，是 simple reflex。只看得到當前格子、要記住哪些格子吸過，是 model-based。以「兩格都乾淨」為目標並檢查多條序列，是 goal-based。兩條路都能吸乾、選 0.7 而不是 0.4，是 utility。第一版一直撞牆、靠結果改規則，是 learning。
+            </p>
+            <p class="tip"><strong>Exam tip:</strong> The five names are the whole list. Adding “search” or “neural network” as a sixth type on this chapter’s slide is the wrong count. Search is the next chapter’s method for a goal-based agent.</p>
+          </article>
+        </section>
+
+        <section id="mcq" aria-labelledby="mcq-heading">
+          <h2 id="mcq-heading">MCQ Drill</h2>
+          <p class="en">
+            Options are a–e, with All Above and None Above. Check a question to record it.
+            A miss is stored in the <a href="practice.html">Wrong-Question Book</a>.
+            The first four items follow the midterm themes: sensors, a vacuum action that is not on the list, rationality judged by the performance measure, and an item that is not one of the four.
+          </p>
+          <p class="zh">選項是 a–e，含 All Above／None Above。按 Check 會計入成績；答錯會進入錯題本。前四題對應期中的四個主題：傳感器、不在吸塵機動作表上的動作、用 performance measure 判斷理性、以及不屬於理性四項的東西。</p>
+          <div id="mcq-root" data-mcq="assets/data/ch2-mcq.json"></div>
+        </section>
+
+        <section id="written" aria-labelledby="written-heading">
+          <h2 id="written-heading">Written</h2>
+          <p class="en">No written question on this chapter page — see Ch6.</p>
+          <p class="zh">本章沒有申論題。書面題在 Ch6 Logical Agents（命題邏輯與一階邏輯的分別，以及為什麼一階邏輯更適合做邏輯代理人）。</p>
+          <p><a href="ch6.html">Open Ch6</a></p>
+        </section>
+
+        <section id="check" aria-labelledby="check-heading">
+          <h2 id="check-heading">Quick Self-Check</h2>
+          <p class="en">Cover the answers and say them aloud. If you hesitate, go back to the card named in the answer.</p>
+          <p class="zh">先自己講答案，再展開。猶豫就回到對應的對照卡。</p>
+
+          <details class="card">
+            <summary>1. Define an agent. What do sensors, actuators, and the AI “?” each do?</summary>
+            <p class="en">An agent is anything, human or robot, that perceives the environment through sensors and acts on it through actuators. Sensors are input. Actuators are output. AI fills the processing between them. That processing is the “?”.</p>
+            <p class="zh">Agent 是人或機械人：sensors 感知（輸入），actuators 行動（輸出）。AI 要填的是中間的處理，也就是「？」。</p>
+          </details>
+
+          <details class="card">
+            <summary>2. List the vacuum percepts and the four actions. Why does the lookup table fail?</summary>
+            <p class="en">Percepts: square A or B, and whether the current square is Clean or Dirty. Actions: Left, Right, Suck, NoOp (do nothing). A lookup table would map every percept sequence, of unbounded length, to an action. The table never ends, so the “?” is an agent program instead.</p>
+            <p class="zh">感知是 A 或 B，以及當前格乾淨或髒。動作是 Left、Right、Suck、NoOp。感知序列可以無限長，對照表寫不完，所以改為 agent program。</p>
+          </details>
+
+          <details class="card">
+            <summary>3. State the four rationality items, the vacuum score, and what NoOp is waiting for.</summary>
+            <p class="en">P; prior knowledge of the environment, including possible percepts; the actions the agent can perform; the percept sequence so far. The scored vacuum measure runs 10,000 steps, 1 point per clean square per step, two squares, highest 20,000. NoOp is selected from memory when both squares have been clean for some time. Separately, the plain objective says the agent is rational only if the floor is finally clean. The lecture checks rationality with a performance measure on the results, and names the Turing Test as an example of checking the output. It does not require a pre-proved algorithm.</p>
+            <p class="zh">四項是 P、環境先備知識、可執行的行動、至今的感知序列。分數制是 10,000 步、每步每格乾淨 1 分、最高 20,000。兩格都乾淨一段時間，記憶才選 NoOp。另一句是：最後地板乾淨才算理性。理性用 performance measure 檢查結果；那一頁以 Turing Test 作為只檢查輸出的例子。</p>
+          </details>
+
+          <details class="card">
+            <summary>4. Expand PEAS and place GPS, steering, and “customers using different languages.”</summary>
+            <p class="en">Performance measure, Environment, Actuators, Sensors. GPS is a sensor. Steering (轉向), with the accelerator, brake, and customer display, is an actuator. Customers who use different languages are part of the environment, together with roads, lights, vehicles, pedestrians, stray animals, road works, and police cars. Performance includes the correct destination, less fuel, less time or cost, fewer traffic violations, and more safety and comfort.</p>
+            <p class="zh">PEAS 是性能量度、環境、執行器、傳感器。GPS 是傳感器。轉向（連同油門、煞車、顯示）是執行器。不同語言的乘客屬於環境。性能包括正確目的地、較少燃油、時間或費用、較少違規、以及較高的安全與舒適。</p>
+          </details>
+
+          <details class="card">
+            <summary>5. Give the lecture’s example for each of the six environment pairs.</summary>
+            <p class="en">Fully observable: sensors see both squares. Partially observable: a local dirt sensor cannot tell if the other square is clean. Deterministic: next state fixed by current state and action. Stochastic: the taxi, because of unobservable aspects, noise, or unknowns. Episodic: one percept–action pair, independent of other episodes, and simpler. Sequential: chess, games, assembly. Dynamic: changing over time. Static: not changing. Discrete: two squares, dirt or not. Continuous: real numbers between 0 and 1. Single: crossword. Competitive multiagent: chess. Cooperative multiagent: taxi, avoiding collisions.</p>
+            <p class="zh">完全可觀察是兩格都看得到。部分可觀察是局部傳感器看不到另一格。確定性是下一狀態由當前狀態和行動決定。隨機的例子是計程車。Episodic 是單次感知—行動、彼此獨立。Sequential 的例子是棋、遊戲、裝配。Dynamic 會隨時間變，Static 不會。Discrete 是兩格與有沒有灰塵。Continuous 是 0 到 1 的實數。Crossword 是單人。下棋是競爭。計程車避撞是合作。</p>
+          </details>
+
+          <details class="card">
+            <summary>6. Name the five agent programs in one line each.</summary>
+            <p class="en">Simple reflex: if–then rules, only when fully observable. Model-based reflex: internal state from percept history, plus how the world evolves and how actions change it. Goal-based: choose actions toward a goal from the current state and percept; more checking, less efficient. Utility-based: map a state to a real number, the degree of success, including trade-offs such as cheap-and-yucky versus expensive-and-delicious. Learning: use environmental feedback to adjust a program that was wrong at first; harder, because the ability is programmed with machine learning.</p>
+            <p class="zh">Simple reflex：if–then，且要完全可觀察。Model-based：由感知歷史來的內部狀態，加上世界如何自己變、行動如何改變世界。Goal-based：朝目標選行動，檢查多、效率較低。Utility：狀態映到實數，表示成功程度。Learning：靠環境回饋修正一開始會錯的程式，而且更難。</p>
+          </details>
+
+          <details class="card">
+            <summary>7. Where is the written question for this course?</summary>
+            <p class="en">Chapter 6 only. It asks for the differences between propositional logic and first-order logic, and why first-order logic is more suitable for intelligent logical agents. This chapter’s exam work is the MCQ bank above.</p>
+            <p class="zh">書面題只在 Ch6：命題邏輯與一階邏輯的分別，以及為什麼一階邏輯更適合做智能邏輯代理人。本章的考試練習是上面的選擇題。</p>
+          </details>
+        </section>
+      </main>
+    </div>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/mcq.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const root = document.getElementById("mcq-root");
+        if (root) mountMcq(root, root.dataset.mcq);
+      });
+    </script>
+  </body>
+</html>

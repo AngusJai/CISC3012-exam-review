@@ -1,0 +1,725 @@
+{
+  "chapter": 2,
+  "questions": [
+    {
+      "id": "ch2-q01",
+      "stem_en": "An agent perceives its environment through:",
+      "stem_zh": "代理人透過什麼感知它所處的環境？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Actuators, which the lecture calls the outputs",
+          "text_zh": "執行器（actuators），講義把這端叫作輸出"
+        },
+        {
+          "key": "b",
+          "text_en": "Sensors, which the lecture calls the inputs",
+          "text_zh": "傳感器（sensors），講義把這端叫作輸入"
+        },
+        {
+          "key": "c",
+          "text_en": "The performance measure P",
+          "text_zh": "性能量度 P（performance measure）"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "An agent is anything, human or robot, that perceives its environment through sensors and acts on that environment through actuators. Sensors are the inputs. Actuators are the outputs. The performance measure scores results after those actions; it is not the channel the agent uses to perceive. AI fills the processing between input and output, which is a third box on the diagram, not a third way of perceiving.",
+      "explain_zh": "Agent 可以是人或機械人：用 sensors 感知環境，用 actuators 對環境行動。傳感器是輸入，執行器是輸出。Performance measure 是行動之後給結果打分，不是感知的通道。AI 要填的是輸入和輸出中間的處理，那是圖上的第三格，不是第三種感知方式。",
+      "tags": ["sensors", "midterm"]
+    },
+    {
+      "id": "ch2-q02",
+      "stem_en": "Which of the following is NOT an action in the course’s vacuum-cleaner world?",
+      "stem_zh": "下列哪一項不是本課真空吸塵機世界裡的動作？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Left",
+          "text_zh": "Left（向左）"
+        },
+        {
+          "key": "b",
+          "text_en": "Suck",
+          "text_zh": "Suck（吸塵）"
+        },
+        {
+          "key": "c",
+          "text_en": "Drop dirt into the other square",
+          "text_zh": "把灰塵倒進另一格"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The action list is Left, Right, Suck, and NoOp (do nothing; the slide also writes L, R, S, N). Right and NoOp are actions even though this stem’s first two options only named Left and Suck. Dropping dirt into the other square is outside the list, so it is the NOT option. Percepts are separate: which square (A or B), and whether the current square is Clean or Dirty.",
+      "explain_zh": "動作只有 Left、Right、Suck 和 NoOp（什麼都不做；投影片也寫成 L, R, S, N）。Right 和 NoOp 也是動作，雖然題幹前兩項只寫了 Left 和 Suck。把灰塵倒進另一格不在表上，所以是 NOT 那一項。感知是另一回事：在 A 還是 B，以及當前格是 Clean 還是 Dirty。",
+      "tags": ["vacuum", "actions", "midterm"]
+    },
+    {
+      "id": "ch2-q03",
+      "stem_en": "In this lecture, an agent’s actions are judged rational by:",
+      "stem_zh": "在本課，代理人的行動是否理性，是用什麼來判斷？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A performance measure that scores the results. The algorithm may be unproved, because the AI found it",
+          "text_zh": "用 performance measure 給結果打分。演算法可能未經證明，因為是 AI 找出來的"
+        },
+        {
+          "key": "b",
+          "text_en": "Whether the agent uses the same method a human cleaner would use",
+          "text_zh": "代理人是否使用人類清潔工的同一套方法"
+        },
+        {
+          "key": "c",
+          "text_en": "A proof, written in advance, that the algorithm is correct, as in a traditional program",
+          "text_zh": "像傳統程式那樣，事先證明演算法正確"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "A traditional program goes from a correct algorithm to correct actions. An agent program’s algorithm is found by the AI, so we may not know that the algorithm is correct. The lecture checks the output with a performance measure. The example it names on that slide is the Turing Test, used there as a check on output. If the actions are correct, the agent is rational. For the vacuum cleaner, the plain objective says the agent is rational only if the floor is finally clean, no matter how it behaved. Copying a human method is the Chapter 1 “humanly” column, which that chapter called unreliable.",
+      "explain_zh": "傳統程式是正確演算法推出正確行動。Agent 程式的演算法由 AI 找出，我們未必知道演算法是否正確。講義改為用 performance measure 檢查輸出；那一頁舉的例子是 Turing Test，用在這裡是檢查輸出。行動正確，代理人就是理性的。吸塵機的直白目標是：不管過程如何，最後地板乾淨才算理性。模仿人的方法是 Ch1 的 humanly，那一章把它稱為不可靠。",
+      "tags": ["rationality", "performance-measure", "midterm"]
+    },
+    {
+      "id": "ch2-q04",
+      "stem_en": "Rationality depends on four items. Which of the following is NOT one of those items?",
+      "stem_zh": "理性取決於四個項目。下列哪一項不屬於這四項？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A performance measure P that defines the criterion of success",
+          "text_zh": "定義成功標準的 performance measure P"
+        },
+        {
+          "key": "b",
+          "text_en": "The agent’s prior knowledge of the environment, including what percepts are possible",
+          "text_zh": "代理人對環境的先備知識，包括可能有哪些感知"
+        },
+        {
+          "key": "c",
+          "text_en": "A finished lookup table of every percept sequence, however long",
+          "text_zh": "一張已經造好、涵蓋任何長度感知序列的 lookup table"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The four items are: (1) performance measure P, (2) prior knowledge of the environment, including possible percepts, (3) the actions the agent can perform, (4) the percept sequence up to now, which the lecture calls memory. Options a and b are items 1 and 2. The lookup table is the infeasible implementation of “?”, not a rationality item. Items 3 and 4 are still required: in the vacuum example they are Left/Right/Suck/NoOp, and NoOp once memory says both squares have been clean for some time.",
+      "explain_zh": "四項是：(1) performance measure P，(2) 對環境的先備知識，包括可能的感知，(3) 做得到的行動，(4) 至今的感知序列，講義稱為 memory。a 和 b 是第 1、第 2 項。Lookup table 是實現「？」的不可行做法，不是理性的一項。第 3、第 4 項仍然要算進去：吸塵機的例子是 Left／Right／Suck／NoOp，以及記憶顯示兩格都乾淨一段時間後才 NoOp。",
+      "tags": ["rationality", "midterm"]
+    },
+    {
+      "id": "ch2-q05",
+      "stem_en": "On the agent diagram, the lecture says AI should fill:",
+      "stem_zh": "在代理人示意圖上，講義說 AI 應該填上什麼？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The processing between input and output — the “?”",
+          "text_zh": "輸入與輸出之間的處理，也就是「？」"
+        },
+        {
+          "key": "b",
+          "text_en": "Only the sensors",
+          "text_zh": "只有傳感器"
+        },
+        {
+          "key": "c",
+          "text_en": "Only the actuators",
+          "text_zh": "只有執行器"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "The diagram is labelled Input, Output, and Processing, and the question on the slide is what AI should fill. That blank is the processing, later called “?”. Sensors already occupy the input, and actuators already occupy the output. The practical filler for “?” is an agent program, after the lecture has rejected an infinite lookup table.",
+      "explain_zh": "圖上的標籤是 Input、Output、Processing，投影片問的是 AI 該填哪一塊。要填的是中間的處理，後來叫作「？」。傳感器已經是輸入，執行器已經是輸出。講義否決無限長的 lookup table 之後，實務上用 agent program 來填這個「？」。",
+      "tags": ["agent"]
+    },
+    {
+      "id": "ch2-q06",
+      "stem_en": "Why does the lecture reject a lookup table as the implementation of the agent’s “?”?",
+      "stem_zh": "為什麼講義拒絕用 lookup table 來實現代理人的「？」？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A table cannot store the Suck action",
+          "text_zh": "表裡存不了 Suck 這個動作"
+        },
+        {
+          "key": "b",
+          "text_en": "Building the table would remove the need for a performance measure",
+          "text_zh": "造出這張表以後就不需要 performance measure"
+        },
+        {
+          "key": "c",
+          "text_en": "Percept sequences can be infinitely long, so the table never ends and cannot be built",
+          "text_zh": "感知序列可以無限長，表永遠寫不完，也造不出來"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "The simplest “?” is a lookup table from every possible percept sequence to an action. Those sequences have unbounded length, so the table never ends and is impossible to construct. Suck is a legal vacuum action and could sit in a cell; the problem is the size of the table, not a missing action name. The performance measure is a separate issue, discussed before the program is written. The replacement is an agent program: an algorithm, as code.",
+      "explain_zh": "最簡單的「？」是一張表：每條可能的感知序列對應一個行動。序列長度沒有上界，表永遠寫不完，所以不可能造出來。Suck 是合法動作，格子裡放得下；問題是表的大小，不是缺了某個動作名稱。Performance measure 是寫程式之前另外討論的事。取代方案是 agent program：演算法，寫成程式碼。",
+      "tags": ["lookup-table", "agent-program"]
+    },
+    {
+      "id": "ch2-q07",
+      "stem_en": "Which statements match the vacuum-cleaner world on the slides?",
+      "stem_zh": "哪些說法符合投影片上的吸塵機世界？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The cleaner is told which square it is in, A or B",
+          "text_zh": "吸塵機會被告知自己在 A 還是 B"
+        },
+        {
+          "key": "b",
+          "text_en": "The cleaner is told whether the current square is Clean or Dirty",
+          "text_zh": "吸塵機會被告知當前格子是 Clean 還是 Dirty"
+        },
+        {
+          "key": "c",
+          "text_en": "Those two facts are percepts. Left, Right, Suck, and NoOp are the actions",
+          "text_zh": "這兩項是感知。Left、Right、Suck、NoOp 才是動作"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three match the slides. Percepts are the square (A or B) and Clean or Dirty for the current square. Actions are move left, move right, suck, and do nothing, later written Left, Right, Suck, NoOp. A report of every other square’s dirt is not one of these percepts; that missing report is why a local dirt sensor is only partially observable.",
+      "explain_zh": "三句都符合投影片。感知是所在格子（A 或 B），以及當前格是 Clean 還是 Dirty。動作是向左、向右、吸塵、什麼都不做，後來寫成 Left、Right、Suck、NoOp。其他格子的灰塵狀況不是這些感知之一；局部傳感器看不到，才會變成部分可觀察。",
+      "tags": ["vacuum", "percepts"]
+    },
+    {
+      "id": "ch2-q08",
+      "stem_en": "Which equation matches the lecture’s performance measure?",
+      "stem_zh": "哪一條式子符合講義的 performance measure？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Score = the length of the percept sequence, whatever the floor looks like",
+          "text_zh": "分數 = 感知序列的長度，與地板狀況無關"
+        },
+        {
+          "key": "b",
+          "text_en": "Score = P(Result), and Result = action(Env)",
+          "text_zh": "Score = P(Result)，而且 Result = action(Env)"
+        },
+        {
+          "key": "c",
+          "text_en": "Score = 1 only when the agent copies a human",
+          "text_zh": "只有模仿人類時分數才是 1"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "P is a function that, from the results, says how successfully the agent did (the slide asks “90% or 30%?”). The chain is percepts → agent → actions → results with scores. High scores mean the actions are desirable, so the agent is performing correctly / rationally. P is designed from the application objective. The percept sequence is rationality item 4, not the score. Imitating a human is not this function.",
+      "explain_zh": "P 是一個函數，根據結果說明代理人有多成功（投影片問「90% 還是 30%？」）。鏈條是感知 → 代理人 → 行動 → 帶分數的結果。分數高表示行動可取，也就是做得正確／理性。P 按應用目標設計。感知序列是理性的第 4 項，不是分數本身。模仿人類也不是這個函數。",
+      "tags": ["performance-measure"]
+    },
+    {
+      "id": "ch2-q09",
+      "stem_en": "Under the vacuum performance measure on the slide, the highest possible score is:",
+      "stem_zh": "按投影片上吸塵機的 performance measure，最高可能分數是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "20,000",
+          "text_zh": "20,000"
+        },
+        {
+          "key": "b",
+          "text_en": "10,000",
+          "text_zh": "10,000"
+        },
+        {
+          "key": "c",
+          "text_en": "2",
+          "text_zh": "2"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "Run 10,000 time steps. At each step, award 1 point for each clean square. There are 2 squares, so the highest score is 10,000 × 2 = 20,000. 10,000 is the number of steps. 2 is the number of squares. Both are inputs to the product, and neither is the highest score. The earlier plain objective, “the floor is finally clean,” is a different sentence from this total.",
+      "explain_zh": "跑 10,000 個時間步。每一步、每一個乾淨格子得 1 分。共 2 格，所以最高分是 10,000 × 2 = 20,000。10,000 是步數，2 是格子數，兩者都是乘積的因子，都不是最高分。更早那句「最後地板乾淨」是另一句話，不是這個總分。",
+      "tags": ["vacuum", "performance-measure"]
+    },
+    {
+      "id": "ch2-q10",
+      "stem_en": "Which statements belong to the lecture’s “rational vacuum agent” example?",
+      "stem_zh": "哪些說法屬於講義裡「理性吸塵機代理人」的例子？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The performance measure uses 10,000 time steps and can reach 20,000 points",
+          "text_zh": "Performance measure 用 10,000 個時間步，最高可達 20,000 分"
+        },
+        {
+          "key": "b",
+          "text_en": "Prior knowledge: only two squares, and percepts are location plus clean or dirty",
+          "text_zh": "先備知識：只有兩格；感知是位置，加上乾淨或髒"
+        },
+        {
+          "key": "c",
+          "text_en": "The action set includes NoOp, and memory selects NoOp after both squares have stayed clean",
+          "text_zh": "動作包含 NoOp；兩格持續乾淨之後，由記憶選 NoOp"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three are on the worked example. Item 1 is the 10,000-step measure, 1 point per clean square, highest 20,000. Item 2 is the geography (only two squares) and the percepts (location, clean or dirty). Item 3 is the actions Left, Right, Suck, and NoOp. Item 4 is the percept sequence: memory leads to NoOp when both squares have been clean for some time. The slide then says that, with these four items, the agent / performance measure is rational.",
+      "explain_zh": "三句都在這個例子裡。第 1 項是 10,000 步、每個乾淨格子 1 分、最高 20,000。第 2 項是地理（只有兩格）和感知（位置、乾淨或髒）。第 3 項是 Left、Right、Suck、NoOp。第 4 項是感知序列：兩格都乾淨一段時間，記憶導向 NoOp。投影片接著說，在這四項之下，這個代理人／這個 performance measure 是理性的。",
+      "tags": ["vacuum", "rationality"]
+    },
+    {
+      "id": "ch2-q11",
+      "stem_en": "In this lecture, PEAS stands for:",
+      "stem_zh": "在本課，PEAS 代表：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Performance measure, Environment, Actuators, Sensors",
+          "text_zh": "Performance measure、Environment、Actuators、Sensors"
+        },
+        {
+          "key": "b",
+          "text_en": "Percepts, Episodes, Actions, States",
+          "text_zh": "Percepts、Episodes、Actions、States"
+        },
+        {
+          "key": "c",
+          "text_en": "Processing, Execution, Algorithms, Software",
+          "text_zh": "Processing、Execution、Algorithms、Software"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "PEAS is how the lecture specifies a task environment: Performance measure (the objective), Environment (domain knowledge), Actuators (actions), Sensors (percepts). The worked example is the automated taxi. “Percepts, episodes, actions, states” reuses real chapter words and is still the wrong expansion. Processing is the “?” on the agent diagram, not a letter of PEAS.",
+      "explain_zh": "PEAS 是講義用來描述任務環境的寫法：Performance measure（目標）、Environment（領域知識）、Actuators（行動）、Sensors（感知）。例子是自動計程車。「Percepts、episodes、actions、states」用了本章的真詞，但展開是錯的。Processing 是代理人圖上的「？」，不是 PEAS 的一個字母。",
+      "tags": ["peas"]
+    },
+    {
+      "id": "ch2-q12",
+      "stem_en": "Which of the following is NOT a taxi performance-measure factor on the slide?",
+      "stem_zh": "下列哪一項不是投影片上計程車 performance measure 的因素？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Reaching the correct destination, and minimizing fuel, time or cost, and traffic violations",
+          "text_zh": "到達正確目的地，並減少燃油、時間或費用、以及違規"
+        },
+        {
+          "key": "b",
+          "text_en": "Imitating one particular driver’s accent",
+          "text_zh": "模仿某一位司機的口音"
+        },
+        {
+          "key": "c",
+          "text_en": "Maximizing safety and comfort",
+          "text_zh": "盡量提高安全與舒適"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "The factors named are: correct destination; minimize fuel; minimize trip time and/or cost; minimize traffic-law violations; maximize safety and comfort. Accent imitation is an acting-humanly idea from Chapter 1, not this performance measure. Options a and c are on the slide, so All Above is the trap for a NOT question. Safety and comfort are maximized. Fuel, time, cost, and violations are minimized.",
+      "explain_zh": "投影片列出的因素是：正確目的地；減少燃油；減少行程時間及／或費用；減少違規；提高安全與舒適。模仿口音是 Ch1「行為像人」的想法，不是這個 performance measure。a 和 c 都在投影片上，所以 NOT 題最容易誤選以上皆是。安全與舒適是要提高的；燃油、時間、費用和違規是要減少的。",
+      "tags": ["peas", "taxi", "performance-measure"]
+    },
+    {
+      "id": "ch2-q13",
+      "stem_en": "Which filing of taxi facts matches the slides?",
+      "stem_zh": "哪一種計程車事實的歸類符合投影片？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Customers who use different languages are environment; GPS is a sensor; steering is an actuator",
+          "text_zh": "使用不同語言的乘客屬於環境；GPS 是傳感器；轉向是執行器"
+        },
+        {
+          "key": "b",
+          "text_en": "GPS is an actuator, because it moves the pin on the map",
+          "text_zh": "GPS 是執行器，因為它會移動地圖上的針"
+        },
+        {
+          "key": "c",
+          "text_en": "Steering is a sensor, because the driver feels the wheel",
+          "text_zh": "轉向是傳感器，因為司機感覺得到方向盤"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "Environment includes roads, traffic lights, other vehicles, pedestrians, stray animals, road works, police cars, and customers with different languages. Actuators are the accelerator, steering (轉向), braking, and a display for customers. Sensors detect other vehicles and the road, include GPS so the taxi knows where it is, and include interaction with the customer. GPS does not act on the road. Steering does.",
+      "explain_zh": "環境包括各種道路、燈號、其他車輛、行人、走失的動物、道路工程、警車，以及說不同語言的乘客。執行器是油門、轉向、煞車，以及對乘客的顯示。傳感器偵測其他車輛與路況，包含用來知道自己在哪的 GPS，也包含與乘客的互動。GPS 不對道路做出行動。轉向會。",
+      "tags": ["peas", "taxi"]
+    },
+    {
+      "id": "ch2-q14",
+      "stem_en": "A vacuum cleaner with a local dirt sensor is partially observable because:",
+      "stem_zh": "只有局部灰塵傳感器的吸塵機是部分可觀察，原因是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The taxi chooses its next action at random",
+          "text_zh": "計程車隨機選擇下一個動作"
+        },
+        {
+          "key": "b",
+          "text_en": "Chess has two players",
+          "text_zh": "下棋有兩名玩家"
+        },
+        {
+          "key": "c",
+          "text_en": "That sensor cannot tell whether the other square is clean",
+          "text_zh": "這個傳感器無法知道另一格是否乾淨"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "c",
+      "explain_en": "Fully observable means the sensors access the complete state. The slide’s picture is both squares. Partially observable means a local dirt sensor cannot tell whether other squares are clean. The slide writes “Location?; Clean?”. A next state that is not fixed by the current state and the action is stochastic, and the taxi is that example. Two players is the multiagent pair. Those are different axes.",
+      "explain_zh": "完全可觀察是傳感器看得到完整狀態，投影片的圖是兩格都看得到。部分可觀察是局部灰塵傳感器不知道其他格子乾不乾淨。投影片寫著「Location?; Clean?」。下一狀態不能由當前狀態和行動決定，那是 stochastic，例子是計程車。兩名玩家是 multiagent 那一對。它們是不同的軸。",
+      "tags": ["environment", "observability"]
+    },
+    {
+      "id": "ch2-q15",
+      "stem_en": "The lecture calls the taxi environment stochastic because:",
+      "stem_zh": "講義把計程車的環境稱為 stochastic，是因為：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The taxi has more than one legal action, so the next state cannot be known",
+          "text_zh": "計程車有多於一個合法動作，所以下一狀態無法知道"
+        },
+        {
+          "key": "b",
+          "text_en": "Unobservable aspects, noise, or unknown factors mean the next state is not fixed by the current state plus the action",
+          "text_zh": "有觀察不到的部分、雜訊或未知因素，下一狀態並非由當前狀態加上行動完全決定"
+        },
+        {
+          "key": "c",
+          "text_en": "The performance measure lists more than one factor",
+          "text_zh": "Performance measure 列出了多於一個因素"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "Deterministic means the next state is completely determined by the current state and the agent’s action. The taxi is stochastic because of unobservable aspects, noise, or unknown factors. Having several legal actions does not, by itself, make the environment stochastic: the definition still conditions on the action that was taken. A performance measure with many factors is the P in PEAS, not this property.",
+      "explain_zh": "Deterministic 是指下一狀態完全由當前狀態和代理人的行動決定。計程車是 stochastic，因為有觀察不到的部分、雜訊或未知。合法動作多於一個，本身不會讓環境變成 stochastic：定義仍然是在「已經選定的行動」之下看下一狀態。Performance measure 有很多因素，那是 PEAS 的 P，不是這個性質。",
+      "tags": ["environment", "stochastic"]
+    },
+    {
+      "id": "ch2-q16",
+      "stem_en": "Which statements match episodic versus sequential on the slides?",
+      "stem_zh": "哪些說法符合投影片上 episodic 與 sequential 的分別？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "An episode is one pair of perception and action",
+          "text_zh": "一個 episode 是一對感知與行動"
+        },
+        {
+          "key": "b",
+          "text_en": "In an episodic environment the quality of this action does not depend on previous episodes, and such environments are simpler",
+          "text_zh": "在 episodic 環境裡，這次行動的好壞不依賴先前的 episode，而且這種環境比較簡單"
+        },
+        {
+          "key": "c",
+          "text_en": "Chess, games, and assembly are sequential: the current action may affect all future decisions",
+          "text_zh": "棋、遊戲和裝配是 sequential：當前行動可能影響之後所有決定"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three are on the slide. Episodic (獨立事件) means independent episodes. Sequential means the current action can affect later decisions, with chess, games, and assembly as the examples. Do not swap this axis with single versus multiagent. Chess is sequential and also a competitive two-agent setting, and those answers come from different pairs.",
+      "explain_zh": "三句都在投影片上。Episodic（獨立事件）表示各個 episode 彼此獨立。Sequential 表示當前行動可以影響後來的決定，例子是棋、遊戲和裝配。不要把這一軸換成單一代理人對多代理人。下棋既是 sequential，也是競爭式的雙人環境，但那是不同的兩對性質。",
+      "tags": ["environment", "episodic"]
+    },
+    {
+      "id": "ch2-q17",
+      "stem_en": "Which statement does NOT match the lecture’s environment properties?",
+      "stem_zh": "哪一句不符合講義的環境性質？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "The vacuum world’s highest score of 20,000 makes that environment continuous",
+          "text_zh": "吸塵機世界最高分 20,000，所以這個環境是 continuous"
+        },
+        {
+          "key": "b",
+          "text_en": "A dynamic environment keeps changing over time; a static environment does not",
+          "text_zh": "Dynamic 環境一直隨時間改變；static 環境不會"
+        },
+        {
+          "key": "c",
+          "text_en": "A crossword is a single agent; chess is competitive multiagent; a taxi avoiding collisions is cooperative multiagent",
+          "text_zh": "Crossword 是單一代理人；下棋是競爭式多代理人；避撞的計程車是合作式多代理人"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "a",
+      "explain_en": "Discrete means a limited number of distinct, clearly defined percepts and actions. The example is two squares, dirt or not. Continuous means real numbers can sit between 0 and 1. The 20,000 figure is the top of the performance measure, not a reason to call the world continuous. Dynamic versus static is exactly “changes over time” versus “does not.” Crossword is single-agent. Chess is competitive (競爭式), two agents. The taxi avoiding collisions is cooperative (合作式).",
+      "explain_zh": "Discrete 是感知和行動的種類有限、界線清楚。例子是兩格、有沒有灰塵。Continuous 是 0 到 1 之間可以出現實數。20,000 是 performance measure 的上限，不是把世界叫成 continuous 的理由。Dynamic 對 static 就是「會隨時間變」對「不會」。Crossword 是單人。下棋是競爭式，兩個代理人。避撞的計程車是合作式。",
+      "tags": ["environment", "discrete", "multiagent"]
+    },
+    {
+      "id": "ch2-q18",
+      "stem_en": "Which descriptions of reflex agents match the lecture?",
+      "stem_zh": "哪些對 reflex agent 的描述符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "A simple reflex agent uses if–then condition-action rules and works only when the environment is fully observable",
+          "text_zh": "Simple reflex agent 使用 if–then 的條件—行動規則，而且只在環境完全可觀察時才工作"
+        },
+        {
+          "key": "b",
+          "text_en": "A model-based reflex agent keeps an internal state from the percept history, for a partially observable world",
+          "text_zh": "Model-based reflex agent 從感知歷史維持內部狀態，用來應付部分可觀察的世界"
+        },
+        {
+          "key": "c",
+          "text_en": "That internal state needs two kinds of knowledge: how the world evolves by itself, and how the agent’s actions affect the world",
+          "text_zh": "這個內部狀態需要兩種知識：世界自己如何演變，以及代理人的行動如何影響世界"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "d",
+      "explain_en": "All three match. Simple reflex rules are efficient and have a narrow range, because the knowledge sometimes cannot be stated explicitly. They work only if the environment is fully observable. The example is a chess board. Model-based reflex is the partially observable case: the state summarizes the percept history and stands in for what is currently unseen. The slide’s short label for that memory is Model / System / Human Brain?. The two knowledge requirements are how the world evolves independently of the agent, and how the agent’s actions affect the world.",
+      "explain_zh": "三句都符合。Simple reflex 的規則效率高、應用範圍窄，因為知識有時無法明確寫出。它們只在環境完全可觀察時才工作，例子是棋盤。Model-based reflex 是部分可觀察的情況：狀態總結感知歷史，代替目前沒看到的部分。投影片給這塊記憶的短標籤是 Model／System／Human Brain?。兩種知識是：世界在代理人之外如何演變，以及代理人的行動如何影響世界。",
+      "tags": ["simple-reflex", "model-based"]
+    },
+    {
+      "id": "ch2-q19",
+      "stem_en": "On the utility slides, utility means:",
+      "stem_zh": "在 utility 那幾頁，utility 的意思是：",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "Another name for the goal, so “stomach full” and “a pleasant meal” are the same outcome",
+          "text_zh": "目標的另一個名字，所以「吃飽」和「吃得愉快」是同一個結果"
+        },
+        {
+          "key": "b",
+          "text_en": "The degree of success: a function that maps a state to a real number",
+          "text_zh": "成功的程度：一個把狀態映到實數的函數"
+        },
+        {
+          "key": "c",
+          "text_en": "A rule that avoids numbers and only tests whether the goal was reached",
+          "text_zh": "一種避開數字、只檢查目標有沒有達到的規則"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "b",
+      "explain_en": "Goals alone are not enough for high-quality actions. In the canteen story the goal is to fill the stomach, and many action sequences reach it; some are better. If a goal means success, utility means the degree of success. Utility maps a state to a real number (the figure uses 0.7, 0.4, 0.6) and the slide repeats Score = P(Result). Conflicting goals: the canteen is cheap but yucky (難吃), the hotel is expensive but delicious (好味道); utility is the trade-off given the money in the wallet. When goals are uncertain, choose the higher utility. The slide’s parenthesis says “higher (cheaper).” Goal-based agents, by contrast, check whether sequences reach the goal and are less efficient when many actions must be checked. They do not assign those real-numbered degrees.",
+      "explain_zh": "只有目標不足以產生高品質行動。食堂故事裡，目標是吃飽，很多行動序列都達得到，其中有好有壞。若目標表示成功，utility 表示成功的程度。Utility 把狀態映到實數（圖上是 0.7、0.4、0.6），投影片再次寫 Score = P(Result)。目標衝突時：食堂便宜但難吃，酒店貴但好味道；utility 按錢包裡的錢做取捨。目標不確定時，選 utility 較高的；括號寫著 higher (cheaper)。Goal-based 則是檢查序列能不能到達目標，行動一多就要檢查很多狀態，效率較低。它不給出這些實數程度。",
+      "tags": ["utility", "goal-based"]
+    },
+    {
+      "id": "ch2-q20",
+      "stem_en": "Which claim about agent programs matches the lecture?",
+      "stem_zh": "哪一句關於 agent program 的說法符合講義？",
+      "choices": [
+        {
+          "key": "a",
+          "text_en": "There are three types: reflex, search, and neural network",
+          "text_zh": "有三種類型：reflex、search、神經網絡"
+        },
+        {
+          "key": "b",
+          "text_en": "A learning agent is perfect on the first run, before any feedback",
+          "text_zh": "Learning agent 在任何回饋之前的第一次執行就是完美的"
+        },
+        {
+          "key": "c",
+          "text_en": "Learning agents are the easy type, because machine learning means the learning ability need not be programmed",
+          "text_zh": "Learning agent 是容易的一種，因為有了機器學習就不必把學習能力寫進程式"
+        },
+        {
+          "key": "d",
+          "text_en": "All Above",
+          "text_zh": "以上皆是"
+        },
+        {
+          "key": "e",
+          "text_en": "None Above",
+          "text_zh": "以上皆非"
+        }
+      ],
+      "answer": "e",
+      "explain_en": "None of a–c matches the slides, so the answer is None Above. The five types are simple reflex, model-based reflex, goal-based, utility-based, and learning. Search is not a sixth name on this list; Chapter 3 uses search to carry out a goal. A neural network was a Chapter 1 remark about programs learned from data. A learning agent may decide wrongly just after it is programmed. Feedback from the environment adjusts it so the same problem goes better later. The lecture calls this more difficult, because the agent must be programmed to have that ability, using machine learning techniques.",
+      "explain_zh": "a 到 c 都不符合投影片，所以答案是以上皆非。五種是 simple reflex、model-based reflex、goal-based、utility-based、learning。Search 不是這張清單上的第六個名字；Ch3 才用搜尋來實現目標。神經網絡是 Ch1 對「從數據學出來的程式」的說法。Learning agent 剛寫好時可能做出錯誤決定。它靠環境的回饋調整，讓以後同一個問題做得更好。講義說這更難，因為必須用機器學習技術把這個能力寫進代理人。",
+      "tags": ["learning", "agent-program"]
+    }
+  ]
+}
